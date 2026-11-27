@@ -67,6 +67,10 @@
       { href: '/oracle/',                   label: '用字這一案' },
       { href: '/oracle/shihao.html',        label: '上古帝王諡號', note: '開篇' }
     ]},
+    { group: '臺語唱詩詞', items: [
+      { href: '/songs/',                    label: '臺語唱詩詞' },
+      { href: '/songs/mulan.html',          label: '木蘭詩', note: '北朝民歌' }
+    ]},
     { group: '視角', items: [
       { href: '/views/',                    label: '怎麼看這件事' },
       { href: '/views/ai.html',             label: '一台 AI 想對你說的話' },

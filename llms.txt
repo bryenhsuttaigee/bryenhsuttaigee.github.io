@@ -115,6 +115,11 @@
 - [甲骨釋文](https://bryenhsuttaigee.github.io/oracle/)：用字這一案。先看這個字原本畫的是什麼，再看是誰把它換掉了。
 - [上古帝王諡號](https://bryenhsuttaigee.github.io/oracle/shihao.html)：黃、堯、舜、禹、湯這幾個名字，是後人依其功績造出來的字——黃是遮羞布，堯是燒陶的煙，湯是晒鹽場。而追諡造字到商湯以後就停了：如果漢字是黃帝時的倉頡發明的，他怎會預知後來的堯舜禹湯會做什麼事？
 
+### 臺語唱詩詞
+
+- [臺語唱詩詞](https://bryenhsuttaigee.github.io/songs/)：古典詩詞用臺語唱。每一首附影片、全詩注音（照唱的音）與美拼（字典音，連接號標變調）。
+- [木蘭詩](https://bryenhsuttaigee.github.io/songs/mulan.html)：北朝民歌，琵琶版、交響樂版、民謠版三種曲風。開頭韻腳「唧、織、息、憶」臺語都收 ㄧㄎ。詩中「爺」是父親（《玉篇》：俗呼爲父爺字），「爺孃」是父母；可汗所授「尚書郎」是尚書省起草詔令的郎官，「策勳十二轉」是記功最高一等。
+
 ### 視角・怎麼看
 
 - [視角](https://bryenhsuttaigee.github.io/views/)：不談怎麼唸、也不談怎麼寫，談的是怎麼看。
@@ -133,6 +138,7 @@
 - 音標釋疑｜[入聲有六個聲調｜七聲八調？垃圾級的分類法！](https://youtu.be/qrauuAWJycw)：ㄍㄨㄊ 一個字六個調，六個音檔按下去聽完，教育部標不出來這件事自己會說話。
 - 音標釋疑｜[台羅奇怪音標 vs 直覺美語拼音法](https://youtu.be/9jGv2xLcGzA)
 - 甲骨釋文・先看這幾集：[001 閩南語是甲骨文的母語](https://youtu.be/MBHjcTPhs-U)、[008 倉頡隱藏的漢字密碼](https://youtu.be/J4FTpTHp1OE)、[017 為何有分文音白音](https://youtu.be/YyV8Vysn6Xk)、[056 「貳」為什麼有「貝」](https://youtu.be/Z_74p2aC3WQ)、[062 台語常用疑問詞](https://youtu.be/zHQLNP3E_uo)、[067 135拼音法字典編修計畫與教育部的幾個大錯誤](https://youtu.be/VLwZrk1iibs)、[068 讀「冊」？ㄘㄝ˙ 的本字](https://youtu.be/z2YY0FeppkE)、[080 「打鐵」寫做「拍鐵」](https://youtu.be/_ik-m9rQZ5c)
+- 臺語唱詩詞：[木蘭詩・琵琶版](https://youtu.be/QaGxNC-TH1E)
 - 甲骨釋文（短片）：[雨](https://youtube.com/shorts/3fy1mX9V78M)、[熊](https://youtube.com/shorts/vKxrZCZSqvM)、[時](https://youtube.com/shorts/w7ozez4_n54)、[寫](https://youtube.com/shorts/yQirRdmSgjI)、[鄉](https://youtube.com/shorts/hfnRsyiLxcc)、[序](https://youtube.com/shorts/83UofnNtzeI)
 
 ## 常被問到的幾題，本站的答案
