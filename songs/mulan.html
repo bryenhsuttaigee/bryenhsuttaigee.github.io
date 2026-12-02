@@ -48,6 +48,7 @@ main h3::before{content:"◆";color:var(--gold);font-size:.7em;margin-right:.5em
 .vid .play span{width:68px;height:68px;border-radius:50%;background:rgba(196,58,38,.94);color:#fff;
   font-size:1.6rem;line-height:68px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35);padding-left:5px}
 .vcap{font-size:.9rem;color:#6b6252;margin:.55rem 0 1.2rem}
+.vh{font-family:"Noto Serif TC",serif;font-size:1.08rem;margin:1.4rem 0 .5rem}
 .vcap a{color:inherit}
 .more{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0 1rem}
 .soon{border:1px dashed var(--line);border-radius:12px;padding:.85rem 1rem;color:#6b6252;font-size:.92rem;line-height:1.6}
@@ -101,18 +102,27 @@ footer a{display:inline-block;padding:.5rem .2rem;color:#7d7461;border-bottom:1p
 </div>
 
 <p>〈木蘭詩〉在國中課本裡讀過，用臺語唱一遍，韻腳就自己站出來了。開頭一段的 <b>唧、織、息、憶</b>，臺語每個字都收在 <b>ㄧㄎ</b>，短短一頓，全段都跟著第一個字「唧」押韻。</p>
-<p>這一首做了三種曲風：琵琶版、交響樂版、民謠版。先上的是<b>琵琶版</b>。</p>
+<p>這一首做了三種曲風：<b>琵琶版</b>、<b>木蘭大將軍版</b>（交響樂）、<b>民謠大將軍版</b>（工筆畫）。後兩版的木蘭不是去當小兵，她是代父出征的統帥。</p>
 
 <h2 id="video">聽歌</h2>
-<button class="vid" id="v1" aria-label="播放：台語唱木蘭詩・琵琶版">
+<h3 class="vh">琵琶版</h3>
+<button class="vid" id="v1" data-yt="QaGxNC-TH1E" data-t="台語唱木蘭詩・琵琶版" aria-label="播放：台語唱木蘭詩・琵琶版">
 <img loading="lazy" src="https://i.ytimg.com/vi/QaGxNC-TH1E/hqdefault.jpg" alt="">
 <span class="play"><span>&#9654;</span></span>
 </button>
-<p class="vcap">琵琶版・<a href="https://youtu.be/QaGxNC-TH1E" target="_blank" rel="noopener">在 YouTube 開啟</a>。按 CC 字幕可切換：注音、美拼、日拼、English。</p>
-<div class="more">
-<div class="soon"><span class="d">11/30 公開</span><b>交響樂版</b>同一首詞，換成管弦樂。</div>
-<div class="soon"><span class="d">12/3 公開</span><b>民謠版</b>同一首詞，換成民謠的唱法。</div>
-</div>
+<p class="vcap">琵琶伴奏。按 CC 字幕可切換：注音、美拼、日拼、English。<a href="https://youtu.be/QaGxNC-TH1E" target="_blank" rel="noopener">在 YouTube 開啟</a>。</p>
+<h3 class="vh">木蘭大將軍版</h3>
+<button class="vid" id="v2" data-yt="8I1a5R_B-pY" data-t="台語唱木蘭詩・木蘭大將軍版" aria-label="播放：台語唱木蘭詩・木蘭大將軍版">
+<img loading="lazy" src="https://i.ytimg.com/vi/8I1a5R_B-pY/hqdefault.jpg" alt="">
+<span class="play"><span>&#9654;</span></span>
+</button>
+<p class="vcap">交響樂，畫面磅礡。<a href="https://youtu.be/8I1a5R_B-pY" target="_blank" rel="noopener">在 YouTube 開啟</a>。</p>
+<h3 class="vh">民謠大將軍版</h3>
+<button class="vid" id="v3" data-yt="NihDQfHhK0k" data-t="台語唱木蘭詩・民謠大將軍版" aria-label="播放：台語唱木蘭詩・民謠大將軍版">
+<img loading="lazy" src="https://i.ytimg.com/vi/NihDQfHhK0k/hqdefault.jpg" alt="">
+<span class="play"><span>&#9654;</span></span>
+</button>
+<p class="vcap">月琴、二胡、竹笛、鑼鼓，工筆畫。<a href="https://youtu.be/NihDQfHhK0k" target="_blank" rel="noopener">在 YouTube 開啟</a>。</p>
 
 <h2 id="poem">全詩</h2>
 <p class="legend"><span class="z">紅字：注音，照歌裡唱的音</span><span class="m">灰字：美拼，字典音；連接號「-」連起來的字會變調</span></p>
@@ -284,9 +294,10 @@ footer a{display:inline-block;padding:.5rem .2rem;color:#7d7461;border-bottom:1p
 </script>
 <script>
 (function(){
-  var b=document.getElementById('v1'); if(!b) return;
-  b.addEventListener('click',function(){
-    b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/QaGxNC-TH1E?autoplay=1&rel=0" title="台語唱木蘭詩・琵琶版" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  [].forEach.call(document.querySelectorAll('button.vid[data-yt]'),function(b){
+    b.addEventListener('click',function(){
+      b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0" title="'+b.dataset.t+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    },{once:true});
   });
 })();
 </script>
