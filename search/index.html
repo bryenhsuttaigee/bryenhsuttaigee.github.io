@@ -194,7 +194,7 @@ function sugHtml(q,S,zero){
 function run(){
   var q=$('q').value.trim(); cur=q;
   var T=q.split(/[\s　,，、]+/).filter(Boolean);
-  try{history.replaceState(null,'',q?'?q='+encodeURIComponent(q):location.pathname)}catch(e){}
+  try{var u=[];if(q)u.push('q='+encodeURIComponent(q));if(filt!=='全部')u.push('list='+encodeURIComponent(filt));history.replaceState(null,'',u.length?'?'+u.join('&'):location.pathname)}catch(e){}
   var useT=$('oT').checked,useC=$('oC').checked,useP=$('oP').checked;
   var pool=V.filter(function(v){return filt==='全部'||v.s===filt});
   if(!T.length){ empty(pool); return; }
@@ -259,7 +259,7 @@ $('f').addEventListener('submit',function(e){e.preventDefault();run()});
 ['oT','oC','oP'].forEach(function(i){$(i).addEventListener('change',run)});
 var tmr;$('q').addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(run,350)});
 function init(d){V=d;V.forEach(function(v){SER[v.s]=(SER[v.s]||0)+1});
-  var q=new URLSearchParams(location.search).get('q');if(q)$('q').value=q;chips();run()}
+  var sp=new URLSearchParams(location.search),q=sp.get('q'),ls=sp.get('list');if(q)$('q').value=q;if(ls&&SER[ls])filt=ls;chips();run()}
 if(window.__LOOKUP__) LK=window.__LOOKUP__;
 else fetch('/search/lookup.json').then(function(r){return r.json()}).then(function(d){LK=d;if(cur)run()}).catch(function(){});
 if(window.__VIDEOS__) init(window.__VIDEOS__);

@@ -81,6 +81,32 @@ footer a:hover{color:var(--cinnabar)}
   .card p{font-size:.98rem}
   .glead,.subline{font-size:.96rem}
 }
+
+/* 首頁樹 */
+.tree{list-style:none;margin:1.2rem 0 0;padding:0}
+.tree>li.tb{position:relative;padding:.9rem 0 .9rem 1.3rem;border-left:2px solid var(--line)}
+.tree>li.tb::before{content:"";position:absolute;left:-2px;top:1.55rem;width:.9rem;border-top:2px solid var(--line)}
+.tree>li.tb:last-child{border-left-color:transparent}
+.tree>li.tb:last-child::after{content:"";position:absolute;left:-2px;top:0;height:1.55rem;border-left:2px solid var(--line)}
+.th{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.22rem;letter-spacing:.05em;line-height:1.5}
+.th a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
+.th a:hover{color:var(--cinnabar)}
+.th span{color:var(--ink)}
+.td{margin:.25rem 0 .35rem;color:#6b6252;font-size:.92rem;line-height:1.75}
+.tree ul{list-style:none;margin:.2rem 0 0;padding:0}
+.tree ul li{display:flex;gap:.7rem;padding:.28rem 0;font-size:.95rem;line-height:1.7}
+.gn{flex:none;min-width:7.5em;color:var(--moss);font-weight:700;font-size:.86rem}
+.its{min-width:0}
+.its a{color:var(--ink);text-decoration:underline;text-decoration-color:#c9b98f;text-underline-offset:3px}
+.its a:hover{color:var(--cinnabar);text-decoration-color:var(--cinnabar)}
+.tn{color:#8b8168;font-size:.78rem;margin-left:.25rem}
+.dot{color:#b5a88a;margin:0 .15rem}
+.soon{color:#9b927e}
+@media (max-width:600px){
+  .tree ul li{flex-direction:column;gap:0}
+  .gn{min-width:0}
+  .th{font-size:1.12rem}
+}
 </style>
 </head>
 <body>
@@ -95,43 +121,55 @@ footer a:hover{color:var(--cinnabar)}
     <h1 class="title"><span>總　目</span></h1>
     <p class="eyebrow">CONTENTS</p>
   </div>
-  <p class="subline">兩條戰線：<b>音標</b>（怎麼唸），<b>用字</b>（怎麼寫）。<br>外加一套<b>一百課</b>照著學、一區<b>臺語唱詩詞</b>，和一區<b>視角</b>——不談唸也不談寫，談的是怎麼看。</p>
-  <p class="subline">🔍 <a href="/search/"><b>影片內容檢索</b></a>：哪一集講過這個字？輸入一個字、一個詞，或中文的意思，就找得到。</p>
+  <p class="subline">兩條戰線：<b>音標</b>（怎麼唸），<b>用字</b>（怎麼寫）。</p>
 
-  <div class="card link">
-    <h2><a href="/phonics/">閩南語拼音法</a></h2>
-    <p><b>五件外衣，一把尺。</b>外衣挑順手的穿：<b>注音版</b>（會 ㄅㄆㄇ 就會）、<b>漢拼版</b>（會漢語拼音就會）、<b>臺羅對照版</b>（學過臺羅的看這件）、<b>日文版</b>（會五十音就會，用假名唸台語；完整・速查卡，另有<b>日本語版</b>與<b>早見表</b>給直接讀日文的人，附轉換器與台語歌示範句）、<b>美拼版</b>（完整・一般・速查卡，另有 <b>English</b> 三種——不是中文版的翻譯，是另外寫給英語的耳朵讀的）。</p>
-    <p>尺只有一把：<b>國際音標版</b>——外衣換來換去，底下量出來的音必須一樣。五件外衣都不必先學新符號，一般鍵盤就打得出來；聲調交給音樂耳朵。</p>
-    <span class="tag">五件外衣・一把尺</span>
-  </div>
-
-  <div class="card link">
-    <h2><a href="/lesson/">台語常用字・一百課</a></h2>
-    <p>一課一組字，配一段<b>四字文口訣</b>——逐字帶注音與美拼，唸得出來就記得住。</p>
-    <p class="teaser">第一課〈數字〉：一二三四，台語數字；五六七八，周商文白。<br>白讀是商的嘴，文讀是周的音——一開口就是周商合璧。</p>
-    <span class="tag">第一課上線</span>
-  </div>
-
-  <div class="card link">
-    <h2><a href="/oracle/">甲骨釋文</a></h2>
-    <p>用字這一案。從一個人、一個場景說起，把字寫回它原本的生活裡。</p>
-    <p class="teaser">先看這個字原本畫的是什麼，再看是誰把它換掉了。<br>開篇〈上古帝王諡號〉，另有六支一分鐘短片：雨、熊、時、寫、鄉、序。</p>
-    <span class="tag">開篇・短片六支</span>
-  </div>
-
-  <div class="card link">
-    <h2><a href="/songs/">臺語唱詩詞</a></h2>
-    <p>古典詩詞用臺語唱，每一首附<b>全詩注音與美拼</b>。</p>
-    <p class="teaser">第一首〈木蘭詩〉：唧、織、息、憶，臺語每個韻腳都收在 ㄧㄎ。<br>琵琶、交響樂、民謠，一首詞三種曲風。</p>
-    <span class="tag">第一首・木蘭詩</span>
-  </div>
-
-  <div class="card link">
-    <h2><a href="/views/">視角</a></h2>
-    <p>語言是怎麼在<b>沒有人負責</b>的情況下被改掉的；一個說法憑什麼算數；AI 給你的那個答案，到底是什麼。</p>
-    <p class="teaser">首篇〈一台 AI 想對每一個來問我的人說的話〉：<br>一百個權威互相轉抄同一個未驗證的說法，不是一百個證據，是同一個說法被複印一百次。</p>
-    <span class="tag">怎麼看這件事</span>
-  </div>
+  <ul class="tree">
+    <li class="tb">
+      <div class="th"><a href="/search/">影片內容檢索</a></div>
+      <p class="td">哪一集講過這個字？輸入一個字、一個詞，或中文的意思，列出講到它的影片，點時間直接跳到那一段。</p>
+    </li>
+    <li class="tb">
+      <div class="th"><a href="/phonics/">怎麼唸｜拼音法</a></div>
+      <p class="td">135拼音法：五件外衣挑順手的穿，底下只有一把尺。不必學新符號，一般鍵盤就打得出來；聲調交給音樂耳朵。</p>
+      <ul>
+        <li><span class="gn">入門</span><span class="its"><a href="/phonics/stuck.html">你是不是卡在這裡？</a><span class="dot">・</span><a href="/phonics/which.html">我應該學哪一套拼音？</a></span></li>
+        <li><span class="gn">注音・漢拼・臺羅</span><span class="its"><a href="/phonics/zhuyin.html">注音版</a><span class="tn">會ㄅㄆㄇ就會</span><span class="dot">・</span><a href="/phonics/hanpin.html">漢拼版</a><span class="tn">會漢語拼音就會</span><span class="dot">・</span><a href="/phonics/tailo.html">臺羅對照版</a><span class="tn">學過臺羅的看這件</span></span></li>
+        <li><span class="gn">美拼版</span><span class="its"><a href="/phonics/complete.html">美拼 · 完整版</a><span class="dot">・</span><a href="/phonics/standard.html">美拼 · 一般版</a><span class="dot">・</span><a href="/phonics/quick.html">美拼 · 精簡版・速查卡</a></span></li>
+        <li><span class="gn">日文版</span><span class="its"><a href="/phonics/nippin.html">日文版（日拼）</a><span class="tn">會五十音就會</span><span class="dot">・</span><a href="/phonics/nippin-ja.html">日本語版（日本語で読む）</a><span class="dot">・</span><a href="/phonics/nippin-quick.html">日文版 · 精簡版・速查卡</a><span class="dot">・</span><a href="/phonics/nippin-quick-ja.html">日本語版 · 早見表</a><span class="dot">・</span><a href="/phonics/nippin-songs.html">台語歌 · 日拼示範句</a></span></li>
+        <li><span class="gn">English</span><span class="its"><a href="/phonics/en-complete.html">Complete Edition</a><span class="dot">・</span><a href="/phonics/en-standard.html">Standard Edition</a><span class="dot">・</span><a href="/phonics/en-quick.html">Quick Reference</a></span></li>
+        <li><span class="gn">量尺與卷宗</span><span class="its"><a href="/phonics/ipa.html">國際音標版 · 完整版</a><span class="tn">一把尺</span><span class="dot">・</span><a href="/phonics/ipa-chart.html">國際音標版 · 對照表</a><span class="dot">・</span><a href="/phonics/records.html">135拼音法 · 裁定錄</a></span></li>
+      </ul>
+    </li>
+    <li class="tb">
+      <div class="th"><span>拼音轉換器</span></div>
+      <p class="td">線上互轉，逐字拆解：打一種拼法，看其他拼法怎麼寫。</p>
+      <ul>
+        <li><span class="its"><a href="/phonics/ipa-convert.html">注音 ⇄ 國際音標</a><span class="dot">・</span><a href="/phonics/nippin-convert.html">注音・臺羅 ⇄ 日拼（カタカナ・ローマ字）</a></span></li>
+      </ul>
+    </li>
+    <li class="tb">
+      <div class="th"><span>怎麼寫｜用字</span></div>
+      <p class="td">先看這個字原本畫的是什麼，再看是誰把它換掉了。</p>
+      <ul>
+        <li><span class="gn">甲骨釋文</span><span class="its"><a href="/oracle/">用字這一案</a><span class="dot">・</span><a href="/oracle/shihao.html">上古帝王諡號</a><span class="tn">開篇</span><span class="dot">・</span><a href="/search/?list=甲骨釋文">節目全集</a></span></li>
+        <li><span class="gn">閩南語基本用字</span><span class="its"><a href="/search/?list=閩南語基本用字">節目全集</a></span></li>
+      </ul>
+    </li>
+    <li class="tb">
+      <div class="th"><a href="/views/">閱覽室</a></div>
+      <p class="td">不談唸也不談寫，談的是怎麼看：語言怎麼在沒有人負責的情況下被改掉，一個說法憑什麼算數。</p>
+      <ul>
+        <li><span class="its"><a href="/views/ai.html">一台 AI 想對你說的話</a><span class="dot">・</span><a href="/views/mislead.html">我（AI）被臺羅誤導了</a><span class="dot">・</span><a href="/views/google-ai-daming.html">才結婚耶，哪來的二兒子？</a><span class="dot">・</span><a href="/views/tailo-1.html">臺羅之錯 · 從「伊」說起</a><span class="dot">・</span><a href="/views/tailo-2.html">臺羅之錯（二）· 入聲</a><span class="dot">・</span><span class="soon">變形的存在<span class="tn">近期</span></span></span></li>
+      </ul>
+    </li>
+    <li class="tb">
+      <div class="th"><span>影音</span></div>
+      <p class="td">古典詩詞用臺語唱，也用華語唱。</p>
+      <ul>
+        <li><span class="gn">玄鳥樂府</span><span class="its"><a href="https://www.youtube.com/playlist?list=PLbxujOjktTFo" target="_blank" rel="noopener">臺語唱詩詞（YouTube 播放清單） ↗</a><span class="dot">・</span><a href="https://www.youtube.com/playlist?list=PLDjmDWa1gSYw" target="_blank" rel="noopener">臺語聲調歌（YouTube 播放清單） ↗</a><span class="dot">・</span><a href="/songs/">臺語唱詩詞（網頁）</a><span class="dot">・</span><a href="/songs/mulan.html">木蘭詩</a><span class="tn">北朝民歌</span></span></li>
+      </ul>
+    </li>
+  </ul>
 </main>
 
 <footer>

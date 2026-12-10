@@ -16,72 +16,98 @@
 (function () {
   'use strict';
 
-  /* ---------- ① 全站目錄：日後新增文件，只改這一份清單 ---------- */
-  var SITE = [
-    { group: '總目', items: [
-      { href: '/',                          label: '一起學閩南語（臺語）漢字' },
-      { href: '/search/',                   label: '影片內容檢索', note: '找字' },
-      { href: '/phonics/',                  label: '閩南語拼音法 · 總目' }
+  /* ---------- ① 全站樹：日後新增文件，只改這一份 ----------
+     第一層＝主題（label；有 href 的主題名本身可點）；
+     第二層＝分組（group，可省）；第三層＝頁面（items）。
+     d＝首頁樹上的一行說明（左側目錄不顯示）。ext＝站外連結。 */
+  var TREE = [
+    { label: '影片內容檢索', href: '/search/', note: '找字',
+      d: '哪一集講過這個字？輸入一個字、一個詞，或中文的意思，列出講到它的影片，點時間直接跳到那一段。' },
+    { label: '怎麼唸｜拼音法', href: '/phonics/',
+      d: '135拼音法：五件外衣挑順手的穿，底下只有一把尺。不必學新符號，一般鍵盤就打得出來；聲調交給音樂耳朵。',
+      kids: [
+      { group: '入門', items: [
+        { href: '/phonics/stuck.html',        label: '你是不是卡在這裡？' },
+        { href: '/phonics/which.html',        label: '我應該學哪一套拼音？' }
+      ]},
+      { group: '注音・漢拼・臺羅', items: [
+        { href: '/phonics/zhuyin.html',       label: '注音版', note: '會ㄅㄆㄇ就會', ver: 'v1.2.3' },
+        { href: '/phonics/hanpin.html',       label: '漢拼版', note: '會漢語拼音就會' },
+        { href: '/phonics/tailo.html',        label: '臺羅對照版', note: '學過臺羅的看這件' }
+      ]},
+      { group: '美拼版', items: [
+        { href: '/phonics/complete.html',     label: '美拼 · 完整版' },
+        { href: '/phonics/standard.html',     label: '美拼 · 一般版' },
+        { href: '/phonics/quick.html',        label: '美拼 · 精簡版・速查卡' }
+      ]},
+      { group: '日文版', items: [
+        { href: '/phonics/nippin.html',       label: '日文版（日拼）', note: '會五十音就會' },
+        { href: '/phonics/nippin-ja.html',    label: '日本語版（日本語で読む）' },
+        { href: '/phonics/nippin-quick.html', label: '日文版 · 精簡版・速查卡' },
+        { href: '/phonics/nippin-quick-ja.html', label: '日本語版 · 早見表' },
+        { href: '/phonics/nippin-songs.html', label: '台語歌 · 日拼示範句' }
+      ]},
+      { group: 'English', items: [
+        { href: '/phonics/en-complete.html',  label: 'Complete Edition' },
+        { href: '/phonics/en-standard.html',  label: 'Standard Edition' },
+        { href: '/phonics/en-quick.html',     label: 'Quick Reference' }
+      ]},
+      { group: '量尺與卷宗', items: [
+        { href: '/phonics/ipa.html',          label: '國際音標版 · 完整版', note: '一把尺' },
+        { href: '/phonics/ipa-chart.html',    label: '國際音標版 · 對照表' },
+        { href: '/phonics/records.html',      label: '135拼音法 · 裁定錄' }
+      ]}
     ]},
-    { group: '先看這個', items: [
-      { href: '/phonics/stuck.html',        label: '你是不是卡在這裡？', note: '入口' },
-      { href: '/phonics/which.html',        label: '我應該學哪一套拼音？' }
+    { label: '拼音轉換器',
+      d: '線上互轉，逐字拆解：打一種拼法，看其他拼法怎麼寫。',
+      kids: [
+      { items: [
+        { href: '/phonics/ipa-convert.html',    label: '注音 ⇄ 國際音標' },
+        { href: '/phonics/nippin-convert.html', label: '注音・臺羅 ⇄ 日拼（カタカナ・ローマ字）' }
+      ]}
     ]},
-    { group: '注音版', items: [
-      { href: '/phonics/zhuyin.html',       label: '135拼音法 · 注音版', note: 'v1.2.3' }
+    { label: '怎麼寫｜用字',
+      d: '先看這個字原本畫的是什麼，再看是誰把它換掉了。',
+      kids: [
+      { group: '甲骨釋文', items: [
+        { href: '/oracle/',                   label: '用字這一案' },
+        { href: '/oracle/shihao.html',        label: '上古帝王諡號', note: '開篇' },
+        { href: '/search/?list=甲骨釋文',     label: '節目全集' }
+      ]},
+      { group: '閩南語基本用字', items: [
+        { href: '/search/?list=閩南語基本用字', label: '節目全集' }
+      ]}
     ]},
-    { group: '漢拼版', items: [
-      { href: '/phonics/hanpin.html',       label: '135拼音法 · 漢語拼音版', note: 'v1' }
+    { label: '閱覽室', href: '/views/',
+      d: '不談唸也不談寫，談的是怎麼看：語言怎麼在沒有人負責的情況下被改掉，一個說法憑什麼算數。',
+      kids: [
+      { items: [
+        { href: '/views/ai.html',             label: '一台 AI 想對你說的話' },
+        { href: '/views/mislead.html',        label: '我（AI）被臺羅誤導了' },
+        { href: '/views/google-ai-daming.html', label: '才結婚耶，哪來的二兒子？' },
+        { href: '/views/tailo-1.html',        label: '臺羅之錯 · 從「伊」說起' },
+        { href: '/views/tailo-2.html',        label: '臺羅之錯（二）· 入聲' },
+        { href: '/views/transform.html',      label: '變形的存在', note: '近期', soon: true }
+      ]}
     ]},
-    { group: '臺羅對照版', items: [
-      { href: '/phonics/tailo.html',        label: '135拼音法 · 臺羅對照版', note: 'v1' }
-    ]},
-    { group: '日文版', items: [
-      { href: '/phonics/nippin.html',       label: '135拼音法 · 日文版（日拼）', note: 'v1.9' },
-      { href: '/phonics/nippin-ja.html',    label: '日本語版（日本語で読む）', note: 'v1.4' },
-      { href: '/phonics/nippin-quick.html', label: '日文版 · 精簡版 · 速查卡', note: 'v1' },
-      { href: '/phonics/nippin-quick-ja.html', label: '日本語版 · 早見表', note: 'v1' },
-      { href: '/phonics/nippin-convert.html', label: '日文版 · 轉換器', note: 'v3' },
-      { href: '/phonics/nippin-songs.html', label: '台語歌 · 日拼示範句', note: 'v1' }
-    ]},
-    { group: '美拼版', items: [
-      { href: '/phonics/complete.html',     label: '完整版', note: 'v6' },
-      { href: '/phonics/standard.html',     label: '一般版', note: 'v5' },
-      { href: '/phonics/quick.html',        label: '精簡版 · 速查卡', note: 'v4.2' }
-    ]},
-    { group: 'English', items: [
-      { href: '/phonics/en-complete.html',  label: 'Complete Edition', note: 'V6' },
-      { href: '/phonics/en-standard.html',  label: 'Standard Edition' },
-      { href: '/phonics/en-quick.html',     label: 'Quick Reference' }
-    ]},
-    { group: '量尺與卷宗', items: [
-      { href: '/phonics/ipa.html',          label: '國際音標版 · 完整版', note: 'v4' },
-      { href: '/phonics/ipa-chart.html',    label: '國際音標版 · 對照表', note: 'v1' },
-      { href: '/phonics/ipa-convert.html',  label: '國際音標版 · 轉換器', note: 'v9' },
-      { href: '/phonics/records.html',      label: '135拼音法 · 裁定錄', note: 'v4' }
-    ]},
-    { group: '常用字 100 課', items: [
-      { href: '/lesson/',                   label: '一百課・總目' },
-      { href: '/lesson/1.html',             label: '第一課・數字', note: '四字文' }
-    ]},
-    { group: '甲骨釋文', items: [
-      { href: '/oracle/',                   label: '用字這一案' },
-      { href: '/oracle/shihao.html',        label: '上古帝王諡號', note: '開篇' }
-    ]},
-    { group: '臺語唱詩詞', items: [
-      { href: '/songs/',                    label: '臺語唱詩詞' },
-      { href: '/songs/mulan.html',          label: '木蘭詩', note: '北朝民歌' }
-    ]},
-    { group: '視角', items: [
-      { href: '/views/',                    label: '怎麼看這件事' },
-      { href: '/views/ai.html',             label: '一台 AI 想對你說的話' },
-      { href: '/views/mislead.html',       label: '我（AI）被臺羅誤導了' },
-      { href: '/views/google-ai-daming.html', label: '才結婚耶，哪來的二兒子？' },
-      { href: '/views/tailo-1.html',       label: '臺羅之錯 · 從「伊」說起' },
-      { href: '/views/tailo-2.html',       label: '臺羅之錯（二）· 入聲' },
-      { href: '/views/transform.html',      label: '變形的存在', note: '近期', soon: true }
+    { label: '影音',
+      d: '古典詩詞用臺語唱，也用華語唱。',
+      kids: [
+      { group: '玄鳥樂府', items: [
+        { href: 'https://www.youtube.com/playlist?list=PLbxujOjktTFo', label: '臺語唱詩詞（YouTube 播放清單）', ext: true },
+        { href: 'https://www.youtube.com/playlist?list=PLDjmDWa1gSYw', label: '臺語聲調歌（YouTube 播放清單）', ext: true },
+        { href: '/songs/',                    label: '臺語唱詩詞（網頁）' },
+        { href: '/songs/mulan.html',          label: '木蘭詩', note: '北朝民歌' }
+      ]}
     ]}
   ];
+  /* 舊名相容：把樹攤平成每頁一筆 */
+  var SITE = [];
+  TREE.forEach(function (t) {
+    if (t.href) SITE.push({ href: t.href, label: t.label });
+    (t.kids || []).forEach(function (g) { g.items.forEach(function (it) { SITE.push(it); }); });
+  });
+  if (typeof module !== 'undefined' && module.exports) module.exports = TREE;
 
   /* 上一篇／下一篇的閱讀順序 */
   var ORDER = [
@@ -94,7 +120,6 @@
     '/phonics/nippin-ja.html',
     '/phonics/nippin-quick.html',
     '/phonics/nippin-quick-ja.html',
-    '/phonics/nippin-convert.html',
     '/phonics/nippin-songs.html',
     '/phonics/complete.html',
     '/phonics/standard.html',
@@ -104,7 +129,6 @@
     '/phonics/en-quick.html',
     '/phonics/ipa.html',
     '/phonics/ipa-chart.html',
-    '/phonics/ipa-convert.html',
     '/phonics/records.html'
   ];
 
@@ -158,6 +182,29 @@
 .nav-doc.here{background:#1a2a3d;color:#fff;border-left-color:var(--nav-gold);font-weight:700}
 .nav-doc.soon{opacity:.45;cursor:default}
 
+
+/* 樹 */
+.nav-top{display:flex;align-items:baseline;gap:.35rem;padding:.55rem 1.15rem .55rem .9rem;
+  color:#E6EDF4;font-weight:700;font-size:.95rem;cursor:pointer;border-left:3px solid transparent;
+  transition:background .15s}
+.nav-top:hover{background:#1a2a3d}
+.nav-top .tw{flex:none;width:1rem;color:var(--nav-gold);font-size:.72rem}
+.nav-top .lb{flex:1;min-width:0}
+.nav-top a.lb:hover{color:#fff;text-decoration:underline}
+.nav-top .lb.here{color:#fff}
+.nav-top.in{border-left-color:var(--nav-gold);background:#16263a}
+.nav-top .cnt{font-family:"Roboto Mono",monospace;font-size:.66rem;color:#6f8299;font-weight:500}
+.nav-kids{display:none;padding-bottom:.4rem}
+.nav-top.open + .nav-kids{display:block}
+.nav-kids .nav-group{padding:.55rem 1.15rem .15rem 2.1rem}
+.nav-kids .nav-doc{padding-left:2.1rem}
+#navStrip{display:none}
+@media (max-width:999px){
+  #navStrip{display:block;width:100%;border:0;border-bottom:1px solid #23344a;cursor:pointer;
+    background:var(--nav-ink);color:var(--nav-bone);font:700 .9rem/1 "Noto Sans TC",sans-serif;
+    letter-spacing:.12em;padding:.7rem 1rem;text-align:left}
+}
+
 /* 本頁目錄 */
 .nav-toc{padding-bottom:2.5rem}
 .nav-h1{
@@ -174,13 +221,13 @@
 .nav-empty{padding:.5rem 1.5rem;font-size:.82rem;color:#6f8299}
 
 /* 版面：寬螢幕時把內容往右推 */
-@media (min-width:1180px){
+@media (min-width:1000px){
   body.has-sidenav{padding-left:var(--nav-w)}
   #navToggle,#navMask{display:none}
 }
 
 /* 窄螢幕：抽屜 */
-@media (max-width:1179px){
+@media (max-width:999px){
   #sidenav{transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 0 40px rgba(0,0,0,.4)}
   #sidenav.open{transform:none}
   #navToggle{
@@ -265,6 +312,7 @@
   /* ---------- ⑤ 組出側邊欄 ---------- */
   function build() {
     var cur = here();
+    if (cur === '/' || cur === '') return;   /* 首頁本身就是樹，不另放左側目錄 */
 
     document.head.appendChild(el('style', null, CSS));
 
@@ -278,22 +326,50 @@
     brand.href = '/';
     nav.appendChild(brand);
 
-    /* 全站目錄 */
+    /* 全站目錄（樹）：只展開目前所在的那一枝，其他收成一行 */
+    var qs = '';
+    try { qs = decodeURIComponent(location.search); } catch (e) { qs = location.search; }
+    function isHere(href) {
+      if (!href || href.indexOf('http') === 0) return false;
+      if (href.indexOf('?') > 0) return href === cur + qs;
+      return href === cur && !(cur === '/search/' && /list=/.test(qs));
+    }
     nav.appendChild(el('div', 'nav-sect', '全站目錄'));
-    SITE.forEach(function (sec) {
-      nav.appendChild(el('div', 'nav-group', esc(sec.group)));
-      sec.items.forEach(function (it) {
-        var cls = 'nav-doc' + (it.soon ? ' soon' : '') + (it.href === cur ? ' here' : '');
-        var html = esc(it.label) + (it.note ? '<span class="n">' + esc(it.note) + '</span>' : '');
-        if (it.soon) {
-          nav.appendChild(el('div', cls, html));
-        } else {
+    TREE.forEach(function (t) {
+      var n = 0, inside = isHere(t.href);
+      (t.kids || []).forEach(function (g) { g.items.forEach(function (it) { n++; if (isHere(it.href)) inside = true; }); });
+      var top = el('div', 'nav-top' + (inside ? ' open in' : '') + (t.kids ? '' : ' leaf'));
+      var tw = el('span', 'tw', t.kids ? (inside ? '▾' : '▸') : '•');
+      top.appendChild(tw);
+      var lab;
+      if (t.href) { lab = el('a', 'lb' + (isHere(t.href) ? ' here' : ''), esc(t.label)); lab.href = t.href; }
+      else lab = el('span', 'lb', esc(t.label));
+      top.appendChild(lab);
+      if (t.kids) top.appendChild(el('span', 'cnt', String(n)));
+      nav.appendChild(top);
+      if (!t.kids) return;
+      var box = el('div', 'nav-kids');
+      t.kids.forEach(function (g) {
+        if (g.group) box.appendChild(el('div', 'nav-group', esc(g.group)));
+        g.items.forEach(function (it) {
+          var h = isHere(it.href);
+          var cls = 'nav-doc' + (it.soon ? ' soon' : '') + (h ? ' here' : '');
+          var html = esc(it.label) + (it.note ? '<span class="n">' + esc(it.note) + '</span>' : '') + (it.ext ? '<span class="n">↗</span>' : '');
+          if (it.soon) { box.appendChild(el('div', cls, html)); return; }
           var a = el('a', cls, html);
           a.href = it.href;
-          if (it.href === cur) a.setAttribute('aria-current', 'page');
-          nav.appendChild(a);
-        }
+          if (it.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+          if (h) a.setAttribute('aria-current', 'page');
+          box.appendChild(a);
+        });
       });
+      nav.appendChild(box);
+      function flip(e) {
+        if (e && e.target.closest('a')) return;
+        var on = !top.classList.contains('open');
+        top.classList.toggle('open', on); tw.textContent = on ? '▾' : '▸';
+      }
+      top.addEventListener('click', flip);
     });
 
     /* 本頁目錄 */
@@ -327,13 +403,17 @@
     btn.addEventListener('click', function () { toggle(!nav.classList.contains('open')); });
     mask.addEventListener('click', function () { toggle(false); });
     nav.addEventListener('click', function (e) {
-      if (e.target.closest('a') && window.innerWidth < 1180) toggle(false);
+      if (e.target.closest('a') && window.innerWidth < 1000) toggle(false);
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') toggle(false);
     });
     document.body.appendChild(mask);
     document.body.appendChild(btn);
+    var strip = el('button', null, '☰　全站目錄');
+    strip.id = 'navStrip';
+    strip.addEventListener('click', function () { toggle(true); });
+    document.body.insertBefore(strip, document.body.firstChild);
 
     /* 捲動高亮 */
     if (heads.length && 'IntersectionObserver' in window) {
@@ -364,7 +444,7 @@
     if (i !== -1) {
       var find = function (href) {
         var r = null;
-        SITE.forEach(function (s) { s.items.forEach(function (it) { if (it.href === href) r = it; }); });
+        SITE.forEach(function (it) { if (it.href === href) r = it; });
         return r;
       };
       var box = el('div', 'nav-updown');
@@ -386,6 +466,7 @@
     }
   }
 
+  if (typeof document === 'undefined') return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
 })();
