@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
 ========================================================================
- 135 拼音線上轉換器 v17（2026-12-11）　※ 產生器回填＋加戊制日拼
+ 135拼音轉換器 v17（2026-12-11）　※ 產生器回填＋加戊制日拼＋改名（本機檔名 135拼音轉換器_v17.html；v16 以前叫 ipa-convert）
  ⚠️ v17 起本頁是「產物」：版面與 JS 演算法在 ipa_convert\ipa_page.tpl.html，
     IPA 對照表由 ipa_core.py 匯出、日拼核心是 nippin_convert\nippin_core.js 原文，
     由 ipa_convert\build_ipa_web.py 組出。⛔ 不要直接改這份 HTML——改樣板或核心後重跑產生器。
@@ -11,7 +11,9 @@
   - 加戊制日拼：輸入多「日拼ローマ字」單選（カタカナ與注音一樣自動判別）＋數字調兩套勾選（不猜）；
     輸出多「日拼ローマ字」（本調＋連接號，同各拼）與「カタカナ」（跟注音列同一層：詞句音或本調）。
     ⛔ 未新增任何日拼對照表：整音節以注音為橋交給 NippinCore；日拼沒收的韻（ㄨㄛ、單唸 ㄣ）顯示 ？。
-  - 守門：ipa_convert\test_ipa_web_parity.py（node 實跑本頁 vs ipa_core／nippin_core／meipin_rules）。
+  - 守門：ipa_convert\test_ipa_web_parity.py（node 實跑本頁 vs ipa_core／nippin_core／meipin_rules／hanpin_core）。
+  - 漢拼副本 parseSyllable 補「帶調字母反查」（照抄核心）：`bê̄`、`m̌` 這類原本整個讀不進來。
+  - 修漢拼輸入：`ji+`（中聲）、`ji_`（低聲）原被讀成「輕聲帶值」；splitHanpinDual 改為逐條比照 hanpin_core._read_token。
 
 ========================================================================
  國際音標版線上轉換器 v16（2026-11-17）　※ 臺羅：零聲母鼻化寫 -nn
@@ -106,14 +108,14 @@ v7 → v8 變更（2026-10-05 臺羅 -nnh 反向修正）：
 -->
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>閩南語135拼音法 · 線上轉換器（注音・IPA・美拼・漢拼・臺羅・日拼）</title>
+<title>閩南語135拼音轉換器（注音・IPA・美拼・漢拼・臺羅・日拼）</title>
 <meta name="description" content="閩南語（臺語）拼音線上互轉：注音、國際音標（IPA）、美拼、漢拼、臺羅、日拼（ローマ字・カタカナ）一頁通轉。打任何一種，其它各軌同時輸出；變調只依連接號，附逐字拆解。">
-<link rel="canonical" href="https://bryenhsuttaigee.github.io/phonics/ipa-convert.html">
+<link rel="canonical" href="https://bryenhsuttaigee.github.io/phonics/convert.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="臺語學習網">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:url" content="https://bryenhsuttaigee.github.io/phonics/ipa-convert.html">
-<meta property="og:title" content="閩南語135拼音法 · 線上轉換器（注音・IPA・美拼・漢拼・臺羅・日拼）">
+<meta property="og:url" content="https://bryenhsuttaigee.github.io/phonics/convert.html">
+<meta property="og:title" content="閩南語135拼音轉換器（注音・IPA・美拼・漢拼・臺羅・日拼）">
 <meta property="og:description" content="注音、IPA、美拼、漢拼、臺羅、日拼一頁通轉：打任何一種，其它各軌同時輸出。">
 <meta property="og:image" content="https://bryenhsuttaigee.github.io/phonics/og/og-index.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -188,7 +190,7 @@ footer a{color:var(--cinnabar)}
 </style></head><body>
 <div class="hero"><div class="hero-in">
 <p class="booktitle">閩南語135拼音法 · 各版通用</p>
-<h1>線上轉換器　<span class="silver">注音 ⇄ 各拼</span></h1>
+<h1>135拼音轉換器　<span class="silver">注音 ⇄ 各拼</span></h1>
 <p class="sub2">注音、IPA、美拼、漢拼、臺羅、日拼——打任何一種，其它各軌同時輸出。沒有人該手打 IPA：輸入欄打純 ASCII，顯示層交給程式。</p>
 <span class="pill">v17 · 五制輸入（甲IPA／乙美拼／丙漢拼／丁臺羅／戊日拼）· 八軌輸出 · 逐符可逆</span>
 </div></div>
@@ -971,6 +973,13 @@ const HanpinCore = (function() {
                 '\u0233': {vowel: 'y', tone: '1'}, 'ý': {vowel: 'y', tone: '2'}, 'y\u030C': {vowel: 'y', tone: '3'}, 'ỳ': {vowel: 'y', tone: '4'},
                 'w\u0304': {vowel: 'w', tone: '1'}, 'ẃ': {vowel: 'w', tone: '2'}, 'w\u030C': {vowel: 'w', tone: '3'}, 'ẁ': {vowel: 'w', tone: '4'}
             };
+            // ⭐ 2026-12-11：照抄 hanpin_core.parse_syllable（2026-10-05 那段）——本核心產得出的帶調字母都要讀得回來
+            //   （TONE_DIACRITICS 反查）。原表缺 ê̄／ê̌（無預組字，ê＋組合調號）、ǖǘǚǜ、m／n 帶調 → 整個音節讀不進來。
+            for (const [_t, _vm] of Object.entries(TONE_DIACRITICS))
+                for (const [_v, _d] of Object.entries(_vm)) {
+                    const _k = _d.normalize('NFC');
+                    if (!(_k in diacriticMap)) diacriticMap[_k] = {vowel: _v, tone: _t};
+                }
             
             for (let [diacritic, info] of Object.entries(diacriticMap)) {
                 if (syl.includes(diacritic)) {
@@ -1820,28 +1829,42 @@ function zhuyinToTailo(zhuyin) {
 
 const H_OPT = {symbolType: 'standard', noToneMode: 'none', eFormat: 'ê'};
 
-/* 漢拼輸入的雙聲調前處理（移植自 ipa_gui_v1._split_hanpin_dual）
-   `à*`→旗標；`àˇ`→本調四聲＋變調三聲；`a23`→數字形。
-   ⚠️ 非做不可：漢拼核心對 `àˇ` 會默默吞掉第二個調符、對 `a23` 只留變調。 */
+/* 漢拼輸入的帶值前處理：逐條比照 hanpin_core._read_token（⛔ 只拆字串，不新增對照）。
+   字尾連續的調碼（123456789ˊˇˋ˙_+）——
+     兩個以上            → 最後一碼＝變調值、前一碼＝本調（a23、ji+1、ji+_）
+     只有一個，而且母音上已有調號 → 那一碼＝變調值（àˇ、ā_、ghǐnˊ）
+     其餘                → 就是這個字自己的調（ji+＝中聲、ji_＝低聲、ji0）
+   v17（2026-12-11 作者：「漢拼 ji+ 那個舊問題，照您建議修」）：舊版把字尾的 `+`／`_` 一律當變調值，
+   `ji+` 被讀成「輕聲帶值」，本頁自己輸出的漢拼丟回來讀不回去。
+   回傳 [本調漢拼, 注音側要接的尾巴]；尾巴＝注音調符、'1'（一聲）、'*'（只有旗標）或 ''。 */
+const HP_TONE_CHARS = '123456789ˊˇˋ˙_+', HP_DUAL_SECOND = 'ˊˇˋ˙_+1';
+const HP_TONED_VOWEL = /[āáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜếềểễệ]|ê[\u0300\u0301\u0304\u030C]/;
 function splitHanpinDual(tok) {
-  if (tok.length >= 2 && tok.endsWith('*')) return [tok.slice(0, -1), '*'];
-  if (tok.length >= 3 && /\d/.test(tok[tok.length - 1]) && /\d/.test(tok[tok.length - 2]))
-    return [tok.slice(0, -1), T.NUM_TO_ZH_TONE[tok[tok.length - 1]] || '*'];
-  if (tok.length >= 2 && '_+ˊˇˋ˙'.includes(tok[tok.length - 1]))
-    return [tok.slice(0, -1), tok[tok.length - 1]];
-  return [tok, ''];
+  let flag = '';
+  if (tok.length >= 2 && tok.endsWith('*')) { flag = '*'; tok = tok.slice(0, -1); }
+  let end = tok.length;
+  while (end > 0 && HP_TONE_CHARS.includes(tok[end - 1])) end--;
+  const n = tok.length - end, last = tok[tok.length - 1];
+  /* 變調值寫成注音側的尾巴：數字換成注音調符，一聲沒有調符就留 1 */
+  const tail = c => /\d/.test(c) ? (T.NUM_TO_ZH_TONE[c] === undefined ? '*' : (T.NUM_TO_ZH_TONE[c] || '1')) : c;
+  if (n >= 2) return [tok.slice(0, -1), tail(last)];
+  if (n === 1 && HP_DUAL_SECOND.includes(last) && HP_TONED_VOWEL.test(tok.slice(0, end))) return [tok.slice(0, end), tail(last)];
+  return [tok, flag];
 }
 
 /* 丙制：漢拼 → 注音 →（走既有管線） */
 function parseHanpin(tok) {
-  tok = (tok || '').trim().replace(/>/g, '');
+  tok = (tok || '').trim().normalize('NFC').replace(/>/g, '');
   if (!tok) return null;
   const [base, tail] = splitHanpinDual(tok);
   try {
     const p0 = HanpinCore.parseSyllable(base);
     if (!p0) return null;
-    const zh = stripSub(HanpinCore.generateBopomofo(p0, {symbolType: 'standard', noToneMode: 'none'}));
-    return zh ? parseZhuyin(zh + tail) : null;
+    let zh = stripSub(HanpinCore.generateBopomofo(p0, {symbolType: 'standard', noToneMode: 'none'}));
+    if (!zh) return null;
+    /* 帶值而本調是一聲（注音無調符）：一聲不能省，寫 1（ā_ → ㄚ1_；作者 2026-10-05） */
+    if (tail && tail !== '*' && !TONE_CHARS.has(zh[zh.length - 1])) zh += '1';
+    return parseZhuyin(zh + tail);
   } catch (e) { return null; }
 }
 

@@ -61,9 +61,9 @@
       { group: '裁定錄', d: '各套拼法裡，每一個音為什麼這樣定，逐條記下依據。', items: [
         { href: '/phonics/records.html',      label: '135拼音法 · 裁定錄' }
       ]},
-      { group: '拼音轉換器', d: '打注音，**六種拼法一次轉出來**，逐字拆解給您看；日拼另有專頁，片假名、羅馬字對照更細。', items: [
-        { href: '/phonics/ipa-convert.html',    label: '線上轉換器（注音・IPA・美拼・漢拼・臺羅・日拼）', note: '六種互轉' },
-        { href: '/phonics/nippin-convert.html', label: '日拼專頁（カタカナ・ローマ字）' }
+      { group: '拼音轉換器', d: '兩個版本：**六合一版**打注音，六種拼法一次轉出來，逐字拆解；**純日拼版**只做日拼，片假名、羅馬字對照更細。', items: [
+        { href: '/phonics/convert.html',        label: '135拼音轉換器（六合一版）', note: '注音・IPA・美拼・漢拼・臺羅・日拼' },
+        { href: '/phonics/nippin-convert.html', label: '日拼轉換器（純日拼版）', note: 'カタカナ・ローマ字' }
       ]}
     ]},
     { label: '閩南語（臺語）的用字',
