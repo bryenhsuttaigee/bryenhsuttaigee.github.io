@@ -1,6 +1,19 @@
 <!doctype html>
 <!--
 ========================================================================
+ 135 拼音線上轉換器 v17（2026-12-11）　※ 產生器回填＋加戊制日拼
+ ⚠️ v17 起本頁是「產物」：版面與 JS 演算法在 ipa_convert\ipa_page.tpl.html，
+    IPA 對照表由 ipa_core.py 匯出、日拼核心是 nippin_convert\nippin_core.js 原文，
+    由 ipa_convert\build_ipa_web.py 組出。⛔ 不要直接改這份 HTML——改樣板或核心後重跑產生器。
+
+ v16 → v17 變更（作者 2026-12-11：「拼音轉換能整合到一個網頁版嗎？（不含華語）」「依建議」）：
+  - 回填：v5～v16 的手工版原文收成樣板；產生器以 v16 原形重產，與 ipa-convert_v16.html 逐位元組相同。
+  - 加戊制日拼：輸入多「日拼ローマ字」單選（カタカナ與注音一樣自動判別）＋數字調兩套勾選（不猜）；
+    輸出多「日拼ローマ字」（本調＋連接號，同各拼）與「カタカナ」（跟注音列同一層：詞句音或本調）。
+    ⛔ 未新增任何日拼對照表：整音節以注音為橋交給 NippinCore；日拼沒收的韻（ㄨㄛ、單唸 ㄣ）顯示 ？。
+  - 守門：ipa_convert\test_ipa_web_parity.py（node 實跑本頁 vs ipa_core／nippin_core／meipin_rules）。
+
+========================================================================
  國際音標版線上轉換器 v16（2026-11-17）　※ 臺羅：零聲母鼻化寫 -nn
 
  v15 → v16 變更：
@@ -93,18 +106,18 @@ v7 → v8 變更（2026-10-05 臺羅 -nnh 反向修正）：
 -->
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>閩南語135拼音法 · 國際音標版 · 線上轉換器</title>
-<meta name="description" content="注音 ⇄ 國際音標（IPA）線上互轉：輸入層打純 ASCII 調值（kut3.、sia~5），顯示層自動生成 IPA 音段與趙氏調符。雙層制逐符可逆，支援完整形／簡化形、教學角標與逐字拆解。">
+<title>閩南語135拼音法 · 線上轉換器（注音・IPA・美拼・漢拼・臺羅・日拼）</title>
+<meta name="description" content="閩南語（臺語）拼音線上互轉：注音、國際音標（IPA）、美拼、漢拼、臺羅、日拼（ローマ字・カタカナ）一頁通轉。打任何一種，其它各軌同時輸出；變調只依連接號，附逐字拆解。">
 <link rel="canonical" href="https://bryenhsuttaigee.github.io/phonics/ipa-convert.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="臺語學習網">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:url" content="https://bryenhsuttaigee.github.io/phonics/ipa-convert.html">
-<meta property="og:title" content="閩南語135拼音法 · 國際音標版 · 線上轉換器">
-<meta property="og:description" content="沒有人該手打 IPA：輸入欄打 ASCII，IPA 顯示層交給程式。注音 ⇄ IPA 雙向、逐符可逆。">
+<meta property="og:title" content="閩南語135拼音法 · 線上轉換器（注音・IPA・美拼・漢拼・臺羅・日拼）">
+<meta property="og:description" content="注音、IPA、美拼、漢拼、臺羅、日拼一頁通轉：打任何一種，其它各軌同時輸出。">
 <meta property="og:image" content="https://bryenhsuttaigee.github.io/phonics/og/og-index.png">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@500;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#101C2B;--bone:#F4EDDE;--steel:#9AA5B1;--graphite:#33383F;--moss:#2E6E4E;
 --cinnabar:#C43A26;--gold:#C9972B;--line:#D8CCB4;--mono:"Roboto Mono","Consolas",monospace;--paper:#FFFDF7}
@@ -166,12 +179,18 @@ details summary{cursor:pointer;font-weight:700}
 footer{border-top:1px solid var(--line);margin-top:2.4rem;padding-top:1rem;color:#6B7480;font-size:.86rem}
 footer a{color:var(--cinnabar)}
 .scroll-x{overflow-x:auto}
+/* v17 日拼：カタカナ的小字＝假名層唯一的排版（值同 nippin-convert）；ng／ʰ 是真字元 */
+.out .v.ka,td.ka{font-family:"Noto Sans TC","Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;color:var(--moss);font-weight:500}
+.co{font-size:.72em;vertical-align:-.02em;letter-spacing:0}
+.coR{font-size:.72em;vertical-align:.20em;margin-right:-.04em;letter-spacing:0}
+.kimk{font-family:var(--mono);font-size:.8em;vertical-align:.34em;margin-left:.01em;color:var(--cinnabar)}
+.nasmk{font-family:var(--mono);font-size:.82em;vertical-align:.08em;margin-right:.02em;color:var(--cinnabar)}
 </style></head><body>
 <div class="hero"><div class="hero-in">
-<p class="booktitle">閩南語135拼音法 · 國際音標（IPA）版</p>
-<h1>線上轉換器　<span class="silver">注音 ⇄ IPA</span></h1>
-<p class="sub2">沒有人該手打 IPA。輸入欄打純 ASCII 的調值寫法，顯示層的音段與趙氏調符交給程式——這正是雙層制存在的理由。</p>
-<span class="pill">v16 · 四制輸入（甲IPA／乙美拼／丙漢拼／丁臺羅）· 六軌輸出 · 逐符可逆</span>
+<p class="booktitle">閩南語135拼音法 · 各版通用</p>
+<h1>線上轉換器　<span class="silver">注音 ⇄ 各拼</span></h1>
+<p class="sub2">注音、IPA、美拼、漢拼、臺羅、日拼——打任何一種，其它各軌同時輸出。沒有人該手打 IPA：輸入欄打純 ASCII，顯示層交給程式。</p>
+<span class="pill">v17 · 五制輸入（甲IPA／乙美拼／丙漢拼／丁臺羅／戊日拼）· 八軌輸出 · 逐符可逆</span>
 </div></div>
 <main>
 
@@ -182,10 +201,16 @@ footer a{color:var(--cinnabar)}
     <label><input type="radio" name="mode" id="md_m"> <b>乙制：美拼</b></label>
     <label><input type="radio" name="mode" id="md_h"> <b>丙制：漢拼</b></label>
     <label><input type="radio" name="mode" id="md_t"> <b>丁制：臺羅</b></label>
+    <label class="tip" title="日文版書的ローマ字（r＝ㄌ、sngia＝聲）。カタカナ不必選，與注音一樣自動判別。"><input type="radio" name="mode" id="md_n"> <b>戊制：日拼ローマ字</b></label>
+  </div>
+  <div class="opts" id="dgrow" style="margin:0 0 .5rem;display:none">
+    <span>日拼數字調：</span>
+    <label class="tip" title="數字＝調號代號：9 低、0 中、1 一聲、2 二聲、3 三聲、4 四聲、5 輕聲（與美拼、漢拼同一套）"><input type="radio" name="dg" id="dg_t" checked> 調號數字（9 0 1-5，同美拼・漢拼）</label>
+    <label class="tip" title="數字＝音高：1 低、3 中、5 高、35 升、113 沈、53 降、. 頓（與 IPA 調值同）。兩套意思相反，程式不猜，要先選"><input type="radio" name="dg" id="dg_p"> 音高數字（1 3 5，同 IPA）</label>
   </div>
   <!-- ⚠️ 不要給 value：預設要是空的，游標一進來就能打。範例用下面的鈕帶入。 -->
   <input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus
-         placeholder="打注音（ㄍㄨㄊ˙）或 IPA 輸入層（kut3.）——Enter＝複製勾選的輸出">
+         placeholder="打注音（ㄍㄨㄊ˙）、カタカナ（クツ·）或上面選的那一制——Enter＝複製勾選的輸出">
   <p class="hint" id="kind"></p>
   <div class="exs">
     <button data-v="kut3.">骨 kut3.</button>
@@ -204,6 +229,12 @@ footer a{color:var(--cinnabar)}
     <button data-v="xngia1" data-m="h">聲 xngia1（漢拼）</button>
     <button data-v="kut" data-m="t">骨 kut（臺羅）</button>
     <button data-v="siann" data-m="t">聲 siann（臺羅）</button>
+    <button data-v="kut." data-m="n">骨 kut.（日拼）</button>
+    <button data-v="クツ·" data-m="n">骨 クツ·</button>
+    <button data-v="sngia" data-m="n">聲 sngia（日拼）</button>
+    <button data-v="png+" data-m="n">飯 png+（日拼）</button>
+    <button data-v="giok+-ran~-hue" data-m="n">玉蘭花（日拼）</button>
+    <button data-v="ai_ ri\_" data-m="n">愛你（特殊變調）</button>
   </div>
   <div class="opts">
     <label><input type="checkbox" id="full"> 完整調符（滿拍平調雙符 <span class="ipa">ɕĩã˥˥</span>；半拍 <span class="ipa">kut˥·</span>）</label>
@@ -227,6 +258,8 @@ IPA 與各拼依裁定 D 永遠保留連接號，不受此勾選影響。"><inpu
     <label><input type="checkbox" class="orow" data-row="mp"> 美拼</label>
     <label><input type="checkbox" class="orow" data-row="hp"> 漢拼</label>
     <label><input type="checkbox" class="orow" data-row="tl"> 臺羅</label>
+    <label><input type="checkbox" class="orow" data-row="np"> 日拼ローマ字</label>
+    <label class="tip" title="カタカナ與注音同一層：預設詞句音（依連接號），按右上角的鈕就一起換成本調。小字在純文字裡會變回大字——按這一列的「複製」會附格式，貼到 Word／PowerPoint 保留小字。"><input type="checkbox" class="orow" data-row="ka"> カタカナ</label>
   </div>
   <p class="swaphint" id="swaphint"></p>
   <div class="out">
@@ -236,6 +269,8 @@ IPA 與各拼依裁定 D 永遠保留連接號，不受此勾選影響。"><inpu
     <span class="k" id="k_mp" style="display:none">美拼</span><span class="v inp" id="o_mp" style="display:none"></span><button class="cp" id="b_mp" data-t="o_mp" style="display:none">複製</button>
     <span class="k" id="k_hp" style="display:none">漢拼</span><span class="v inp" id="o_hp" style="display:none"></span><button class="cp" id="b_hp" data-t="o_hp" style="display:none">複製</button>
     <span class="k" id="k_tl" style="display:none">臺羅</span><span class="v inp" id="o_tl" style="display:none"></span><button class="cp" id="b_tl" data-t="o_tl" style="display:none">複製</button>
+    <span class="k" id="k_np" style="display:none">日拼ローマ字</span><span class="v inp" id="o_np" style="display:none"></span><button class="cp" id="b_np" data-t="o_np" style="display:none">複製</button>
+    <span class="k" id="k_ka" style="display:none">カタカナ</span><span class="v ka" id="o_ka" style="display:none"></span><button class="cp" id="b_ka" data-t="o_ka" style="display:none">複製</button>
   </div>
 </div>
 
@@ -277,6 +312,12 @@ IPA 輸出一律不帶旗標——特殊變調改在逐字拆解標示。</p>
 <p class="hint">乙制對照表為依總表與美拼完整版實表手植之第一版；回填 <code>ipa_core.py</code> 後將改由核心匯出。</p>
 </details>
 
+<details><summary>戊制怎麼打（日拼）</summary>
+<p>選「戊制：日拼ローマ字」後照日文版書的寫法打：一行一個字母（<code>r</code>＝ㄌ，打 <code>l</code> 也收）、送氣加 <code>h</code>、鼻化＝聲母後加 <code>ng</code>（<code>sngia</code>）；調號尾碼 <code>¯</code>（可省）<code>/ ~ \ . + _</code>，頓打鍵盤的句點。<b>カタカナ不必選</b>——與注音一樣逐字自動判別（<span class="ka">クツ·</span>），平假名也收。</p>
+<p class="hint">⚠️ 數字調有兩套、意思相反：<b>調號數字</b>（<code>9 0 1-5</code>，同美拼・漢拼）與<b>音高數字</b>（<code>1 3 5 35 113 53</code>，同 IPA）。選了戊制或打了カタカナ，輸入框上方會出現選項——程式不猜，要先選。</p>
+<p class="hint">輸出的 <b>日拼ローマ字</b> 與各拼一樣永遠寫本調＋連接號；<b>カタカナ</b> 跟注音列同一層（預設詞句音）。日拼還沒有寫法的韻（<code>ㄨㄛ</code>、單唸的 <code>ㄣ</code>）會顯示 <code>？</code>。聲調表、聲母表、假名組成與複製字級在 <a href="/phonics/nippin-convert.html">日拼專頁</a>。</p>
+</details>
+
 <details><summary>變調怎麼算</summary>
 <p><b>只依連接號</b>：音節後接 <code>-</code> 變一次、<code>--</code> 變兩次，沒打就不變（空白＝詞界）。
 <b>本程式不自行判斷變調</b>——變調很複雜，那是人腦與斷句法的事。</p>
@@ -289,12 +330,341 @@ IPA 顯示轉成變調後的實際讀法，<b>注音同時反向轉回本調</b>
 </details>
 
 <footer>
-<p>本頁的對照表由 <b>IPA 核心程式自動匯出</b>——規則只有一份，改核心這頁就跟著對，不是另抄一份。</p>
-<p>延伸：<a href="/phonics/ipa.html">國際音標版 · 完整版</a>（論述）｜<a href="/phonics/ipa-chart.html">聲母 × 韻母對照表</a>（查表面）</p>
+<p>本頁的 IPA 對照表與日拼轉換程式由<b>各自的核心程式自動匯出</b>——規則只有一份，改核心這頁就跟著對，不是另抄一份。</p>
+<p>延伸：<a href="/phonics/ipa.html">國際音標版 · 完整版</a>（論述）｜<a href="/phonics/ipa-chart.html">聲母 × 韻母對照表</a>（查表面）｜<a href="/phonics/nippin-convert.html">日拼專頁</a>（假名組成・複製字級）</p>
 <p class="hint">組合符號（<span class="ipa">ĩã</span> 疊符、<span class="ipa">ŋ̍</span> 成音節豎、<span class="ipa">p̚</span> 角標）在一般字型可能錯位；學術輸出請裝 Charis SIL 或 Doulos SIL。</p>
 造訪次數：<span id="visit-count">…</span>
 </footer>
 </main>
+<script>
+/* 日拼核心（JS 版）—— ⛔ 本檔是「演算法」：表一律由 build_nippin_web.py 從 nippin_core.py 匯出注入（{"ALL_RIMES": ["a", "i", "u", "e", "o", "uh", "ai", "ao", "am", "an", "ang", "ong", "ap", "at", "ak", "ip", "it", "ik", "up", "ut", "uk", "ep", "et", "ek", "op", "ot", "ok", "ia", "iu", "iao", "ien", "iam", "iang", "iong", "in", "ing", "im", "iap", "iat", "iak", "iok", "iuh", "ua", "ue", "ui", "uai", "uan", "uang", "un", "uat", "ng", "m", "om", "io", "uet"], "CARRIER": {"ア": {"a": ["ア", ""], "e": ["エ", ""], "i": ["イ", ""], "o": ["オ", ""], "u": ["ウ", ""], "ya": ["ヤ", ""], "ye": ["イ", "エ"], "yo": ["ヨ", ""]}, "カ": {"a": ["カ", ""], "e": ["ケ", ""], "i": ["キ", ""], "o": ["コ", ""], "u": ["ク", ""], "ya": ["キャ", ""], "ye": ["キェ", ""], "yo": ["キョ", ""]}, "ガ": {"a": ["ガ", ""], "e": ["ゲ", ""], "i": ["ギ", ""], "o": ["ゴ", ""], "u": ["グ", ""], "ya": ["ギャ", ""], "ye": ["ギェ", ""], "yo": ["ギョ", ""]}, "サ": {"a": ["サ", ""], "e": ["セ", ""], "i": ["シ", ""], "o": ["ソ", ""], "u": ["ス", ""], "ya": ["シャ", ""], "ye": ["シェ", ""], "yo": ["ショ", ""]}, "ザ": {"a": ["ザ", ""], "e": ["ゼ", ""], "i": ["ジ", ""], "o": ["ゾ", ""], "u": ["ズ", ""], "ya": ["ジャ", ""], "ye": ["ジェ", ""], "yo": ["ジョ", ""]}, "タ": {"a": ["タ", ""], "e": ["テ", ""], "i": ["ティ", ""], "o": ["ト", ""], "u": ["トゥ", ""], "ya": ["ティ", "ヤ"], "ye": ["ティ", "エ"], "yo": ["ティ", "ヨ"]}, "ツァ": {"a": ["ツァ", ""], "e": ["ツェ", ""], "i": ["チ", ""], "o": ["ツォ", ""], "u": ["ツ", ""], "ya": ["チャ", ""], "ye": ["チェ", ""], "yo": ["チョ", ""]}, "ナ": {"a": ["ナ", ""], "e": ["ネ", ""], "i": ["ニ", ""], "o": ["ノ", ""], "u": ["ヌ", ""], "ya": ["ニャ", ""], "ye": ["ニェ", ""], "yo": ["ニョ", ""]}, "ハ": {"a": ["ハ", ""], "e": ["ヘ", ""], "i": ["ヒ", ""], "o": ["ホ", ""], "u": ["フ", ""], "ya": ["ヒャ", ""], "ye": ["ヒェ", ""], "yo": ["ヒョ", ""]}, "バ": {"a": ["バ", ""], "e": ["ベ", ""], "i": ["ビ", ""], "o": ["ボ", ""], "u": ["ブ", ""], "ya": ["ビャ", ""], "ye": ["ビェ", ""], "yo": ["ビョ", ""]}, "パ": {"a": ["パ", ""], "e": ["ペ", ""], "i": ["ピ", ""], "o": ["ポ", ""], "u": ["プ", ""], "ya": ["ピャ", ""], "ye": ["ピェ", ""], "yo": ["ピョ", ""]}, "マ": {"a": ["マ", ""], "e": ["メ", ""], "i": ["ミ", ""], "o": ["モ", ""], "u": ["ム", ""], "ya": ["ミャ", ""], "ye": ["ミェ", ""], "yo": ["ミョ", ""]}, "ラ": {"a": ["ラ", ""], "e": ["レ", ""], "i": ["リ", ""], "o": ["ロ", ""], "u": ["ル", ""], "ya": ["リャ", ""], "ye": ["リェ", ""], "yo": ["リョ", ""]}}, "CODA_KANA": {"k": "ク", "m": "ム", "n": "ヌ", "ng": "ン", "p": "プ", "t": "ツ"}, "DUAL_SEP": ">", "FLAG": "*", "NUM_TO_ZHUYIN_TONE": {"0": "+", "1": "", "2": "ˊ", "3": "ˇ", "4": "ˋ", "5": "˙", "9": "_"}, "ONSET_ROW": {"": ["ア", false], "b": ["バ", false], "g": ["ガ", false], "h": ["ハ", false], "k": ["カ", false], "kh": ["カ", true], "m": ["マ", false], "n": ["ナ", false], "p": ["パ", false], "ph": ["パ", true], "r": ["ラ", false], "s": ["サ", false], "t": ["タ", false], "th": ["タ", true], "ts": ["ツァ", false], "tsh": ["ツァ", true], "z": ["ザ", false]}, "ONSET_ZHUYIN": {"": "", "ㄅ": "p", "ㄅㄏ": "b", "ㄆ": "ph", "ㄇ": "m", "ㄉ": "t", "ㄊ": "th", "ㄋ": "n", "ㄌ": "r", "ㄍ": "k", "ㄍㄏ": "g", "ㄎ": "kh", "ㄏ": "h", "ㄐ": "ts", "ㄑ": "tsh", "ㄒ": "s", "ㄖ": "z", "ㄗ": "ts", "ㄘ": "tsh", "ㄙ": "s"}, "PITCH_TO_CODE": {".": "light", "1": "low", "113": "t3", "3": "mid", "3.": "light", "35": "t2", "5": "t1", "53": "t4"}, "RIMES": ["a", "i", "u", "e", "o", "uh", "ai", "ao", "am", "an", "ang", "ong", "ap", "at", "ak", "ip", "it", "ik", "up", "ut", "uk", "ep", "et", "ek", "op", "ot", "ok", "ia", "iu", "iao", "ien", "iam", "iang", "iong", "in", "ing", "im", "iap", "iat", "iak", "iok", "iuh", "ua", "ue", "ui", "uai", "uan", "uang", "un", "uat", "ng", "m"], "RIME_KANA": {"a": ["a", "", ""], "ai": ["a", "イ", ""], "ak": ["a", "", "k"], "am": ["a", "", "m"], "an": ["a", "", "n"], "ang": ["a", "", "ng"], "ao": ["a", "オ", ""], "ap": ["a", "", "p"], "at": ["a", "", "t"], "e": ["e", "", ""], "ek": ["e", "", "k"], "ep": ["e", "", "p"], "et": ["e", "", "t"], "i": ["i", "", ""], "ia": ["ya", "", ""], "iak": ["ya", "", "k"], "iam": ["ya", "", "m"], "iang": ["ya", "", "ng"], "iao": ["ya", "オ", ""], "iap": ["ya", "", "p"], "iat": ["ya", "", "t"], "ien": ["ye", "", "n"], "ik": ["i", "", "k"], "im": ["i", "", "m"], "in": ["i", "", "n"], "ing": ["i", "", "ng"], "io": ["yo", "", ""], "iok": ["yo", "", "k"], "iong": ["yo", "", "ng"], "ip": ["i", "", "p"], "it": ["i", "", "t"], "iu": ["i", "ウ", ""], "iuh": ["i", "ヲ", ""], "m": ["u", "", "m"], "ng": ["u", "", "ng"], "o": ["o", "", ""], "ok": ["o", "", "k"], "om": ["o", "", "m"], "ong": ["o", "", "ng"], "op": ["o", "", "p"], "ot": ["o", "", "t"], "u": ["u", "", ""], "ua": ["u", "ア", ""], "uai": ["u", "アイ", ""], "uan": ["u", "ア", "n"], "uang": ["u", "ア", "ng"], "uat": ["u", "ア", "t"], "ue": ["u", "エ", ""], "uet": ["u", "エ", "t"], "uh": ["u", "ヲ", ""], "ui": ["u", "イ", ""], "uk": ["u", "", "k"], "un": ["u", "", "n"], "up": ["u", "", "p"], "ut": ["u", "", "t"]}, "RIME_TO_ZHUYIN": {"a": "ㄚ", "ai": "ㄞ", "ak": "ㄚㄎ", "am": "ㄚㄇ", "an": "ㄢ", "ang": "ㄤ", "ao": "ㄠ", "ap": "ㄚㄆ", "at": "ㄚㄊ", "e": "ㄝ", "ek": "ㄝㄎ", "ep": "ㄝㄆ", "et": "ㄝㄊ", "i": "ㄧ", "ia": "ㄧㄚ", "iak": "ㄧㄚㄎ", "iam": "ㄧㄚㄇ", "iang": "ㄧㄤ", "iao": "ㄧㄠ", "iap": "ㄧㄚㄆ", "iat": "ㄧㄚㄊ", "ien": "ㄧㄢ", "ik": "ㄧㄎ", "im": "ㄧㄇ", "in": "ㄧㄣ", "ing": "ㄧㄥ", "io": "ㄧㄛ", "iok": "ㄩㄎ", "iong": "ㄩㄥ", "ip": "ㄧㄆ", "it": "ㄧㄊ", "iu": "ㄧㄨ", "iuh": "ㄧㄜ", "m": "ㄇ", "ng": "ㄥ", "o": "ㄛ", "ok": "ㄛㄎ", "om": "ㄛㄇ", "ong": "ㄛㄥ", "op": "ㄛㄆ", "ot": "ㄛㄊ", "u": "ㄨ", "ua": "ㄨㄚ", "uai": "ㄨㄞ", "uan": "ㄨㄢ", "uang": "ㄨㄤ", "uat": "ㄨㄚㄊ", "ue": "ㄨㄝ", "uet": "ㄩㄝㄊ", "uh": "ㄜ", "ui": "ㄨㄧ", "uk": "ㄨㄎ", "un": "ㄨㄣ", "up": "ㄨㄆ", "ut": "ㄨㄊ"}, "RIME_ZHUYIN": {"ㄇ": "m", "ㄚ": "a", "ㄚㄆ": "ap", "ㄚㄇ": "am", "ㄚㄊ": "at", "ㄚㄎ": "ak", "ㄚㄥ": "ang", "ㄛ": "o", "ㄛㄆ": "op", "ㄛㄇ": "om", "ㄛㄊ": "ot", "ㄛㄎ": "ok", "ㄛㄥ": "ong", "ㄜ": "uh", "ㄝ": "e", "ㄝㄆ": "ep", "ㄝㄊ": "et", "ㄝㄎ": "ek", "ㄞ": "ai", "ㄠ": "ao", "ㄢ": "an", "ㄤ": "ang", "ㄥ": "ng", "ㄧ": "i", "ㄧㄆ": "ip", "ㄧㄇ": "im", "ㄧㄊ": "it", "ㄧㄎ": "ik", "ㄧㄚ": "ia", "ㄧㄚㄆ": "iap", "ㄧㄚㄇ": "iam", "ㄧㄚㄊ": "iat", "ㄧㄚㄎ": "iak", "ㄧㄛ": "io", "ㄧㄛㄎ": "iok", "ㄧㄛㄥ": "iong", "ㄧㄜ": "iuh", "ㄧㄝㄣ": "ien", "ㄧㄠ": "iao", "ㄧㄢ": "ien", "ㄧㄣ": "in", "ㄧㄤ": "iang", "ㄧㄥ": "ing", "ㄧㄨ": "iu", "ㄨ": "u", "ㄨㄆ": "up", "ㄨㄊ": "ut", "ㄨㄎ": "uk", "ㄨㄚ": "ua", "ㄨㄚㄊ": "uat", "ㄨㄝ": "ue", "ㄨㄝㄊ": "uet", "ㄨㄞ": "uai", "ㄨㄢ": "uan", "ㄨㄣ": "un", "ㄨㄤ": "uang", "ㄨㄧ": "ui", "ㄩㄎ": "iok", "ㄩㄝㄊ": "uet", "ㄩㄥ": "iong"}, "ROW_ORDER": ["", "k", "kh", "g", "s", "z", "t", "th", "ts", "tsh", "n", "h", "m", "p", "ph", "b", "r"], "SANDHI": {"light": "t4", "low": "t4", "mid": "low", "t1": "mid", "t2": "t2", "t3": "mid", "t4": "t1"}, "SYM_TO_CODE": {"+": "mid", ".": "light", "/": "t2", "\\": "t4", "_": "low", "~": "t3", "¥": "t4", "¯": "t1", "·": "light", "ˉ": "t1", "̄": "t1", "〜": "t3", "・": "light", "＋": "mid", "／": "t2", "＼": "t4", "＿": "low", "～": "t3", "･": "light", "￣": "t1", "￥": "t4"}, "TAIWAN_TO_CODE": {"0": "mid", "1": "t1", "2": "t2", "3": "t3", "4": "t4", "5": "light", "9": "low"}, "TONE_PITCH": {"light": ".", "low": "1", "mid": "3", "t1": "5", "t2": "35", "t3": "113", "t4": "53"}, "TONE_SYM": {"light": "·", "low": "_", "mid": "+", "t1": "¯", "t2": "/", "t3": "~", "t4": "\\"}, "TONE_TAIWAN": {"light": "5", "low": "9", "mid": "0", "t1": "1", "t2": "2", "t3": "3", "t4": "4"}, "TONE_ZHUYIN": {"light": "˙", "low": "_", "mid": "+", "t1": "", "t2": "ˊ", "t3": "ˇ", "t4": "ˋ"}, "ZHUYIN_TO_CODE": {"": "t1", "\"": "mid", "'": "low", "+": "mid", "_": "low", "ˇ": "t3", "ˊ": "t2", "ˋ": "t4", "˙": "light"}}）。
+   逐函式對照 nippin_core.py；改演算法要兩邊同改，並跑 test_nippin_js_parity.py（node 實跑）。 */
+(function (root) {
+'use strict';
+const T = {"ALL_RIMES": ["a", "i", "u", "e", "o", "uh", "ai", "ao", "am", "an", "ang", "ong", "ap", "at", "ak", "ip", "it", "ik", "up", "ut", "uk", "ep", "et", "ek", "op", "ot", "ok", "ia", "iu", "iao", "ien", "iam", "iang", "iong", "in", "ing", "im", "iap", "iat", "iak", "iok", "iuh", "ua", "ue", "ui", "uai", "uan", "uang", "un", "uat", "ng", "m", "om", "io", "uet"], "CARRIER": {"ア": {"a": ["ア", ""], "e": ["エ", ""], "i": ["イ", ""], "o": ["オ", ""], "u": ["ウ", ""], "ya": ["ヤ", ""], "ye": ["イ", "エ"], "yo": ["ヨ", ""]}, "カ": {"a": ["カ", ""], "e": ["ケ", ""], "i": ["キ", ""], "o": ["コ", ""], "u": ["ク", ""], "ya": ["キャ", ""], "ye": ["キェ", ""], "yo": ["キョ", ""]}, "ガ": {"a": ["ガ", ""], "e": ["ゲ", ""], "i": ["ギ", ""], "o": ["ゴ", ""], "u": ["グ", ""], "ya": ["ギャ", ""], "ye": ["ギェ", ""], "yo": ["ギョ", ""]}, "サ": {"a": ["サ", ""], "e": ["セ", ""], "i": ["シ", ""], "o": ["ソ", ""], "u": ["ス", ""], "ya": ["シャ", ""], "ye": ["シェ", ""], "yo": ["ショ", ""]}, "ザ": {"a": ["ザ", ""], "e": ["ゼ", ""], "i": ["ジ", ""], "o": ["ゾ", ""], "u": ["ズ", ""], "ya": ["ジャ", ""], "ye": ["ジェ", ""], "yo": ["ジョ", ""]}, "タ": {"a": ["タ", ""], "e": ["テ", ""], "i": ["ティ", ""], "o": ["ト", ""], "u": ["トゥ", ""], "ya": ["ティ", "ヤ"], "ye": ["ティ", "エ"], "yo": ["ティ", "ヨ"]}, "ツァ": {"a": ["ツァ", ""], "e": ["ツェ", ""], "i": ["チ", ""], "o": ["ツォ", ""], "u": ["ツ", ""], "ya": ["チャ", ""], "ye": ["チェ", ""], "yo": ["チョ", ""]}, "ナ": {"a": ["ナ", ""], "e": ["ネ", ""], "i": ["ニ", ""], "o": ["ノ", ""], "u": ["ヌ", ""], "ya": ["ニャ", ""], "ye": ["ニェ", ""], "yo": ["ニョ", ""]}, "ハ": {"a": ["ハ", ""], "e": ["ヘ", ""], "i": ["ヒ", ""], "o": ["ホ", ""], "u": ["フ", ""], "ya": ["ヒャ", ""], "ye": ["ヒェ", ""], "yo": ["ヒョ", ""]}, "バ": {"a": ["バ", ""], "e": ["ベ", ""], "i": ["ビ", ""], "o": ["ボ", ""], "u": ["ブ", ""], "ya": ["ビャ", ""], "ye": ["ビェ", ""], "yo": ["ビョ", ""]}, "パ": {"a": ["パ", ""], "e": ["ペ", ""], "i": ["ピ", ""], "o": ["ポ", ""], "u": ["プ", ""], "ya": ["ピャ", ""], "ye": ["ピェ", ""], "yo": ["ピョ", ""]}, "マ": {"a": ["マ", ""], "e": ["メ", ""], "i": ["ミ", ""], "o": ["モ", ""], "u": ["ム", ""], "ya": ["ミャ", ""], "ye": ["ミェ", ""], "yo": ["ミョ", ""]}, "ラ": {"a": ["ラ", ""], "e": ["レ", ""], "i": ["リ", ""], "o": ["ロ", ""], "u": ["ル", ""], "ya": ["リャ", ""], "ye": ["リェ", ""], "yo": ["リョ", ""]}}, "CODA_KANA": {"k": "ク", "m": "ム", "n": "ヌ", "ng": "ン", "p": "プ", "t": "ツ"}, "DUAL_SEP": ">", "FLAG": "*", "NUM_TO_ZHUYIN_TONE": {"0": "+", "1": "", "2": "ˊ", "3": "ˇ", "4": "ˋ", "5": "˙", "9": "_"}, "ONSET_ROW": {"": ["ア", false], "b": ["バ", false], "g": ["ガ", false], "h": ["ハ", false], "k": ["カ", false], "kh": ["カ", true], "m": ["マ", false], "n": ["ナ", false], "p": ["パ", false], "ph": ["パ", true], "r": ["ラ", false], "s": ["サ", false], "t": ["タ", false], "th": ["タ", true], "ts": ["ツァ", false], "tsh": ["ツァ", true], "z": ["ザ", false]}, "ONSET_ZHUYIN": {"": "", "ㄅ": "p", "ㄅㄏ": "b", "ㄆ": "ph", "ㄇ": "m", "ㄉ": "t", "ㄊ": "th", "ㄋ": "n", "ㄌ": "r", "ㄍ": "k", "ㄍㄏ": "g", "ㄎ": "kh", "ㄏ": "h", "ㄐ": "ts", "ㄑ": "tsh", "ㄒ": "s", "ㄖ": "z", "ㄗ": "ts", "ㄘ": "tsh", "ㄙ": "s"}, "PITCH_TO_CODE": {".": "light", "1": "low", "113": "t3", "3": "mid", "3.": "light", "35": "t2", "5": "t1", "53": "t4"}, "RIMES": ["a", "i", "u", "e", "o", "uh", "ai", "ao", "am", "an", "ang", "ong", "ap", "at", "ak", "ip", "it", "ik", "up", "ut", "uk", "ep", "et", "ek", "op", "ot", "ok", "ia", "iu", "iao", "ien", "iam", "iang", "iong", "in", "ing", "im", "iap", "iat", "iak", "iok", "iuh", "ua", "ue", "ui", "uai", "uan", "uang", "un", "uat", "ng", "m"], "RIME_KANA": {"a": ["a", "", ""], "ai": ["a", "イ", ""], "ak": ["a", "", "k"], "am": ["a", "", "m"], "an": ["a", "", "n"], "ang": ["a", "", "ng"], "ao": ["a", "オ", ""], "ap": ["a", "", "p"], "at": ["a", "", "t"], "e": ["e", "", ""], "ek": ["e", "", "k"], "ep": ["e", "", "p"], "et": ["e", "", "t"], "i": ["i", "", ""], "ia": ["ya", "", ""], "iak": ["ya", "", "k"], "iam": ["ya", "", "m"], "iang": ["ya", "", "ng"], "iao": ["ya", "オ", ""], "iap": ["ya", "", "p"], "iat": ["ya", "", "t"], "ien": ["ye", "", "n"], "ik": ["i", "", "k"], "im": ["i", "", "m"], "in": ["i", "", "n"], "ing": ["i", "", "ng"], "io": ["yo", "", ""], "iok": ["yo", "", "k"], "iong": ["yo", "", "ng"], "ip": ["i", "", "p"], "it": ["i", "", "t"], "iu": ["i", "ウ", ""], "iuh": ["i", "ヲ", ""], "m": ["u", "", "m"], "ng": ["u", "", "ng"], "o": ["o", "", ""], "ok": ["o", "", "k"], "om": ["o", "", "m"], "ong": ["o", "", "ng"], "op": ["o", "", "p"], "ot": ["o", "", "t"], "u": ["u", "", ""], "ua": ["u", "ア", ""], "uai": ["u", "アイ", ""], "uan": ["u", "ア", "n"], "uang": ["u", "ア", "ng"], "uat": ["u", "ア", "t"], "ue": ["u", "エ", ""], "uet": ["u", "エ", "t"], "uh": ["u", "ヲ", ""], "ui": ["u", "イ", ""], "uk": ["u", "", "k"], "un": ["u", "", "n"], "up": ["u", "", "p"], "ut": ["u", "", "t"]}, "RIME_TO_ZHUYIN": {"a": "ㄚ", "ai": "ㄞ", "ak": "ㄚㄎ", "am": "ㄚㄇ", "an": "ㄢ", "ang": "ㄤ", "ao": "ㄠ", "ap": "ㄚㄆ", "at": "ㄚㄊ", "e": "ㄝ", "ek": "ㄝㄎ", "ep": "ㄝㄆ", "et": "ㄝㄊ", "i": "ㄧ", "ia": "ㄧㄚ", "iak": "ㄧㄚㄎ", "iam": "ㄧㄚㄇ", "iang": "ㄧㄤ", "iao": "ㄧㄠ", "iap": "ㄧㄚㄆ", "iat": "ㄧㄚㄊ", "ien": "ㄧㄢ", "ik": "ㄧㄎ", "im": "ㄧㄇ", "in": "ㄧㄣ", "ing": "ㄧㄥ", "io": "ㄧㄛ", "iok": "ㄩㄎ", "iong": "ㄩㄥ", "ip": "ㄧㄆ", "it": "ㄧㄊ", "iu": "ㄧㄨ", "iuh": "ㄧㄜ", "m": "ㄇ", "ng": "ㄥ", "o": "ㄛ", "ok": "ㄛㄎ", "om": "ㄛㄇ", "ong": "ㄛㄥ", "op": "ㄛㄆ", "ot": "ㄛㄊ", "u": "ㄨ", "ua": "ㄨㄚ", "uai": "ㄨㄞ", "uan": "ㄨㄢ", "uang": "ㄨㄤ", "uat": "ㄨㄚㄊ", "ue": "ㄨㄝ", "uet": "ㄩㄝㄊ", "uh": "ㄜ", "ui": "ㄨㄧ", "uk": "ㄨㄎ", "un": "ㄨㄣ", "up": "ㄨㄆ", "ut": "ㄨㄊ"}, "RIME_ZHUYIN": {"ㄇ": "m", "ㄚ": "a", "ㄚㄆ": "ap", "ㄚㄇ": "am", "ㄚㄊ": "at", "ㄚㄎ": "ak", "ㄚㄥ": "ang", "ㄛ": "o", "ㄛㄆ": "op", "ㄛㄇ": "om", "ㄛㄊ": "ot", "ㄛㄎ": "ok", "ㄛㄥ": "ong", "ㄜ": "uh", "ㄝ": "e", "ㄝㄆ": "ep", "ㄝㄊ": "et", "ㄝㄎ": "ek", "ㄞ": "ai", "ㄠ": "ao", "ㄢ": "an", "ㄤ": "ang", "ㄥ": "ng", "ㄧ": "i", "ㄧㄆ": "ip", "ㄧㄇ": "im", "ㄧㄊ": "it", "ㄧㄎ": "ik", "ㄧㄚ": "ia", "ㄧㄚㄆ": "iap", "ㄧㄚㄇ": "iam", "ㄧㄚㄊ": "iat", "ㄧㄚㄎ": "iak", "ㄧㄛ": "io", "ㄧㄛㄎ": "iok", "ㄧㄛㄥ": "iong", "ㄧㄜ": "iuh", "ㄧㄝㄣ": "ien", "ㄧㄠ": "iao", "ㄧㄢ": "ien", "ㄧㄣ": "in", "ㄧㄤ": "iang", "ㄧㄥ": "ing", "ㄧㄨ": "iu", "ㄨ": "u", "ㄨㄆ": "up", "ㄨㄊ": "ut", "ㄨㄎ": "uk", "ㄨㄚ": "ua", "ㄨㄚㄊ": "uat", "ㄨㄝ": "ue", "ㄨㄝㄊ": "uet", "ㄨㄞ": "uai", "ㄨㄢ": "uan", "ㄨㄣ": "un", "ㄨㄤ": "uang", "ㄨㄧ": "ui", "ㄩㄎ": "iok", "ㄩㄝㄊ": "uet", "ㄩㄥ": "iong"}, "ROW_ORDER": ["", "k", "kh", "g", "s", "z", "t", "th", "ts", "tsh", "n", "h", "m", "p", "ph", "b", "r"], "SANDHI": {"light": "t4", "low": "t4", "mid": "low", "t1": "mid", "t2": "t2", "t3": "mid", "t4": "t1"}, "SYM_TO_CODE": {"+": "mid", ".": "light", "/": "t2", "\\": "t4", "_": "low", "~": "t3", "¥": "t4", "¯": "t1", "·": "light", "ˉ": "t1", "̄": "t1", "〜": "t3", "・": "light", "＋": "mid", "／": "t2", "＼": "t4", "＿": "low", "～": "t3", "･": "light", "￣": "t1", "￥": "t4"}, "TAIWAN_TO_CODE": {"0": "mid", "1": "t1", "2": "t2", "3": "t3", "4": "t4", "5": "light", "9": "low"}, "TONE_PITCH": {"light": ".", "low": "1", "mid": "3", "t1": "5", "t2": "35", "t3": "113", "t4": "53"}, "TONE_SYM": {"light": "·", "low": "_", "mid": "+", "t1": "¯", "t2": "/", "t3": "~", "t4": "\\"}, "TONE_TAIWAN": {"light": "5", "low": "9", "mid": "0", "t1": "1", "t2": "2", "t3": "3", "t4": "4"}, "TONE_ZHUYIN": {"light": "˙", "low": "_", "mid": "+", "t1": "", "t2": "ˊ", "t3": "ˇ", "t4": "ˋ"}, "ZHUYIN_TO_CODE": {"": "t1", "\"": "mid", "'": "low", "+": "mid", "_": "low", "ˇ": "t3", "ˊ": "t2", "ˋ": "t4", "˙": "light"}};
+const FLAG = T.FLAG, SEP = T.DUAL_SEP, SENT = '\u0000';
+const ZY_TONE_CHARS = new Set('_+ˊˇˋ˙');
+const ZY_TONES_ALL = new Set('_+ˊˇˋ˙\'"');
+const RIME_SET = new Set(T.ALL_RIMES);
+const RM_ONSETS = Object.keys(T.ONSET_ROW).filter(k => k).sort((a, b) => b.length - a.length);
+const ZY_ONSET_KEYS = Object.keys(T.ONSET_ZHUYIN).filter(k => k).sort((a, b) => b.length - a.length);
+const ZY_FROM_ROMAN = {};
+for (const [k, v] of Object.entries(T.ONSET_ZHUYIN)) if (!'ㄐㄑㄒ'.includes(k) || k === '') ZY_FROM_ROMAN[v] = k;
+ZY_FROM_ROMAN[''] = '';
+const NO_VOWEL = new Set(['ng', 'm']);
+const A_BARE = new Set(['uh', 'ng', 'm']);
+
+function sandhi(code, level) { for (let i = 0; i < level; i++) code = (code in T.SANDHI) ? T.SANDHI[code] : code; return code; }
+function mk(onset, rime, nasal, tone, dual) { return {onset, rime, nasal, tone, dual: dual || ''}; }
+function toneText(code, style) { return ({symbol: T.TONE_SYM, pitch: T.TONE_PITCH, taiwan: T.TONE_TAIWAN})[style][code]; }
+function romanBody(p) { return p.onset + (p.nasal ? 'ng' : '') + p.rime; }
+function sylRoman(p, style, high) {
+  style = style || 'symbol'; if (high === undefined) high = true;
+  const t0 = (!high && style === 'symbol' && p.tone === 't1' && !p.dual) ? '' : toneText(p.tone, style);   // 特殊變調一聲不省（2026-10-05）
+  let out = romanBody(p) + t0;
+  if (p.dual === FLAG) out += FLAG;
+  else if (p.dual) out += (style !== 'symbol' ? SEP : '') + toneText(p.dual, style);
+  return out;
+}
+function kanaParts(p) {
+  const [row, asp] = T.ONSET_ROW[p.onset];
+  const [key, mid, coda] = T.RIME_KANA[p.rime];
+  let car, after;
+  if (row === 'ア' && A_BARE.has(p.rime)) { car = ''; after = ''; } else { [car, after] = T.CARRIER[row][key]; }
+  return [p.nasal ? 'ng' : '', car, asp ? 'ʰ' : '', after + mid, T.CODA_KANA[coda] || '', NO_VOWEL.has(p.rime)];
+}
+/* 逐字拆解：照假名的組法拆（不照聲母＋韻母）——逐行對照 nippin_core.py kana_breakdown（作者 2026-10-02） */
+const DAN_SOUND = {a: 'a', i: 'i', u: 'u', e: 'e', o: 'o', ya: 'ia', yo: 'io', ye: 'ie'};
+const MID_SOUND = {'ア': 'a', 'イ': 'i', 'ウ': 'u', 'エ': 'e', 'オ': 'o', 'ヲ': 'uh'};
+const CODA_NOTE = {p: '收尾・塞住不放', t: '收尾・塞住不放', k: '收尾・塞住不放', m: '鼻音收尾', n: '鼻音收尾', ng: '鼻音收尾'};
+function kanaBreakdown(p) {
+  const [ng, car, asp, rest, coda, nov] = kanaParts(p);
+  const [key, mid, codaR] = T.RIME_KANA[p.rime];
+  const after = mid ? rest.slice(0, rest.length - mid.length) : rest;
+  const out = [];
+  if (ng) out.push(['ng', '', '聲母帶鼻音']);
+  if (car) {
+    const kana = car + asp + after;
+    if (nov) out.push([kana, p.onset, '小字上提・只出子音']);
+    else if (mid.startsWith('ヲ')) out.push([kana, p.onset + (key === 'i' ? 'i' : ''), '']);
+    else out.push([kana, p.onset + DAN_SOUND[key], asp ? '送氣' : '']);
+  }
+  for (const ch of mid) out.push([ch, MID_SOUND[ch], '']);
+  if (coda) out.push(nov ? [coda, codaR, '韻腹（沒有母音）'] : [coda, '-' + codaR, CODA_NOTE[codaR]]);
+  return out;
+}
+function sylKana(p, tone, flag, html, high) {
+  if (high === undefined) high = true;
+  const [ng, car, asp, rest, coda, nov] = kanaParts(p);
+  const t = (tone && (high || tone !== 't1')) ? T.TONE_SYM[tone] : '', f = flag ? FLAG : '';
+  if (!html) return ng + car + asp + rest + coda + t + f;
+  let h = '';
+  if (ng) h += '<span class="nasmk">ng</span>';
+  h += (nov && car) ? '<span class="coR">' + car + '</span>' : car;
+  if (asp) h += '<span class="kimk">ʰ</span>';
+  h += rest;
+  if (coda) h += nov ? coda : '<span class="co">' + coda + '</span>';
+  return h + t + f;
+}
+function onsetZhuyin(p) {
+  const o = p.onset;
+  if ((o === 'ts' || o === 'tsh' || o === 's') && p.rime.startsWith('i')) return {ts: 'ㄐ', tsh: 'ㄑ', s: 'ㄒ'}[o];
+  return ZY_FROM_ROMAN[o];
+}
+function sylZhuyin(p, tone, html, flag) {
+  const o = onsetZhuyin(p), r = T.RIME_TO_ZHUYIN[p.rime];
+  if (tone == null) tone = p.tone;
+  let head;
+  if (p.nasal && !o) head = 'ㄥ';
+  else if (html && o.length === 2) head = o[0] + '<sub>' + o[1] + (p.nasal ? 'ㄥ' : '') + '</sub>';
+  else if (html && p.nasal) head = o + '<sub>ㄥ</sub>';
+  else head = o + (p.nasal ? 'ㄥ' : '');
+  return head + r + T.TONE_ZHUYIN[tone] + (flag ? FLAG : '');
+}
+
+/* ── sandhi_dual（中立模組）的注音側原語：逐行對照 sandhi_dual.py ── */
+function splitDual(tok, toneChars, numToTone) {
+  let t = (tok || '').trim();
+  if (!t) return [tok, ''];
+  if (t.includes(SEP)) t = t.split(SEP).join('');
+  const n = t.length, last = t[n - 1], prev = t[n - 2];
+  if (n >= 2 && last === FLAG) return [t.slice(0, -1), FLAG];
+  if (n >= 3 && toneChars.has(last) && toneChars.has(prev)) return [t.slice(0, -1), last];
+  if (numToTone) {
+    if (n >= 3 && (last in numToTone) && (toneChars.has(prev) || (prev in numToTone)))
+      return [t.slice(0, -1), numToTone[last] || last];
+    // 2026-10-05「特殊變調時一聲就不能省了」：本調一聲用數字 1（ㄚ1_）＝第一碼數字＋第二碼調符
+    if (n >= 3 && toneChars.has(last) && (prev in numToTone)) return [t.slice(0, -1), last];
+  }
+  return [t, ''];
+}
+const splitDualZhuyin = tok => splitDual(tok, ZY_TONE_CHARS, T.NUM_TO_ZHUYIN_TONE);
+function markDualBoundariesZhuyin(text) {
+  let t = (text || '').split(SEP).join('');
+  t = t.replace(/([ㄅ-ㄩ][_+ˊˇˋ˙0-9])([_+ˊˇˋ˙])/g, '$1$2' + SENT);   // 第一碼可為數字（ㄚ1_，2026-10-05）
+  t = t.replace(/([ㄅ-ㄩ][_+ˊˇˋ˙])(1)(?=[ㄅ-ㄩ])/g, '$1$2' + SENT);   // 一聲帶值直接接字（ㄐㄧ+1ㄅ；同 sandhi_dual，2026-10-07）
+  t = t.replace(/([ㄅ-ㄩ][0-9])([0-9])(?=[ㄅ-ㄩ])/g, '$1$2' + SENT);   // 兩碼數字直接接字（ㄚ49ㄎ；同 sandhi_dual，2026-10-07）
+  // 2026-10-06：帶值後再寫旗標（ㄐㄧ+_*）＝同一音節，`*` 前不插邊界（同 sandhi_dual）
+  return t.split(FLAG).join(FLAG + SENT).split(SENT + FLAG).join(FLAG);
+}
+
+function stripHtml(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
+
+function parseZhuyin(syl) {
+  syl = stripHtml(syl).trim();
+  if (!syl) return null;
+  let [base, d] = splitDualZhuyin(syl);
+  if (base.endsWith(FLAG)) base = base.slice(0, -1);
+  let star = false;   // 帶值後又寫旗標（ㄐㄧ+_*）：本調軌照寫回 `*`（2026-10-06）
+  if (d === FLAG) { const [b2, d2] = splitDualZhuyin(base); if (d2 && d2 !== FLAG) { base = b2; d = d2; star = true; } }
+  let dual = '';
+  if (d === FLAG) dual = FLAG;
+  else if (d) { dual = d === '1' ? 't1' : (T.ZHUYIN_TO_CODE[d] || ''); if (!dual) return null; }
+  let tone = 't1';
+  const last = base[base.length - 1];
+  if (base && ZY_TONES_ALL.has(last)) { tone = T.ZHUYIN_TO_CODE[last]; base = base.slice(0, -1); }
+  else if (base && /[0-9]/.test(last)) {
+    const t = T.NUM_TO_ZHUYIN_TONE[last];
+    if (t == null) return null;
+    tone = T.ZHUYIN_TO_CODE[t]; base = base.slice(0, -1);
+  }
+  if (!base) return null;
+  let onset = '', rest = base;
+  for (const k of ZY_ONSET_KEYS) if (base.startsWith(k) && base.length > k.length) { onset = k; rest = base.slice(k.length); break; }
+  let nasal = false;
+  if (onset && rest.startsWith('ㄥ') && (rest.slice(1) in T.RIME_ZHUYIN)) { nasal = true; rest = rest.slice(1); }
+  else if (!onset && base.startsWith('ㄥ') && (base.slice(1) in T.RIME_ZHUYIN)) { nasal = true; rest = base.slice(1); }
+  if (!(rest in T.RIME_ZHUYIN)) return null;
+  return withStar(mk(T.ONSET_ZHUYIN[onset], T.RIME_ZHUYIN[rest], nasal, tone, dual), star);
+}
+function withStar(p, star) {
+  if (star) p.star = true;
+  return p;
+}
+
+function foldRoman(s) {
+  s = s.split('ʰ').join('h');
+  for (const [a, b] of [['kk', 'k'], ['tt', 't'], ['pp', 'p']]) {
+    if (s.startsWith(a)) s = b + s.slice(2);
+    else if (s.startsWith('ng' + a)) s = 'ng' + b + s.slice(4);
+  }
+  const pre = (s.startsWith('ng') && s.length > 2 && !'aeiou'.includes(s[2])) ? 'ng' : '';
+  let t = s.slice(pre.length);
+  for (const [a, b] of [['ch', 'tsh'], ['l', 'r']]) {
+    if (t.startsWith(a)) { t = b + t.slice(a.length); break; }
+  }
+  return pre + t;
+}
+function splitOnset(s) {
+  for (const k of RM_ONSETS) if (s.startsWith(k) && s.length > k.length) return [k, s.slice(k.length)];
+  return ['', s];
+}
+function parseRomanBody(s) {
+  s = foldRoman(s.toLowerCase());
+  if (RIME_SET.has(s)) return ['', s, false];
+  if (s.startsWith('ng') && RIME_SET.has(s.slice(2))) return ['', s.slice(2), true];
+  if (s.startsWith('ng')) { const [o, r] = splitOnset(s.slice(2)); if (o && RIME_SET.has(r)) return [o, r, true]; }
+  const [o, r] = splitOnset(s);
+  if (!o) return null;
+  if (RIME_SET.has(r)) return [o, r, false];
+  if (r.startsWith('ng') && RIME_SET.has(r.slice(2))) return [o, r.slice(2), true];
+  return null;
+}
+function toneSeq(tail, digits) {
+  if (!tail) return [];
+  if (digits === 'pitch' && /^[0-9.>]+$/.test(tail)) {
+    const parts = tail.split(SEP);
+    if (parts.length > 2) return null;
+    const out = parts.map(x => T.PITCH_TO_CODE[x]);
+    return out.includes(undefined) ? null : out;
+  }
+  if (digits === 'taiwan' && /^[0-9>]+$/.test(tail)) {
+    const out = [...tail.split(SEP).join('')].map(c => T.TAIWAN_TO_CODE[c]);
+    return (out.includes(undefined) || out.length > 2) ? null : out;
+  }
+  const out = [...tail.split(SEP).join('')].map(c => T.SYM_TO_CODE[c]);
+  return (out.includes(undefined) || out.length > 2) ? null : out;
+}
+function parseToneTail(tail, digits) {
+  const flag = tail.endsWith(FLAG);
+  if (flag) tail = tail.slice(0, -1);
+  let seq = toneSeq(tail, digits);
+  if (seq === null) return null;
+  if (!seq.length) seq = ['t1'];
+  if (seq.length === 2) return [seq[0], seq[1], flag];
+  return [seq[0], flag ? FLAG : '', false];
+}
+function parseRoman(tok, digits) {
+  tok = stripHtml(tok).trim().normalize('NFC');
+  if (!tok) return null;
+  const m = tok.match(/^([A-Za-zʰ]+)([\s\S]*)$/);
+  if (!m) return null;
+  const body = parseRomanBody(m[1]), tt = parseToneTail(m[2], digits || 'pitch');
+  if (!body || !tt) return null;
+  return withStar(mk(body[0], body[1], body[2], tt[0], tt[1]), tt[2]);
+}
+const hiraToKata = s => [...s].map(c => (c >= 'ぁ' && c <= 'ゖ') ? String.fromCharCode(c.charCodeAt(0) + 0x60) : c).join('');
+const KANA_REV = {};
+for (const o of T.ROW_ORDER) for (const r of T.ALL_RIMES) { const k = sylKana(mk(o, r, false, 't1'), null); if (!(k in KANA_REV)) KANA_REV[k] = [o, r]; }
+function parseKana(tok, digits) {
+  tok = hiraToKata(stripHtml(tok).trim().normalize('NFC'));
+  const nasal = tok.toLowerCase().startsWith('ng');
+  if (nasal) tok = tok.slice(2);
+  const m = tok.match(/^([ァ-ヺʰh]+)([\s\S]*)$/);
+  if (!m) return null;
+  const hit = KANA_REV[m[1].split('h').join('ʰ')], tt = parseToneTail(m[2], digits || 'pitch');
+  if (!hit || !tt) return null;
+  return withStar(mk(hit[0], hit[1], nasal, tt[0], tt[1]), tt[2]);
+}
+const isZhuyin = s => /[ㄅ-ㄩ]/.test(s || '');
+const isKana = s => /[゠-ヿ぀-ゟ]/.test(s || '');
+function parseAny(tok, digits) {
+  if (isZhuyin(tok)) return [parseZhuyin(tok), 'zhuyin'];
+  if (isKana(tok)) return [parseKana(tok, digits), 'kana'];
+  return [parseRoman(tok, digits), 'roman'];
+}
+
+const PUNCT = '，。、；！？,;!?()（）「」『』【】《》〈〉：:—…\n';
+const BOUND = '\u2060';   // 帶值／旗標自帶的邊界＝接口（不是使用者打的空白）；逐行對照 nippin_core.py BOUND
+const TONE_END = [...new Set([...Object.values(T.TONE_SYM), ...Object.keys(T.SYM_TO_CODE), FLAG])].sort().join('');
+const reEsc = s => s.replace(/[\\\]\[^\-]/g, '\\$&');
+const RE_TONE_END = new RegExp('([' + reEsc(TONE_END) + '0-9])(?=[A-Za-z゠-ヿ぀-ゟ])', 'g');
+const RE_DUAL_END = new RegExp('([' + reEsc(TONE_END) + '])([' + reEsc(TONE_END) + '])(?=[A-Za-z゠-ヿ぀-ゟ])', 'g');
+function insertBoundaries(text) {
+  // 2026-10-05：注音的 `>` 可選（ㄚˋ>_ ≡ ㄚˋ_、ㄚ4>9 ≡ ㄚ49）→ 注音音節裡的先拿掉；ローマ字的（ri53>1）照保護
+  text = text.replace(/([ㄅ-ㄩ][_+ˊˇˋ˙'"0-9]?)>/g, '$1');
+  let t = markDualBoundariesZhuyin(text.split(SEP).join('\u0001')).split('\u0001').join(SEP);
+  t = t.split(SENT).map((seg, i, arr) => (i < arr.length - 1 && /^(?:$|[\s\-－]|[，。、；！？,;!?()（）「」『』【】《》〈〉：:—…\n])/.test(arr[i + 1])) ? seg : seg + (i < arr.length - 1 ? BOUND : '')).join('');
+  t = t.replace(/([ㄅ-ㄩ][_+ˊˇˋ˙'"0-9]{2})(?=[ㄅ-ㄩ])/g, '$1' + BOUND);   // 兩碼＝帶值 → 自帶邊界（接口）
+  t = t.replace(/([ㄅ-ㄩ][_+ˊˇˋ˙'"0-9])(?=[ㄅ-ㄩ])/g, '$1 ');
+  t = t.replace(RE_DUAL_END, '$1$2' + BOUND);   // 帶值後直接接字＝接口（逐行對照 nippin_core.py，2026-10-07）
+  t = t.replace(new RegExp('(' + reEsc(SEP) + '[0-9.]+)(?=[A-Za-z゠-ヿ぀-ゟ])', 'g'), '$1' + BOUND);   // 調值數字帶值 a53>1kha3
+  return t.replace(RE_TONE_END, '$1 ');
+}
+function tokenize(text) {
+  const t = insertBoundaries((text || '').normalize('NFC'));
+  const out = []; let buf = '';
+  for (const c of t) {
+    if (/\s/.test(c) || c === '-' || c === '－' || PUNCT.includes(c) || c === BOUND) {
+      if (buf) { out.push(['syl', buf]); buf = ''; }
+      if (out.length && out[out.length - 1][0] === 'sep') out[out.length - 1][1] += c; else out.push(['sep', c]);
+    } else buf += c;
+  }
+  if (buf) out.push(['syl', buf]);
+  return out;
+}
+function level(sep) { const s = sep.split('－').join('-'); return s.includes('--') ? 2 : (s.includes('-') ? 1 : 0); }
+function actualTone(x) {
+  const d = x.p.dual;
+  if (d && d !== FLAG) return d;
+  if (d === FLAG) return x.p.tone;
+  return sandhi(x.p.tone, x.level);
+}
+/* star：詞句音層（作者 2026-09-28 裁定）——特殊變調（帶值或旗標）的接口寫 `*`；逐行對照 nippin_core.py Result._render */
+function render(items, fn, keepSep, joiner, star) {
+  joiner = joiner || '';
+  const out = []; let skip = false;
+  items.forEach((x, i) => {
+    if (x.syl) {
+      out.push(x.p ? fn(x) : '?' + x.raw + '?');
+      if (star && x.p && x.p.dual) {
+        const nxt = items[i + 1], after = items[i + 2];
+        const junction = !!(nxt && !nxt.syl && after && after.syl && /^[\s\-－\u2060]+$/.test(nxt.sep) && /[-－\u2060]/.test(nxt.sep));
+        out.push(FLAG); skip = junction;     // 特殊變調一律標 `*`：接口取代連接號、詞尾掛字尾（書 §9.5.2 ai_ ri_*）
+      }
+      return;
+    }
+    if (skip) { skip = false; return; }
+    let sep = x.sep.split(BOUND).join('');
+    const prev = items[i - 1], nx = items[i + 1];
+    // 2026-10-07「容錯輸入、統一輸出」：本調軌帶值後的接口（自帶邊界／- ／--）一律 `-`（逐行對照 nippin_core.py）
+    if (!star && prev && prev.syl && prev.p && prev.p.dual && prev.p.dual !== FLAG && nx && nx.syl
+        && /^[-－⁠]+$/.test(x.sep)) sep = '-';
+    out.push(keepSep ? sep : sep.replace(/[-－]+/g, joiner));
+  });
+  return out.join('');
+}
+function convert(text, digits) {
+  digits = digits || 'pitch';
+  const toks = tokenize(text), items = [];
+  toks.forEach(([kind, s], i) => {
+    if (kind === 'sep') { items.push({sep: s}); return; }
+    const nxt = (i + 1 < toks.length && toks[i + 1][0] === 'sep') ? toks[i + 1][1] : '';
+    const [p, src] = parseAny(s, digits);
+    items.push({syl: true, raw: s, p, src, level: level(nxt)});
+  });
+  const res = {
+    items,
+    syllables: items.filter(x => x.syl),
+    bad: items.filter(x => x.syl && !x.p).map(x => x.raw),
+    // 只寫一個調值就接 `*`＝不完整（作者 2026-10-07）；照原樣輸出，由頁面提示
+    incomplete: items.filter(x => x.syl && x.p && x.p.dual === FLAG).map(x => x.raw),
+    roman: (style, high = true) => render(items, x => sylRoman(x.p, style || 'symbol', high), true),
+    kana: (sandhiOn = true, keepHyphen = false, html = false, high = true) => {
+      const s = render(items, x => {
+        const d = x.p.dual, hi = high || !!d;   // 特殊變調一聲 ¯ 照寫（2026-10-05）
+        if (sandhiOn) return sylKana(x.p, actualTone(x), false, html, hi);   // `*` 由 render(star) 放
+        if (d && d !== FLAG) return sylKana(x.p, x.p.tone, false, html, hi) + T.TONE_SYM[d];
+        return sylKana(x.p, x.p.tone, d === FLAG, html, hi);
+      }, keepHyphen, ' ', sandhiOn);
+      return html ? '<span class="ka">' + s + '</span>' : s;
+    },
+    zhuyin: (sandhiOn = true, keepHyphen = true, html = false) => render(items, x => {
+      const d = x.p.dual;
+      if (sandhiOn) return sylZhuyin(x.p, actualTone(x), html, false);   // `*` 由 render(star) 放
+      let s = sylZhuyin(x.p, null, html, d === FLAG);
+      if (d && d !== FLAG) s += (x.p.tone === 't1' ? '1' : '') + (T.TONE_ZHUYIN[d] || '1');   // 本調一聲也寫 1（ㄚ1_，2026-10-05）
+      return s;
+    }, keepHyphen, ' ', sandhiOn),
+  };
+  return res;
+}
+
+const API = {T, convert, parseZhuyin, parseRoman, parseKana, parseAny, sylRoman, sylKana, sylZhuyin, actualTone, romanBody, kanaBreakdown};
+if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.NippinCore = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <script>const T = {"ONSET_IPA":{"ㄅ":"p","ㄆ":"pʰ","ㄅㄏ":"b","ㄇ":"m","ㄉ":"t","ㄊ":"tʰ","ㄋ":"n","ㄌ":"l","ㄍ":"k","ㄎ":"kʰ","ㄍㄏ":"ɡ","ㄏ":"h","ㄗ":"ts","ㄘ":"tsʰ","ㄙ":"s","ㄐ":"tɕ","ㄑ":"tɕʰ","ㄒ":"ɕ","ㄖ":"z","ㄥ":"ŋ"},"RIME_IPA":{"ㄚ":"a","ㄛ":"ɔ","ㄜ":"ə","ㄝ":"ɛ","ㄧ":"i","ㄨ":"u","ㄧㄛ":"iɔ","ㄞ":"ai","ㄠ":"au","ㄢ":"an","ㄤ":"aŋ","ㄥ":"ŋ","ㄇ":"m","ㄨㄛ":"uo","ㄣ":"ən","ㄛㄥ":"ɔŋ","ㄧㄚ":"ia","ㄧㄜ":"iə","ㄧㄝ":"iɛ","ㄧㄞ":"iai","ㄧㄨ":"iu","ㄧㄠ":"iau","ㄧㄢ":"iɛn","ㄧㄣ":"in","ㄧㄥ":"iŋ","ㄧㄇ":"im","ㄧㄚㄇ":"iam","ㄧㄤ":"iaŋ","ㄩㄥ":"iɔŋ","ㄨㄣ":"un","ㄨㄚ":"ua","ㄨㄝ":"uɛ","ㄨㄧ":"ui","ㄨㄞ":"uai","ㄨㄢ":"uan","ㄨㄤ":"uaŋ","ㄚㄇ":"am","ㄛㄇ":"ɔm","ㄝㄥ":"ɛŋ","ㄚㄆ":"ap","ㄚㄊ":"at","ㄚㄎ":"ak","ㄛㄆ":"ɔp","ㄛㄊ":"ɔt","ㄛㄎ":"ɔk","ㄝㄆ":"ɛp","ㄝㄊ":"ɛt","ㄝㄎ":"ɛk","ㄧㄆ":"ip","ㄧㄊ":"it","ㄧㄎ":"ik","ㄨㄆ":"up","ㄨㄊ":"ut","ㄨㄎ":"uk","ㄧㄚㄆ":"iap","ㄧㄚㄊ":"iat","ㄧㄚㄎ":"iak","ㄨㄚㄊ":"uat","ㄩㄝㄊ":"uɛt","ㄩㄎ":"iɔk","ㄧㄝㄣ":"iɛn","ㄨㄝㄊ":"uɛt","ㄧㄛㄥ":"iɔŋ","ㄧㄛㄎ":"iɔk","ㄚㄥ":"aŋ","ㄨㄥ":"ɔŋ"},"ONSET_FOLD":{"ㄅ":"p","ㄆ":"ph","ㄅㄏ":"b","ㄇ":"m","ㄉ":"t","ㄊ":"th","ㄋ":"n","ㄌ":"l","ㄍ":"k","ㄎ":"kh","ㄍㄏ":"g","ㄏ":"h","ㄗ":"ts","ㄘ":"tsh","ㄙ":"s","ㄐ":"ts","ㄑ":"tsh","ㄒ":"s","ㄖ":"z","ㄥ":"ng"},"RIME_FOLD":{"ㄚ":"a","ㄛ":"o","ㄜ":"e","ㄝ":"eh","ㄧ":"i","ㄨ":"u","ㄧㄛ":"io","ㄞ":"ai","ㄠ":"au","ㄢ":"an","ㄤ":"ang","ㄥ":"ng","ㄇ":"m","ㄨㄛ":"uo","ㄣ":"en","ㄛㄥ":"ong","ㄧㄚ":"ia","ㄧㄜ":"ie","ㄧㄝ":"ieh","ㄧㄞ":"iai","ㄧㄨ":"iu","ㄧㄠ":"iau","ㄧㄢ":"iehn","ㄧㄣ":"in","ㄧㄥ":"ing","ㄧㄇ":"im","ㄧㄚㄇ":"iam","ㄧㄤ":"iang","ㄩㄥ":"iong","ㄨㄣ":"un","ㄨㄚ":"ua","ㄨㄝ":"ueh","ㄨㄧ":"ui","ㄨㄞ":"uai","ㄨㄢ":"uan","ㄨㄤ":"uang","ㄚㄇ":"am","ㄛㄇ":"om","ㄝㄥ":"ehng","ㄚㄆ":"ap","ㄚㄊ":"at","ㄚㄎ":"ak","ㄛㄆ":"op","ㄛㄊ":"ot","ㄛㄎ":"ok","ㄝㄆ":"ehp","ㄝㄊ":"eht","ㄝㄎ":"ehk","ㄧㄆ":"ip","ㄧㄊ":"it","ㄧㄎ":"ik","ㄨㄆ":"up","ㄨㄊ":"ut","ㄨㄎ":"uk","ㄧㄚㄆ":"iap","ㄧㄚㄊ":"iat","ㄧㄚㄎ":"iak","ㄨㄚㄊ":"uat","ㄩㄝㄊ":"ueht","ㄩㄎ":"iok","ㄧㄝㄣ":"iehn","ㄨㄝㄊ":"ueht","ㄧㄛㄥ":"iong","ㄧㄛㄎ":"iok","ㄚㄥ":"ang","ㄨㄥ":"ong"},"ONSET_INPUT":{"p":"ㄅ","ph":"ㄆ","b":"ㄅㄏ","m":"ㄇ","t":"ㄉ","th":"ㄊ","n":"ㄋ","l":"ㄌ","k":"ㄍ","kh":"ㄎ","g":"ㄍㄏ","h":"ㄏ","ts":"ㄗ","tsh":"ㄘ","s":"ㄙ","z":"ㄖ","ng":"ㄥ"},"ONSET_INPUT_KEYS":["tsh","ph","th","kh","ts","ng","p","b","m","t","n","l","k","g","h","s","z"],"RIME_INPUT":{"a":"ㄚ","o":"ㄛ","e":"ㄜ","eh":"ㄝ","i":"ㄧ","u":"ㄨ","io":"ㄧㄛ","ai":"ㄞ","au":"ㄠ","an":"ㄢ","ang":"ㄤ","ng":"ㄥ","m":"ㄇ","uo":"ㄨㄛ","en":"ㄣ","ong":"ㄛㄥ","ia":"ㄧㄚ","ie":"ㄧㄜ","ieh":"ㄧㄝ","iai":"ㄧㄞ","iu":"ㄧㄨ","iau":"ㄧㄠ","iehn":"ㄧㄢ","in":"ㄧㄣ","ing":"ㄧㄥ","im":"ㄧㄇ","iam":"ㄧㄚㄇ","iang":"ㄧㄤ","iong":"ㄩㄥ","un":"ㄨㄣ","ua":"ㄨㄚ","ueh":"ㄨㄝ","ui":"ㄨㄧ","uai":"ㄨㄞ","uan":"ㄨㄢ","uang":"ㄨㄤ","am":"ㄚㄇ","om":"ㄛㄇ","ehng":"ㄝㄥ","ap":"ㄚㄆ","at":"ㄚㄊ","ak":"ㄚㄎ","op":"ㄛㄆ","ot":"ㄛㄊ","ok":"ㄛㄎ","ehp":"ㄝㄆ","eht":"ㄝㄊ","ehk":"ㄝㄎ","ip":"ㄧㄆ","it":"ㄧㄊ","ik":"ㄧㄎ","up":"ㄨㄆ","ut":"ㄨㄊ","uk":"ㄨㄎ","iap":"ㄧㄚㄆ","iat":"ㄧㄚㄊ","iak":"ㄧㄚㄎ","uat":"ㄨㄚㄊ","ueht":"ㄩㄝㄊ","iok":"ㄩㄎ"},"PALATAL":{"ts":"tɕ","tsʰ":"tɕʰ","s":"ɕ"},"DEPALATAL":{"tɕ":"ts","tɕʰ":"tsʰ","ɕ":"s"},"PALATAL_ZHUYIN":{"ㄗ":"ㄐ","ㄘ":"ㄑ","ㄙ":"ㄒ"},"ONSET_KEYS":["ㄅㄏ","ㄍㄏ","ㄅ","ㄆ","ㄇ","ㄉ","ㄊ","ㄋ","ㄌ","ㄍ","ㄎ","ㄏ","ㄗ","ㄘ","ㄙ","ㄐ","ㄑ","ㄒ","ㄖ","ㄥ"],"CODA":["ㄆ","ㄊ","ㄎ"],"VOWELS":["a","e","i","o","u","ɔ","ə","ɛ"],"TONE_NAME":{"low":"低聲","mid":"中聲","t1":"一聲","t2":"二聲","t3":"三聲","t4":"四聲","light":"輕聲"},"TONE_VALUE":{"low":"1","mid":"3","t1":"5","t2":"35","t3":"113","t4":"53","light":"3"},"TONE_CHAO":{"low":"˩","mid":"˧","t1":"˥","t2":"˧˥","t3":"˩˩˧","t4":"˥˧","light":"˧"},"ZH_TONE_TO_CODE":{"":"t1","ˊ":"t2","ˇ":"t3","ˋ":"t4","˙":"light","_":"low","+":"mid","'":"low","\"":"mid"},"CODE_TO_ZH_TONE":{"t1":"","t2":"ˊ","t3":"ˇ","t4":"ˋ","light":"˙","low":"_","mid":"+"},"NUM_TO_ZH_TONE":{"1":"","2":"ˊ","3":"ˇ","4":"ˋ","5":"˙","7":"+","8":"+","9":"_","0":"+"},"VALUE_TO_CODE":{"1":"low","3":"mid","5":"t1","35":"t2","113":"t3","53":"t4","3.":"light",".":"light","5.":"t1"},"CHAO_TO_CODE":{"˩":"low","˧":"mid","˥":"t1","˧˥":"t2","˩˩˧":"t3","˥˧":"t4","˧·":"light","·":"light","˥·":"t1"},"MARKS":{"nasal":"̃","norel":"̚","sylLine":"̍","sylUnder":"̩","halfShow":"·","halfInput":"."}};
 
 /* ⛔ 本段只有演算法；所有對照表來自 T（由 ipa_core.py 匯出）。改規則請改核心後重跑產生器。 */
@@ -1696,6 +2066,53 @@ function sylToInputFull(p, style) {
 const toZhuyin = p => (p.onset + (p.nasal ? 'ㄥ' : '') + p.rime + (p.sandhiTone ? (p.toneZh || '1') : p.toneZh)
   + (p.sandhiTone ? (T.CODE_TO_ZH_TONE[p.sandhiTone] || '1') : (p.isDual ? '*' : '')));
 
+/* ══ 戊制：日拼（v17）══════════════════════════════════════════
+   ⛔ 本頁不含任何日拼對照表：NippinCore＝nippin_convert\nippin_core.js 原文（產生器嵌入）。
+   與其它各制同一做法——只做「整音節」委外，以注音（本調）為橋。 */
+const NP = (typeof window !== 'undefined' ? window : globalThis).NippinCore;
+const KANA_RE = /[゠-ヿ぀-ゟ]/;
+const hasKana = s => KANA_RE.test(s || '');
+const escH = s => String(s).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'})[c]);
+/* 日拼紀錄 → 注音本調字串（帶值寫兩碼、旗標寫 *；同 NippinCore.convert().zhuyin(false)）→ 本頁的 p */
+function nipToP(q) {
+  if (!q) return null;
+  const d = q.dual;
+  let zh = NP.sylZhuyin(q, null, false, d === '*');
+  if (d && d !== '*') zh += (q.tone === 't1' ? '1' : '') + (NP.T.TONE_ZHUYIN[d] || '1');
+  return parseZhuyin(zh);
+}
+const parseNippinRoman = (tok, dg) => { try { return nipToP(NP.parseRoman(tok, dg)); } catch (e) { return null; } };
+const parseNippinKana = (tok, dg) => { try { return nipToP(NP.parseKana(tok, dg)); } catch (e) { return null; } };
+/* 注音（本調，含帶值／旗標）→ 日拼ローマ字。日拼沒收的韻（ㄨㄛ、單唸 ㄣ）回 ？——破口不自補 */
+function sylToNippin(p) {
+  try { const q = NP.parseZhuyin(toZhuyin(p)); return q ? NP.sylRoman(q, 'symbol', true) : '？'; }
+  catch (e) { return '？'; }
+}
+/* 注音音節字串（注音列實際顯示的那個：詞句音或本調）→ カタカナ */
+function zyToKana(zh, html) {
+  try {
+    const q = NP.parseZhuyin(zh); if (!q) return '？';
+    const d = q.dual;
+    if (d && d !== '*') return NP.sylKana(q, q.tone, false, html, true) + NP.T.TONE_SYM[d];
+    return NP.sylKana(q, q.tone, d === '*', html, true);
+  } catch (e) { return '？'; }
+}
+/* 日拼的音節邊界（逐條對照 nippin_core_js.tpl.js insertBoundaries）：調號後直接接字＝下一個音節。
+   帶值（兩個調號連寫、或數字的 >）後直接接字＝接口（\u0001），其餘補空白。調號字元表取自核心，不手抄。 */
+const NP_TONE = [...new Set([...Object.values(NP.T.TONE_SYM), ...Object.keys(NP.T.SYM_TO_CODE)])]
+  .join('').replace(/[\\\]\[^\-]/g, '\\$&');
+const NP_NEXT = {kana: '゠-ヿ぀-ゟ', all: 'A-Za-z゠-ヿ぀-ゟ'};
+const NP_RE = {};
+for (const k in NP_NEXT) NP_RE[k] = {
+  sep: new RegExp('(>[0-9.]+)(?=[' + NP_NEXT[k] + '])', 'g'),
+  dual: new RegExp('([' + NP_TONE + '][' + NP_TONE + '])(?=[' + NP_NEXT[k] + '])', 'g'),
+  end: new RegExp('([' + NP_TONE + '0-9])(?=[' + NP_NEXT[k] + '])', 'g'),
+};
+function nippinBoundaries(s, roman) {
+  const R = NP_RE[roman ? 'all' : 'kana'];     /* カタカナ在任何一制都自動判別；ローマ字只在戊制 */
+  return s.replace(/\*(?=[゠-ヿ぀-ゟ])/g, '*\u0001').replace(R.sep, '$1\u0001').replace(R.dual, '$1\u0001').replace(R.end, '$1 ');
+}
+
 /* 整句：- 變調一次、-- 兩次、空白分詞、標點原樣（⚠️ . 不是標點） */
 function convertPhrase(text, o) {
   /* sandhi＝注音要不要變調（恆為真，只有 swap 鈕會把它讓給 IPA 顯示層）；
@@ -1703,7 +2120,7 @@ function convertPhrase(text, o) {
      ⭐ IPA 輸入層**永遠本調**——它是「怎麼打」的規格，不隨檢視切換（裁定 D 的精神）。
      介面把兩者做成交換：鈕＝詞句音時 ipaShowSandhi=true 且 sandhi=false。 */
   const opt = Object.assign({style: 'simple', teach: false, sandhi: true,
-                             hyphen: true, ipaShowSandhi: false, mode: 'a'}, o || {});
+                             hyphen: true, ipaShowSandhi: false, mode: 'a', digits: 'taiwan'}, o || {});
   /* ⚠️ 兩種 ~：注音側（ㄚˋ~）是雙聲調旗標且自帶音節邊界；IPA 側（sia~5）是鼻化，不可斷。
      只在「注音字元或調符 + ~」之後插空格，即可精準分流。 */
   /* ⭐ 特殊變調的記號**自帶音節邊界**，而且**不產生空白**（ㄚˋ*ㄎㄚ˙ 本來就無空格）：
@@ -1721,9 +2138,11 @@ function convertPhrase(text, o) {
     ? src.replace(/([¯/~\\·.+_][¯/~\\·.+_])(?=[A-Za-z])/g, '$1\u0001')
          .replace(/([A-Za-z]\d\d)(?=[A-Za-z])/g, '$1\u0001')
     : src;
+  const src3 = (opt.mode === 'n' || hasKana(src2)) ? nippinBoundaries(src2, opt.mode === 'n') : src2;
   /* 切詞：-- / - / 空白 / 標點 都當分隔（⚠️ 標點表不含 . ——那是半拍） */
-  const toks = src2.split(/(--|-|\u0001|\s+|[，。、；！？,;!?()（）「」『』【】《》〈〉：:—\[\]…])/).filter(x => x);
-  const out = {ipa: [], input: [], zhuyin: [], meipin: [], hanpin: [], tailo: []}, parts = [];
+  const toks = src3.split(/(--|-|\u0001|\s+|[，。、；！？,;!?()（）「」『』【】《》〈〉：:—\[\]…])/).filter(x => x);
+  const out = {ipa: [], input: [], zhuyin: [], meipin: [], hanpin: [], tailo: [], nippin: []}, parts = [];
+  const zySyl = new Set();          /* out.zhuyin 裡哪幾格是音節（カタカナ列由注音列逐格轉出）*/
   let nDual = 0, nBlind = 0;         /* 特殊變調字數／其中沒寫變調值的 */
   /* v9：注音詞句音的特殊變調一律標 `*`（作者 2026-09-28；同 ipa_gui／meipin_gui）——
      帶值的字輸出實讀後記 pending：接口（- ／ -- ／ 自帶邊界）由 `*` 取代；空白（詞界）或句尾掛字尾 */
@@ -1741,7 +2160,7 @@ function convertPhrase(text, o) {
       if (joined) continue;
       if (tk === '\u0001' && !sylAhead(i)) continue;          /* 詞尾的自帶邊界：不是接口 */
       joined = true; afterDual = false;
-      out.ipa.push('-'); out.input.push('-'); out.meipin.push('-'); out.hanpin.push('-'); out.tailo.push('-');
+      out.ipa.push('-'); out.input.push('-'); out.meipin.push('-'); out.hanpin.push('-'); out.tailo.push('-'); out.nippin.push('-');
       if (opt.sandhi) { out.zhuyin.push('*'); pending = false; }
       else out.zhuyin.push(opt.hyphen ? '-' : ' ');
       continue;
@@ -1753,7 +2172,7 @@ function convertPhrase(text, o) {
       if (pending) { out.zhuyin.push('*'); pending = false; }
       else out.zhuyin.push(opt.hyphen ? tk : ' ');
       out.ipa.push(tk); out.input.push(tk); out.meipin.push(tk);
-      out.hanpin.push(tk); out.tailo.push(tk); continue;
+      out.hanpin.push(tk); out.tailo.push(tk); out.nippin.push(tk); continue;
     }
     if (tk === '\u0001') {
       /* 特殊變調的邊界：軌道自己還留著記號（旗標 `*` 或雙調號）就不必補空白，
@@ -1763,14 +2182,16 @@ function convertPhrase(text, o) {
       const nx = toks[i + 1];
       if (pending && nx !== '-' && nx !== '--') { out.zhuyin.push('*'); pending = false; }
       else if (!pending) out.zhuyin.push(keep(out.zhuyin) ? '' : ' ');
-      out.meipin.push(''); out.hanpin.push('');
+      out.meipin.push(''); out.hanpin.push(''); out.nippin.push('');
       out.ipa.push(' '); out.input.push(' '); out.tailo.push(' '); continue;
     }
     if (/^\s+$/.test(tk)) { for (const k in out) out[k].push(' '); continue; }
     if (PUNCT.test(tk) && tk.length === 1) { for (const k in out) out[k].push(tk); continue; }
-    const PARSER = {a: parseIpa, m: parseMeipin, h: parseHanpin, t: parseTailo};
-    let p = hasZhuyin(tk) ? parseZhuyin(tk) : PARSER[opt.mode](tk);
-    const kind = hasZhuyin(tk) ? 'zhuyin' : opt.mode;
+    const PARSER = {a: parseIpa, m: parseMeipin, h: parseHanpin, t: parseTailo,
+                    n: t => parseNippinRoman(t, opt.digits)};
+    /* 注音與カタカナ逐字自動判別（字元集不與任何一制相撞）；其餘照單選鈕 */
+    const kind = hasZhuyin(tk) ? 'zhuyin' : hasKana(tk) ? 'kana' : opt.mode;
+    let p = kind === 'zhuyin' ? parseZhuyin(tk) : kind === 'kana' ? parseNippinKana(tk, opt.digits) : PARSER[opt.mode](tk);
     if (!p) {
       if (PUNCT.test(tk)) { for (const k in out) out[k].push(tk); }
       else { const bad = '❌' + tk; for (const k in out) out[k].push(bad); parts.push(null); }
@@ -1797,6 +2218,8 @@ function convertPhrase(text, o) {
     out.meipin.push(sylToMeipin(p));                  /* ⭐ 美拼同屬外衣層：永遠本調，特殊變調寫雙符 */
     out.hanpin.push(sylToHanpin(p));                  /* 漢拼：本調＋後綴注音調符（同 GUI） */
     out.tailo.push(sylToTailo(p));                    /* 臺羅：本調，⛔ 不帶旗標 */
+    out.nippin.push(sylToNippin(p));                  /* 日拼ローマ字：本調（同各拼）；特殊變調寫雙符 */
+    zySyl.add(out.zhuyin.length);
     out.zhuyin.push(zh);
     afterDual = !!p.sandhiTone;
     parts.push({p, kind});                            /* 拆解一律本調（字的本來面目）*/
@@ -1805,6 +2228,10 @@ function convertPhrase(text, o) {
   const join = a => a.join('').replace(/ +/g, ' ').trim();
   return {ipa: join(out.ipa), input: join(out.input), zhuyin: join(out.zhuyin),
           meipin: join(out.meipin), hanpin: join(out.hanpin), tailo: join(out.tailo),
+          nippin: join(out.nippin),
+          /* カタカナ＝注音列逐格轉出（同一層：注音是詞句音它就是詞句音）；分隔符與 `*` 原樣沿用 */
+          kana: join(out.zhuyin.map((v, i) => zySyl.has(i) ? zyToKana(v, false) : v)),
+          kanaHtml: join(out.zhuyin.map((v, i) => zySyl.has(i) ? zyToKana(v, true) : escH(v))),
           parts, nDual, nBlind};
 }
 
@@ -1838,18 +2265,21 @@ function render() {
                                 teach: $('teach').checked,
                                 sandhi: !swap,
                                 hyphen: $('hyphen').checked, ipaShowSandhi: swap,
+                                digits: $('dg_p').checked ? 'pitch' : 'taiwan',
                                 mode: $('md_m').checked ? 'm' : $('md_h').checked ? 'h'
-                                    : $('md_t').checked ? 't' : 'a'});
+                                    : $('md_t').checked ? 't' : $('md_n').checked ? 'n' : 'a'});
+  $('dgrow').style.display = ($('md_n').checked || hasKana(src)) ? '' : 'none';
   $('swaphint').innerHTML = (swap
-    ? '（IPA 顯示＝詞句音；注音與 IPA 輸入＝本調）'
-    : '（IPA 兩層＝本調；注音＝依連接號的詞句音）')
+    ? '（IPA 顯示＝詞句音；注音・カタカナ與 IPA 輸入＝本調）'
+    : '（IPA 兩層與各拼＝本調；注音・カタカナ＝依連接號的詞句音）')
     + (r.nBlind ? ' <b>⚠️ 含 ' + r.nBlind + ' 個特殊變調字只有一個調值：<code>*</code> 前要帶值'
                   + '（寫成 <code>ㄚˋ_</code> 或 <code>a53&gt;1</code>）</b>'
                 : (r.nDual ? ' <b>（含 ' + r.nDual + ' 個特殊變調字，已依字串所寫的變調值）</b>' : ''));
   $('o_ipa').textContent = r.ipa; $('o_in').textContent = r.input; $('o_zy').innerHTML = zyHtml(r.zhuyin);
   $('o_mp').textContent = r.meipin; $('o_hp').textContent = r.hanpin; $('o_tl').textContent = r.tailo;
+  $('o_np').textContent = r.nippin; $('o_ka').innerHTML = r.kanaHtml;
   /* 範例只留當制的那幾顆——單行放得下，「輸出」才不會被擠到螢幕外（錄影用） */
-  const md = $('md_m').checked ? '1' : $('md_h').checked ? 'h' : $('md_t').checked ? 't' : '';
+  const md = $('md_m').checked ? '1' : $('md_h').checked ? 'h' : $('md_t').checked ? 't' : $('md_n').checked ? 'n' : '';
   document.querySelectorAll('.exs button').forEach(b => {
     b.style.display = (b.dataset.m || '') === md ? '' : 'none';
   });
@@ -1860,11 +2290,14 @@ function render() {
   const ok = r.parts.filter(x => x);
   $('kind').innerHTML = !src.trim() ? '' :
     (ok.length ? '（判成 ' + ({zhuyin: '注音', a: 'IPA 輸入層（甲制）', m: '美拼（乙制）',
-                               h: '漢拼（丙制）', t: '臺羅（丁制）'}[ok[0].kind] || ok[0].kind)
+                               h: '漢拼（丙制）', t: '臺羅（丁制）', n: '日拼ローマ字（戊制）',
+                               kana: 'カタカナ（日拼）'}[ok[0].kind] || ok[0].kind)
                  + '；' + ok.length + ' 個音節）'
                : '<span class="bad">（解析不出——請對照下方「怎麼打」）</span>');
   const t = $('brk');
-  t.innerHTML = '<tr><th>注音</th><th>聲母</th><th>韻母</th><th>聲調</th><th>IPA</th></tr>';
+  const nipOn = ['np', 'ka'].some(k => document.querySelector('.orow[data-row=' + k + ']').checked);
+  t.innerHTML = '<tr><th>注音</th><th>聲母</th><th>韻母</th><th>聲調</th><th>IPA</th>'
+              + (nipOn ? '<th>日拼ローマ字</th><th>カタカナ</th>' : '') + '</tr>';
   for (const it of r.parts) {
     if (!it) continue;
     const p = it.p, style = $('full').checked ? 'full' : 'simple', teach = $('teach').checked;
@@ -1874,10 +2307,12 @@ function render() {
              + (isHalfBeat(p) ? '（半拍）' : '')
              + (p.isDual ? '　<b>⚠️特殊變調</b>' : '');
     t.insertAdjacentHTML('beforeend', '<tr><td>' + zyHtml(toZhuyin(p)) + '</td><td>' + on + '</td><td>' + ry
-      + '</td><td>' + tn + '</td><td class="ipa">' + sylToIpa(p, style, teach) + '</td></tr>');
+      + '</td><td>' + tn + '</td><td class="ipa">' + sylToIpa(p, style, teach) + '</td>'
+      + (nipOn ? '<td>' + escH(sylToNippin(p)) + '</td><td class="ka">' + zyToKana(toZhuyin(p), true) + '</td>' : '')
+      + '</tr>');
   }
 }
-['in','full','teach','hyphen','md_a','md_m','md_h','md_t'].forEach(id => $(id).addEventListener('input', render));
+['in','full','teach','hyphen','md_a','md_m','md_h','md_t','md_n','dg_t','dg_p'].forEach(id => $(id).addEventListener('input', render));
 document.querySelectorAll('.orow').forEach(cb => cb.addEventListener('input', render));
 /* Enter＝複製勾選中的輸出列 */
 $('in').addEventListener('keydown', e => {
@@ -1902,11 +2337,28 @@ $('tg').addEventListener('click', () => {
 });
 document.querySelectorAll('.exs button').forEach(b =>
   b.addEventListener('click', () => { $('in').value = b.dataset.v;
-    $({'1': 'md_m', 'h': 'md_h', 't': 'md_t'}[b.dataset.m] || 'md_a').checked = true;
+    $({'1': 'md_m', 'h': 'md_h', 't': 'md_t', 'n': 'md_n'}[b.dataset.m] || 'md_a').checked = true;
     render(); $('in').focus(); }));
+/* v17：カタカナ列的「複製」另附 HTML（小字換算成絕對 pt——PowerPoint 只認 pt；規格同 nippin-convert 的 rowHtml，基準 14pt） */
+function kanaClipHtml(h) {
+  const sz = 14, st = {co: 'font-size:' + Math.round(sz * .72) + 'pt', coR: 'font-size:' + Math.round(sz * .72) + 'pt;vertical-align:super',
+                       nasmk: 'font-family:Segoe UI;font-size:' + Math.round(sz * .82) + 'pt'};
+  return '<p style="margin:0;text-autospace:none;font-family:Noto Sans TC;font-size:' + sz + 'pt">'
+       + h.replace(/<span class="(\w+)">/g, (_, c) => st[c] ? '<span style="' + st[c] + '">' : '<span>') + '</p>';
+}
+function writeClip(b, v) {
+  if (b.dataset.t === 'o_ka' && window.ClipboardItem) {
+    try {
+      return navigator.clipboard.write([new ClipboardItem({
+        'text/plain': new Blob([v], {type: 'text/plain'}),
+        'text/html': new Blob([kanaClipHtml($('o_ka').innerHTML)], {type: 'text/html'})})]).catch(() => navigator.clipboard.writeText(v));
+    } catch (e) { /* 退回純文字 */ }
+  }
+  return navigator.clipboard.writeText(v);
+}
 document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', () => {
   const v = $(b.dataset.t).textContent; if (!v) return;
-  navigator.clipboard.writeText(v).then(() => { const o = b.textContent; b.textContent = '已複製'; setTimeout(() => b.textContent = o, 1200); });
+  writeClip(b, v).then(() => { const o = b.textContent; b.textContent = '已複製'; setTimeout(() => b.textContent = o, 1200); });
 }));
 render();
 (function(){

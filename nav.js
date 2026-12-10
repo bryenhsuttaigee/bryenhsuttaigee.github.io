@@ -37,7 +37,7 @@
       { group: '臺羅拼音法的修正', items: [
         { href: '/phonics/tailo.html',        label: '臺羅對照版', note: '學過臺羅的看這件' }
       ]},
-      { group: '美語拼音法', d: '同一套，三種篇幅：完整版從頭講起，一般版給一般讀者，精簡版是一張速查卡。', items: [
+      { group: '美語拼音法', d: '同一套，三種篇幅：**完整版**給想當老師的人，**一般版**是給一般人的簡化版，**精簡版**是查詢用的速查卡。', items: [
         { href: '/phonics/complete.html',     label: '完整版' },
         { href: '/phonics/standard.html',     label: '一般版' },
         { href: '/phonics/quick.html',        label: '精簡版・速查卡' }
@@ -49,7 +49,7 @@
         { href: '/phonics/nippin-quick-ja.html', label: '日本語版 · 早見表' },
         { href: '/phonics/nippin-songs.html', label: '台語歌 · 日拼示範句' }
       ]},
-      { group: '美語拼音法英文版', items: [
+      { group: '美語拼音法英文版', d: '寫給英語讀者，一樣三種篇幅：**Complete** 給想當老師的人，**Standard** 是給一般人的簡化版，**Quick Reference** 是查詢用的精簡版。', items: [
         { href: '/phonics/en-complete.html',  label: 'Complete Edition' },
         { href: '/phonics/en-standard.html',  label: 'Standard Edition' },
         { href: '/phonics/en-quick.html',     label: 'Quick Reference' }
@@ -61,9 +61,9 @@
       { group: '裁定錄', d: '各套拼法裡，每一個音為什麼這樣定，逐條記下依據。', items: [
         { href: '/phonics/records.html',      label: '135拼音法 · 裁定錄' }
       ]},
-      { group: '拼音轉換器', d: '打一種拼法，自動轉成另一種，逐字拆解給您看。', items: [
-        { href: '/phonics/ipa-convert.html',    label: '注音 ⇄ 國際音標' },
-        { href: '/phonics/nippin-convert.html', label: '注音・臺羅 ⇄ 日拼（カタカナ・ローマ字）' }
+      { group: '拼音轉換器', d: '打注音，**六種拼法一次轉出來**，逐字拆解給您看；日拼另有專頁，片假名、羅馬字對照更細。', items: [
+        { href: '/phonics/ipa-convert.html',    label: '線上轉換器（注音・IPA・美拼・漢拼・臺羅・日拼）', note: '六種互轉' },
+        { href: '/phonics/nippin-convert.html', label: '日拼專頁（カタカナ・ローマ字）' }
       ]}
     ]},
     { label: '閩南語（臺語）的用字',
