@@ -21,12 +21,10 @@
      第二層＝分組（group，可省）；第三層＝頁面（items）。
      d＝首頁樹上的一行說明（左側目錄不顯示）。ext＝站外連結。 */
   var TREE = [
-    { label: '影片內容檢索', href: '/search/', note: '找字',
-      d: '哪一集講過這個字？輸入一個字、一個詞，或中文的意思，列出講到它的影片，點時間直接跳到那一段。' },
     { label: '怎麼唸｜拼音法', href: '/phonics/',
-      d: '135拼音法：五件外衣挑順手的穿，底下只有一把尺。不必學新符號，一般鍵盤就打得出來；聲調交給音樂耳朵。',
+      d: '台語難，多半難在音標。135拼音法不另學新符號：您會哪一套拼音，就穿哪一件「外衣」——會ㄅㄆㄇ看注音版，會漢語拼音看漢拼版，學過臺羅看臺羅對照版，會五十音看日文版，英語母語看美拼版或 English。七個聲調交給音樂耳朵（低・中・高＝do・mi・so），一般鍵盤就打得出來。',
       kids: [
-      { group: '入門', items: [
+      { group: '入門', d: '第一次來，先讀這兩篇：卡在哪裡、該穿哪一件外衣。', items: [
         { href: '/phonics/stuck.html',        label: '你是不是卡在這裡？' },
         { href: '/phonics/which.html',        label: '我應該學哪一套拼音？' }
       ]},
@@ -52,34 +50,33 @@
         { href: '/phonics/en-standard.html',  label: 'Standard Edition' },
         { href: '/phonics/en-quick.html',     label: 'Quick Reference' }
       ]},
-      { group: '量尺與卷宗', items: [
+      { group: '量尺與卷宗', d: '國際音標是那把尺：外衣換來換去，量出來的音必須一樣。裁定錄記每個音為什麼這樣定。', items: [
         { href: '/phonics/ipa.html',          label: '國際音標版 · 完整版', note: '一把尺' },
         { href: '/phonics/ipa-chart.html',    label: '國際音標版 · 對照表' },
         { href: '/phonics/records.html',      label: '135拼音法 · 裁定錄' }
-      ]}
-    ]},
-    { label: '拼音轉換器',
-      d: '線上互轉，逐字拆解：打一種拼法，看其他拼法怎麼寫。',
-      kids: [
-      { items: [
+      ]},
+      { group: '拼音轉換器', d: '打一種拼法，自動轉成另一種，逐字拆解給您看。', items: [
         { href: '/phonics/ipa-convert.html',    label: '注音 ⇄ 國際音標' },
         { href: '/phonics/nippin-convert.html', label: '注音・臺羅 ⇄ 日拼（カタカナ・ローマ字）' }
       ]}
     ]},
     { label: '怎麼寫｜用字',
-      d: '先看這個字原本畫的是什麼，再看是誰把它換掉了。',
+      d: '會說，不一定會寫。今天常見的台語寫法，有不少是後來指派的，不是本來的字。這裡先看這個字原本畫的是什麼，再對照我們天天在說的話，把字寫回它原本的生活裡。不知道從哪個字開始，就從「影片內容檢索」查起。',
       kids: [
-      { group: '甲骨釋文', items: [
+      { group: '檢索', d: '輸入一個字、一個詞，或中文的意思（如「睡覺」「那裡」），就找得到講過它的節目，點時間直接跳到那一段。', items: [
+        { href: '/search/',                   label: '影片內容檢索', note: '哪一集講過這個字？' }
+      ]},
+      { group: '甲骨釋文', d: '甲骨先生與許文的節目：從字形說到口語，一集講幾個字。', items: [
         { href: '/oracle/',                   label: '用字這一案' },
         { href: '/oracle/shihao.html',        label: '上古帝王諡號', note: '開篇' },
         { href: '/search/?list=甲骨釋文',     label: '節目全集' }
       ]},
-      { group: '閩南語基本用字', items: [
+      { group: '閩南語基本用字', d: '天天用到的基本字，一集一組：彼此、遐䠍、早朝、夃晻、參差……', items: [
         { href: '/search/?list=閩南語基本用字', label: '節目全集' }
       ]}
     ]},
     { label: '閱覽室', href: '/views/',
-      d: '不談唸也不談寫，談的是怎麼看：語言怎麼在沒有人負責的情況下被改掉，一個說法憑什麼算數。',
+      d: '不談唸也不談寫，談的是怎麼看：語言怎麼在沒有人負責的情況下被改掉，一個說法憑什麼算數，AI 給您的答案又是從哪裡來的。想先弄懂「為什麼要另做一套」，從這裡讀起。',
       kids: [
       { items: [
         { href: '/views/ai.html',             label: '一台 AI 想對你說的話' },
@@ -91,7 +88,7 @@
       ]}
     ]},
     { label: '影音',
-      d: '古典詩詞用臺語唱，也用華語唱。',
+      d: '用唱的學最快。古典詩詞照著台語的聲調唱，韻腳自己會站出來；網頁附全詩注音與美拼，可以跟著唱。',
       kids: [
       { group: '玄鳥樂府', items: [
         { href: 'https://www.youtube.com/playlist?list=PLbxujOjktTFo', label: '臺語唱詩詞（YouTube 播放清單）', ext: true },
