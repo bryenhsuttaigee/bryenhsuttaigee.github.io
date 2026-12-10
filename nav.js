@@ -20,6 +20,7 @@
   var SITE = [
     { group: '總目', items: [
       { href: '/',                          label: '一起學閩南語（臺語）漢字' },
+      { href: '/search/',                   label: '影片內容檢索', note: '找字' },
       { href: '/phonics/',                  label: '閩南語拼音法 · 總目' }
     ]},
     { group: '先看這個', items: [
