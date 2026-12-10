@@ -1,5 +1,5 @@
 /* ============================================================
-   一起學閩南語（臺語）漢字 —— 全站側邊目錄
+   臺語學習網 —— 全站側邊目錄
    nav.js  v1.0
 
    用法：在每個頁面 </body> 前加這一行就好，其他都不用改
@@ -21,38 +21,44 @@
      第二層＝分組（group，可省）；第三層＝頁面（items）。
      d＝首頁樹上的一行說明（左側目錄不顯示）。ext＝站外連結。 */
   var TREE = [
-    { label: '怎麼唸｜拼音法', href: '/phonics/',
-      d: '台語難，多半難在音標。135拼音法不另學新符號：您會哪一套拼音，就穿哪一件「外衣」——會ㄅㄆㄇ看注音版，會漢語拼音看漢拼版，學過臺羅看臺羅對照版，會五十音看日文版，英語母語看美拼版或 English。七個聲調交給音樂耳朵（低・中・高＝do・mi・so），一般鍵盤就打得出來。',
+    { label: '閩南語（臺語）的各種注音法', href: '/phonics/',
+      d: '**以下各套都是135拼音法，只是換穿不同的外衣。**台語難，多半難在音標；135拼音法不另學新符號——**會哪一套拼音，就從那一套進來**：會ㄅㄆㄇ看注音，會漢語拼音看漢語拼音法，學過臺羅看臺羅拼音法的修正，會五十音看日文拼音法，英語母語看美語拼音法。七個聲調交給音樂耳朵（低・中・高＝do・mi・so），一般鍵盤就打得出來。',
       kids: [
-      { group: '入門', d: '第一次來，先讀這兩篇：卡在哪裡、該穿哪一件外衣。', items: [
-        { href: '/phonics/stuck.html',        label: '你是不是卡在這裡？' },
+      { group: '導讀', homeHide: true, items: [
+        { href: '/phonics/stuck.html',        label: '台語拼音，你是不是卡在這裡？' },
         { href: '/phonics/which.html',        label: '我應該學哪一套拼音？' }
       ]},
-      { group: '注音・漢拼・臺羅', items: [
-        { href: '/phonics/zhuyin.html',       label: '注音版', note: '會ㄅㄆㄇ就會', ver: 'v1.2.3' },
-        { href: '/phonics/hanpin.html',       label: '漢拼版', note: '會漢語拼音就會' },
+      { group: '注音拼音法', items: [
+        { href: '/phonics/zhuyin.html',       label: '注音版', note: '會ㄅㄆㄇ就會', ver: 'v1.2.3' }
+      ]},
+      { group: '漢語拼音法', items: [
+        { href: '/phonics/hanpin.html',       label: '漢拼版', note: '會漢語拼音就會' }
+      ]},
+      { group: '臺羅拼音法的修正', items: [
         { href: '/phonics/tailo.html',        label: '臺羅對照版', note: '學過臺羅的看這件' }
       ]},
-      { group: '美拼版', items: [
-        { href: '/phonics/complete.html',     label: '美拼 · 完整版' },
-        { href: '/phonics/standard.html',     label: '美拼 · 一般版' },
-        { href: '/phonics/quick.html',        label: '美拼 · 精簡版・速查卡' }
+      { group: '美語拼音法', d: '同一套，三種篇幅：完整版從頭講起，一般版給一般讀者，精簡版是一張速查卡。', items: [
+        { href: '/phonics/complete.html',     label: '完整版' },
+        { href: '/phonics/standard.html',     label: '一般版' },
+        { href: '/phonics/quick.html',        label: '精簡版・速查卡' }
       ]},
-      { group: '日文版', items: [
+      { group: '日文拼音法', d: '日文版用中文寫，給會五十音的中文讀者；日本語版用日文寫，給日本讀者。各有速查卡（早見表）。', items: [
         { href: '/phonics/nippin.html',       label: '日文版（日拼）', note: '會五十音就會' },
-        { href: '/phonics/nippin-ja.html',    label: '日本語版（日本語で読む）' },
-        { href: '/phonics/nippin-quick.html', label: '日文版 · 精簡版・速查卡' },
+        { href: '/phonics/nippin-ja.html',    label: '日本語版（日本語で読む）', note: '日文寫' },
+        { href: '/phonics/nippin-quick.html', label: '精簡版・速查卡' },
         { href: '/phonics/nippin-quick-ja.html', label: '日本語版 · 早見表' },
         { href: '/phonics/nippin-songs.html', label: '台語歌 · 日拼示範句' }
       ]},
-      { group: 'English', items: [
+      { group: '美語拼音法英文版', items: [
         { href: '/phonics/en-complete.html',  label: 'Complete Edition' },
         { href: '/phonics/en-standard.html',  label: 'Standard Edition' },
         { href: '/phonics/en-quick.html',     label: 'Quick Reference' }
       ]},
-      { group: '量尺與卷宗', d: '國際音標是那把尺：外衣換來換去，量出來的音必須一樣。裁定錄記每個音為什麼這樣定。', items: [
-        { href: '/phonics/ipa.html',          label: '國際音標版 · 完整版', note: '一把尺' },
-        { href: '/phonics/ipa-chart.html',    label: '國際音標版 · 對照表' },
+      { group: 'IPA國際音標拼音法', d: '國際音標是那把尺：各套拼法換來換去，量出來的音必須一樣。', items: [
+        { href: '/phonics/ipa.html',          label: '完整版', note: '一把尺' },
+        { href: '/phonics/ipa-chart.html',    label: '對照表' }
+      ]},
+      { group: '裁定錄', d: '各套拼法裡，每一個音為什麼這樣定，逐條記下依據。', items: [
         { href: '/phonics/records.html',      label: '135拼音法 · 裁定錄' }
       ]},
       { group: '拼音轉換器', d: '打一種拼法，自動轉成另一種，逐字拆解給您看。', items: [
@@ -60,23 +66,23 @@
         { href: '/phonics/nippin-convert.html', label: '注音・臺羅 ⇄ 日拼（カタカナ・ローマ字）' }
       ]}
     ]},
-    { label: '怎麼寫｜用字',
-      d: '會說，不一定會寫。今天常見的台語寫法，有不少是後來指派的，不是本來的字。這裡先看這個字原本畫的是什麼，再對照我們天天在說的話，把字寫回它原本的生活裡。不知道從哪個字開始，就從「影片內容檢索」查起。',
+    { label: '閩南語（臺語）的用字',
+      d: '**會說，不一定會寫。**想學台語字，大多數人直接從教育部的寫法學起——因為是教育部啊！而我們，試著找出**更有「形、音、義」根據的台語字**。歡迎您一起參與、一起學。',
       kids: [
-      { group: '檢索', d: '輸入一個字、一個詞，或中文的意思（如「睡覺」「那裡」），就找得到講過它的節目，點時間直接跳到那一段。', items: [
+      { group: '檢索', d: 'YouTube 上做過的節目，字幕和畫面都整理成能快速查詢的「影片內容檢索」：輸入一個字、一個詞，**或中文的意思**（如「睡覺」「那裡」），就找得到講過它的節目，點時間直接跳到那一段。', items: [
         { href: '/search/',                   label: '影片內容檢索', note: '哪一集講過這個字？' }
       ]},
-      { group: '甲骨釋文', d: '甲骨先生與許文的節目：從字形說到口語，一集講幾個字。', items: [
-        { href: '/oracle/',                   label: '用字這一案' },
-        { href: '/oracle/shihao.html',        label: '上古帝王諡號', note: '開篇' },
-        { href: '/search/?list=甲骨釋文',     label: '節目全集' }
+      { group: '用臺語學漢字（YouTube 節目）', d: '甲骨先生用字指導，許文製作：從字形說到口語，一集講幾個字。**全部節目都能用上面的「影片內容檢索」查**，點「節目全集」看整份清單；網站上另有兩篇專文。', items: [
+        { href: '/oracle/',                   label: '專文・用字這一案' },
+        { href: '/oracle/shihao.html',        label: '專文・上古帝王諡號' },
+        { href: '/search/',                   label: '節目全集' }
       ]},
       { group: '閩南語基本用字', d: '天天用到的基本字，一集一組：彼此、遐䠍、早朝、夃晻、參差……', items: [
         { href: '/search/?list=閩南語基本用字', label: '節目全集' }
       ]}
     ]},
-    { label: '閱覽室', href: '/views/',
-      d: '不談唸也不談寫，談的是怎麼看：語言怎麼在沒有人負責的情況下被改掉，一個說法憑什麼算數，AI 給您的答案又是從哪裡來的。想先弄懂「為什麼要另做一套」，從這裡讀起。',
+    { label: '聊一聊', href: '/views/',
+      d: '不教唸、也不教寫，聊的是怎麼看：語言怎麼在沒有人負責的情況下被改掉，一個說法憑什麼算數，AI 給您的答案又是從哪裡來的。**想先弄懂「為什麼要另做一套」，從這裡聊起。**',
       kids: [
       { items: [
         { href: '/views/ai.html',             label: '一台 AI 想對你說的話' },
@@ -87,10 +93,10 @@
         { href: '/views/transform.html',      label: '變形的存在', note: '近期', soon: true }
       ]}
     ]},
-    { label: '影音',
-      d: '用唱的學最快。古典詩詞照著台語的聲調唱，韻腳自己會站出來；網頁附全詩注音與美拼，可以跟著唱。',
+    { label: '玄鳥樂府｜臺語唱詩詞',
+      d: '**用唱的學最快。**古典詩詞照著台語的聲調唱，韻腳自己會站出來；網頁附全詩注音與美拼，可以跟著唱。',
       kids: [
-      { group: '玄鳥樂府', items: [
+      { items: [
         { href: 'https://www.youtube.com/playlist?list=PLbxujOjktTFo', label: '臺語唱詩詞（YouTube 播放清單）', ext: true },
         { href: 'https://www.youtube.com/playlist?list=PLDjmDWa1gSYw', label: '臺語聲調歌（YouTube 播放清單）', ext: true },
         { href: '/songs/',                    label: '臺語唱詩詞（網頁）' },
@@ -319,7 +325,7 @@
 
     /* 站名 */
     var brand = el('a', 'nav-brand',
-      '<b>一起學閩南語（臺語）漢字</b><span>怪的從來不是台語，是音標</span>');
+      '<b>臺語學習網</b><span>怪的從來不是台語，是音標</span>');
     brand.href = '/';
     nav.appendChild(brand);
 
