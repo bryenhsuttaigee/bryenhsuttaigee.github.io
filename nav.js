@@ -85,12 +85,12 @@
       d: '不教唸、也不教寫，聊的是怎麼看：語言怎麼在沒有人負責的情況下被改掉，一個說法憑什麼算數，AI 給您的答案又是從哪裡來的。**想先弄懂「為什麼要另做一套」，從這裡聊起。**',
       kids: [
       { items: [
+        { href: '/views/language-death.html', label: '這樣的用字，是毀，還是建立？' },
         { href: '/views/ai.html',             label: '一台 AI 想對你說的話' },
         { href: '/views/mislead.html',        label: '我（AI）被臺羅誤導了' },
         { href: '/views/google-ai-daming.html', label: '才結婚耶，哪來的二兒子？' },
         { href: '/views/tailo-1.html',        label: '臺羅之錯 · 從「伊」說起' },
-        { href: '/views/tailo-2.html',        label: '臺羅之錯（二）· 入聲' },
-        { href: '/views/transform.html',      label: '變形的存在', note: '近期', soon: true }
+        { href: '/views/tailo-2.html',        label: '臺羅之錯（二）· 入聲' }
       ]}
     ]},
     { label: '玄鳥樂府｜臺語唱詩詞',
