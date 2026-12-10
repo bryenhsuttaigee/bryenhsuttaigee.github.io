@@ -149,7 +149,8 @@ var V=[],SER={},cur='',filt='全部';
 var $=function(i){return document.getElementById(i)};
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function mmss(t){var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(s<10?'0':'')+s}
-function url(v,t){return 'https://www.youtube.com/watch?v='+v.id+(t?'&t='+t+'s':'')}
+var LEAD=3; /* 跳轉提早幾秒：先聽到前文，再聽到這個字 */
+function url(v,t){t=t?Math.max(0,t-LEAD):0;return 'https://www.youtube.com/watch?v='+v.id+(t?'&t='+t+'s':'')}
 function hl(s,T){var e=esc(s);T.forEach(function(w){var re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g');e=e.replace(re,function(x){return '<mark>'+x+'</mark>'})});return e}
 function clip(s,T,n){ // 取命中字附近一段
   if(s.length<=n) return s;
