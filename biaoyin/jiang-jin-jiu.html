@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>將進酒・台語標音</title>
+<!--
+  台語標音器・手機版（一篇一頁）
+  ⛔ 這一頁是產物，不要直接改：版面與程式在 字典及標音系統\手機版\手機版.tpl.html，
+     由 build_手機版.py 組出。變調、帶值、下標幾段是從最新版 台語標音器_v*.html 原文抽出嵌入的（不手抄）。
+-->
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#faf6ec;color:#22201c;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:18px;line-height:1.4}
+button{font:inherit;color:inherit;cursor:pointer}
+sub{font-size:.68em;vertical-align:sub;line-height:0}
+
+#top{position:sticky;top:0;z-index:5;background:#3b2f25;color:#fff;padding:8px 10px;display:flex;align-items:center}
+#top h1{flex:1;margin:0;font-size:19px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#top button{margin-left:6px;min-width:46px;height:44px;border:1px solid #8d7a66;border-radius:8px;background:#55463a;color:#fff;font-size:17px;padding:0 8px}
+#top button.on{background:#f2c94c;color:#2a2118;border-color:#f2c94c;font-weight:700}
+
+#hint{margin:10px;padding:10px 12px;background:#fff;border:1px solid #e3d9c4;border-radius:10px;font-size:16px;color:#5a5046}
+#hint b{color:#b23b1e}
+
+#text{padding:4px 8px 150px}
+.line{display:flex;flex-wrap:wrap;align-items:flex-end;margin:0 0 14px;padding:8px 4px;background:#fff;border-radius:10px;border:1px solid #ece3cf}
+.page{height:1px;background:#c9b996;margin:18px 30px}
+.u{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:1.5em;padding:5px 2px 3px;margin:3px 0;border:0;background:none;border-bottom:4px solid transparent;border-radius:6px 6px 0 0;font-size:var(--fs,32px);line-height:1.15}
+.u .z{font-size:.46em;color:#1d5c8a;white-space:nowrap;min-height:1.3em;letter-spacing:0}
+.u .c{font-family:"Noto Serif TC","PMingLiU","Songti TC",serif}
+.u.link{border-bottom-color:#d9a441;border-radius:6px 6px 0 0}
+.u.end{margin-right:.42em}
+.u.ask{background:#fff3c4}
+.u.chg{background:#ffd9cf}
+.u.chg .z{color:#b23b1e;font-weight:700}
+.u.sel{outline:3px solid #b23b1e;outline-offset:-3px}
+.u.hua .c{color:#888}
+.u .n{font-size:.3em;color:#b23b1e;line-height:1}
+.pt{font-size:calc(var(--fs,32px) * .7);align-self:flex-end;margin:0 .3em 8px -.3em;color:#555}
+
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#3b2f25;color:#fff;padding:8px 10px;display:flex;align-items:center}
+#bar span{flex:1;font-size:17px}
+#bar button{height:50px;padding:0 20px;border:0;border-radius:10px;background:#f2c94c;color:#2a2118;font-size:20px;font-weight:700}
+#bar button[disabled]{background:#77695c;color:#c9bfb2}
+
+.mask{position:fixed;left:0;top:0;right:0;bottom:0;z-index:10;background:rgba(0,0,0,.35);display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:#fffdf6;border-radius:16px 16px 0 0;max-height:78%;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;box-shadow:0 -4px 18px rgba(0,0,0,.25);padding:0 10px 12px}
+.open{display:block}
+.sh-head{position:sticky;top:0;background:#fffdf6;display:flex;align-items:center;padding:10px 2px 8px;border-bottom:1px solid #e3d9c4;z-index:1}
+.sh-head .big{font-size:44px;line-height:1;font-family:"Noto Serif TC","PMingLiU",serif;margin-right:12px}
+.sh-head .now{flex:1;font-size:17px;color:#5a5046}
+.sh-head .now b{font-size:24px;color:#1d5c8a;font-weight:700}
+.sh-head button{width:50px;height:50px;border:1px solid #c9b996;border-radius:10px;background:#fff;font-size:22px;margin-left:6px}
+.sec{margin-top:12px}
+.sec h3{margin:0 0 6px;font-size:16px;color:#7a6a55;font-weight:700}
+.row{display:flex;flex-wrap:wrap;margin:-4px}
+.row button{margin:4px;min-height:52px;padding:6px 12px;border:2px solid #c9b996;border-radius:10px;background:#fff;font-size:22px;text-align:left}
+.row button.on{border-color:#b23b1e;background:#ffe9e2;font-weight:700}
+.row button small{display:block;font-size:14px;color:#7a6a55;font-weight:400;max-width:11em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row.eq button{flex:1 1 28%;text-align:center}
+.kb{display:flex;flex-wrap:wrap;margin:-2px}
+.kb button{flex:0 0 12.5%;height:46px;margin:0;border:1px solid #d8ccb4;background:#fff;font-size:22px;padding:0}
+.kb button.t{background:#eef5fa}
+.kb button.w{flex:0 0 25%;background:#f3ead6;font-size:17px}
+#typed{min-height:50px;border:2px solid #1d5c8a;border-radius:10px;background:#fff;font-size:28px;padding:6px 12px;margin-bottom:8px;color:#1d5c8a}
+#typed:empty:before{content:"（這裡會顯示要用的注音）";color:#b9ae9c;font-size:18px}
+#tin{width:100%;height:54px;border:2px solid #c9b996;border-radius:10px;font:inherit;font-size:24px;padding:6px 12px;margin-bottom:8px;background:#fff}
+textarea{width:100%;min-height:74px;border:2px solid #c9b996;border-radius:10px;font:inherit;font-size:20px;padding:8px;background:#fff}
+.act{display:flex;margin:14px -4px 0}
+.act button{flex:1;margin:0 4px;height:54px;border:0;border-radius:10px;background:#3b2f25;color:#fff;font-size:20px;font-weight:700}
+.act button.lt{background:#e9dfc9;color:#3b2f25;font-weight:400}
+#out{width:100%;min-height:190px;font-size:17px;line-height:1.5}
+.tip{font-size:15px;color:#7a6a55;margin:8px 2px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:20;background:#222;color:#fff;padding:10px 18px;border-radius:22px;font-size:17px;display:none}
+details{margin-top:12px}
+summary{font-size:17px;color:#7a6a55;padding:10px 2px}
+</style>
+</head>
+<body>
+<div id="top">
+  <h1 id="ttl"></h1>
+  <button id="bMode" type="button">唸音</button>
+  <button id="bSm" type="button">小</button>
+  <button id="bLg" type="button">大</button>
+</div>
+<div id="hint"></div>
+<div id="text"></div>
+<div id="bar"><span id="cnt"></span><button id="bSend" type="button">回傳</button></div>
+
+<div class="mask" id="mask"></div>
+
+<div class="sheet" id="sheet">
+  <div class="sh-head">
+    <span class="big" id="sChar"></span>
+    <span class="now" id="sNow"></span>
+    <button type="button" id="sPrev" aria-label="上一字">◀</button>
+    <button type="button" id="sNext" aria-label="下一字">▶</button>
+  </div>
+  <div class="sec" id="secCand"><h3>這個字讀哪一個音（點一下就改）</h3><div class="row" id="cands"></div></div>
+  <div class="sec"><h3>和下一個字</h3><div class="row eq" id="links"></div></div>
+  <div class="sec"><h3>只改聲調（本調）</h3><div class="row eq" id="tones"></div></div>
+  <details id="dType"><summary>上面沒有要的音 → 自己打</summary>
+    <p class="tip">可以打注音，也可以打漢拼。低聲打 <b>'</b>、中聲打 <b>"</b>（_ 和 + 也行）；漢拼的 ie 當 ㄝ。打完看下面藍框對不對，再按「用這個音」。</p>
+    <input id="tin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="例：ㄍㄚ'　或　ga&quot;">
+    <div id="typed"></div>
+    <p class="tip">或直接按下面的注音：</p>
+    <div class="kb" id="kb"></div>
+    <div class="act"><button type="button" class="lt" id="kClr">清掉</button><button type="button" id="kOk">用這個音</button></div>
+  </details>
+  <div class="sec"><h3>留話（要說明、或字要換，寫在這裡）</h3><textarea id="note" placeholder="可以用手機的語音輸入"></textarea></div>
+  <div class="act"><button type="button" class="lt" id="sUndo">還原這個字</button><button type="button" id="sDone">好了</button></div>
+</div>
+
+<div class="sheet" id="send">
+  <div class="sh-head"><span class="now" style="font-size:20px;color:#22201c"><b style="color:#22201c">回傳改過的地方</b></span><button type="button" id="oClose">✕</button></div>
+  <p class="tip" id="oTip"></p>
+  <textarea id="out" readonly></textarea>
+  <div class="act"><button type="button" id="oShare">傳出去</button><button type="button" id="oCopy">複製文字</button></div>
+  <p class="tip">「傳出去」會跳出手機的分享選單（LINE、訊息…）；沒有反應就按「複製文字」，再貼到要回覆的地方。</p>
+  <div class="act"><button type="button" class="lt" id="oDown">下載標音檔（電腦版標音器可載入）</button></div>
+  <details><summary>收到別人的回傳文字 → 貼進來套用</summary>
+    <textarea id="oPaste" placeholder="把整段回傳文字貼在這裡"></textarea>
+    <div class="act"><button type="button" id="oApply">套用到這一頁</button></div>
+  </details>
+  <div class="act"><button type="button" class="lt" id="oReset">全部還原，重新來</button></div>
+</div>
+<div id="toast"></div>
+
+<script>
+// 以下原文抽自 台語標音器_v6_2.html（build_手機版.py），⛔ 不要在這裡改
+const TailoCore = (function() {
+
+        // ========== 臺羅 v3.5 核心常數 ==========
+        
+        // 臺羅聲母 → 135注音
+        const ONSET = {
+            'tsh': 'ㄘ', 'ts': 'ㄗ', 'ng': 'ㄍ<sub>ㄏㄥ</sub>',  // ⭐ ng 聲母 = 訓音 ㄍㄏㄥ（濁鼻音）
+            'ph': 'ㄆ', 'th': 'ㄊ', 'kh': 'ㄎ',
+            'p': 'ㄅ', 't': 'ㄉ', 'k': 'ㄍ',
+            'm': 'ㄇ', 'n': 'ㄋ', 'l': 'ㄌ',
+            's': 'ㄙ', 'h': 'ㄏ', 'j': 'ㄖ',
+            'b': 'ㄅ<sub>ㄏ</sub>', 'g': 'ㄍ<sub>ㄏ</sub>'
+        };
+        
+        // 臺羅韻母 → 135注音
+        const RIME = {
+            // 單韻母
+            'a': 'ㄚ', 'i': 'ㄧ', 'u': 'ㄨ', 
+            'e': 'ㄝ',   // ⭐ 臺羅 e → ㄝ
+            'o': 'ㄜ',   // ⭐ 臺羅 o 一般情況 → ㄜ
+            'oo': 'ㄛ',  // ⭐ 特殊：oo → ㄛ
+            // 複韻母
+            'ai': 'ㄞ', 'au': 'ㄠ', 'ia': 'ㄧㄚ', 'io': 'ㄧㄜ', 
+            'iu': 'ㄧㄨ',  // ⭐ 修正：iu → ㄧㄨ（非ㄧㄡ）
+            'ie': 'ㄧㄝ',  // ⭐ 新增：ie → ㄧㄝ
+            'ua': 'ㄨㄚ', 'ue': 'ㄨㄝ', 'ui': 'ㄨㄧ',
+            'iau': 'ㄧㄠ', 'uai': 'ㄨㄞ',
+            // 鼻音韻母
+            'am': 'ㄚㄇ', 'an': 'ㄢ', 'ang': 'ㄤ',
+            'im': 'ㄧㄇ', 'in': 'ㄧㄣ', 'ing': 'ㄧㄥ',
+            'un': 'ㄨㄣ', 
+            'ong': 'ㄛㄥ',  // ⭐ 特殊：ong → ㄛㄥ
+            'eng': 'ㄝㄥ',  // ⭐ 臺羅：eng = e + ng = ㄝ + ㄥ（組合邏輯）
+            'ian': 'ㄧㄢ', 'uan': 'ㄨㄢ',
+            'iang': 'ㄧㄤ', 'uang': 'ㄨㄤ',
+            'iong': 'ㄩㄥ', 'iam': 'ㄧㄚㄇ', 
+            'om': 'ㄛㄇ',   // ⭐ 特殊：om → ㄛㄇ
+            // 獨立成韻
+            'm': 'ㄇ', 'ng': 'ㄥ', 'n': 'ㄋ',
+            'on': 'ㄣ', 'uoo': 'ㄨㄛ'  // ⭐ 2026-11-16 作者裁定：單唸 ㄣ＝ㄜㄣ＝on、ㄨㄛ＝uoo（同 tailo_core）
+        };
+        
+        // 臺羅 Unicode 聲調符號 → 135 符號
+        const TONE_UNICODE_TO_SYMBOL = {
+            '\u0301': 'ˋ',  // á → 第2調 → 135四聲
+            '\u0300': '_',  // à → 第3調 → 135低聲
+            '\u0302': 'ˇ',  // â → 第5調 → 135三聲
+            '\u0304': '+',  // ā → 第7調 → 135中聲
+            '\u030D': '+',  // a̍ → 第8調 → 135中聲
+            '\u030B': 'ˊ',  // a̋ → 第9調 → 135二聲
+        };
+        
+        // 臺羅數字聲調 → 135 符號
+        // T1(陰平)→無標, T2(陰上)→ˋ, T3(陰去)→_, T4(陰入)→˙
+        // T5(陽平)→ˇ, T7(陽去)→+, T8(陽入)→+
+        const TONE_NUM_TO_SYMBOL = {
+            '1': '', '2': 'ˋ', '3': '_', '4': '˙',
+            '5': 'ˇ', '6': 'ˋ', '7': '+', '8': '+', '9': 'ˊ'
+        };
+        
+        // 變調規則（非末字）
+        const TONE_SANDHI = {
+            '': '+',   // T1 → T7 (無標 → 中聲)
+            'ˇ': '+',  // T5 → T7 (三聲 → 中聲)
+            'ˋ': '',   // T2 → T1 (四聲 → 一聲)
+            '˙': 'ˋ',  // T4 → T2 (輕聲 → 四聲)
+            '_': 'ˋ',  // T3 → T2 (低聲 → 四聲)
+            '+': '_',  // T7 → T3 (中聲 → 低聲)
+            'ˊ': 'ˊ',  // 二聲不變（135特有）
+        };
+        
+        // ⭐ 連續變調二次函數
+        function doubleSandhi(tone) {
+            // 第一次變調
+            const first = (tone in TONE_SANDHI) ? TONE_SANDHI[tone] : tone;
+            // 第二次變調
+            const second = (first in TONE_SANDHI) ? TONE_SANDHI[first] : first;
+            return second;
+        }
+        
+        // ========== 核心解析函數 ==========
+        
+        /**
+         * 從臺羅音節提取聲調
+         */
+        function extractToneFromTailo(syllable) {
+            if (!syllable) return ['', ''];
+            
+            let toneMark = '';
+            let body = syllable;
+            
+            // 1. 處理符號聲調（結尾）
+            const symbolMap = {'_': '_', '+': '+', 'ˊ': 'ˊ', 'ˇ': 'ˇ', 'ˋ': 'ˋ', '˙': '˙', "'": "_", '"': '+'};
+            let lastChar = syllable.slice(-1);
+            if (symbolMap[lastChar]) {
+                toneMark = symbolMap[lastChar];
+                body = syllable.slice(0, -1);
+                return [body, toneMark];
+            }
+            
+            // 2. 處理數字聲調 (1-9)
+            let match = syllable.match(/^(.+?)([1-9])$/);
+            if (match) {
+                body = match[1];
+                let toneNum = match[2];
+                toneMark = TONE_NUM_TO_SYMBOL[toneNum] || '';
+                return [body, toneMark];
+            }
+            
+            // 3. 處理 Unicode 組合符號 (á, à, â, ā, a̍)
+            let nfd = body.normalize('NFD');
+            let cleanBody = '';
+            for (let char of nfd) {
+                if (TONE_UNICODE_TO_SYMBOL[char]) {
+                    toneMark = TONE_UNICODE_TO_SYMBOL[char];
+                } else {
+                    cleanBody += char;
+                }
+            }
+            body = cleanBody.normalize('NFC');
+            
+            return [body, toneMark];
+        }
+        
+        /**
+         * 轉換單個臺羅音節為 135 注音
+         */
+        // v5.13: 反向（臺羅→注音）四表＋extractToneFromTailo＋convertSyllableToZhuyin 照指定核心 tailo_135converter_v6_1 原文同步（-nnh：先剝 -h 再剝 nn；iu=ㄧㄨ/ie/第9調）
+        function convertSyllableToZhuyin(syllable) {
+            if (!syllable) return '';
+            
+            // 提取音節主體和聲調
+            let [body, toneMark] = extractToneFromTailo(syllable);
+            body = body.toLowerCase();
+            
+            // 直接處理獨立成韻 m/ng；單獨 n＝聲母 ㄋ
+            if (body === 'm') return 'ㄇ' + toneMark;
+            if (body === 'ng') return 'ㄥ' + toneMark;
+            if (body === 'n') return 'ㄋ' + toneMark;   // 2026-11-17 作者裁定：單獨 n＝聲母 ㄋ（單唸 ㄣ 寫 on）
+            
+            // ⭐ 先處理入聲韻尾 (-p, -t, -k, -h)，再檢測鼻化音
+            let coda = '';
+            if (/[hptk]$/.test(body)) {
+                let tail = body.slice(-1);
+                body = body.slice(0, -1);
+                
+                if (tail === 'h') {
+                    coda = '';  // h 不輸出
+                } else if (tail === 'p') {
+                    coda = 'ㄆ';
+                } else if (tail === 't') {
+                    coda = 'ㄊ';
+                } else if (tail === 'k') {
+                    coda = 'ㄎ';
+                }
+                
+                // 入聲無標調時預設為輕聲
+                if (!toneMark) toneMark = '˙';
+            }
+            
+            // 處理鼻化音 nn（結尾）- 移到入聲韻尾之後
+            let nasalized = false;
+            if (/nn$/.test(body) && body !== 'nng') {
+                nasalized = true;
+                body = body.slice(0, -2);  // 移除 nn
+            }
+            
+            // 提取聲母
+            let onset = '';
+            let rest = body;
+            
+            // 一般聲母提取（最長匹配）
+            // ⭐ ng 作為聲母時會匹配到 ONSET['ng'] = 'ㄍ<sub>ㄏ</sub>ㄥ'
+            for (let key of Object.keys(ONSET).sort((a, b) => b.length - a.length)) {
+                if (body.startsWith(key)) {
+                    onset = ONSET[key];
+                    rest = body.slice(key.length);
+                    break;
+                }
+            }
+            
+            // i 前面的變化 (ts/tsh/s → j/q/x)
+            if (rest.startsWith('i')) {
+                if (onset === 'ㄙ') onset = 'ㄒ';
+                else if (onset === 'ㄗ') onset = 'ㄐ';
+                else if (onset === 'ㄘ') onset = 'ㄑ';
+            }
+            
+            // 處理鼻化音標記
+            if (nasalized) {
+                if (onset === '') {
+                    onset = 'ㄥ';  // 無聲母時，ㄥ 作為聲母
+                } else {
+                    // 移除現有下標後加上鼻化音下標
+                    onset = onset.replace(/<sub>.*?<\/sub>/g, '');
+                    onset = onset + '<sub>ㄥ</sub>';
+                }
+            }
+            
+            // 查找韻母
+            let rime;
+            // ⭐ 特殊處理: *iok → *ㄩㄎ
+            if (rest === 'io' && coda === 'ㄎ') {
+                rime = 'ㄩ';
+            }
+            // ⭐ 特殊處理: ok/ot/op 入聲時 o → ㄛ
+            else if (rest === 'o' && (coda === 'ㄎ' || coda === 'ㄊ' || coda === 'ㄆ')) {
+                rime = 'ㄛ';
+            }
+            // ⭐ 特殊處理: onn 鼻化音時 o → ㄛ
+            else if (nasalized && rest === 'o') {
+                rime = 'ㄛ';
+            }
+            else if (nasalized && rest.endsWith('n')) {
+                // 鼻化音的韻母（移除結尾的 n）
+                let baseRime = rest.slice(0, -1);
+                rime = RIME[baseRime] || RIME[rest] || `[${rest}]`;
+            } else {
+                rime = RIME[rest] || `[${rest}]`;
+            }
+            
+            return onset + rime + coda + toneMark;
+        }
+        
+        /**
+         * 套用變調規則
+         * @param {string} syllable - 音節
+         * @param {boolean} isLast - 是否為末字
+         * @param {boolean} isDouble - 是否為連續變調二次（--）
+         */
+        function applySandhi(syllable, isLast, isDouble = false) {
+            if (isLast) return syllable;
+            
+            let tone = '';
+            let base = syllable;
+            for (let t of ['ˊ', 'ˇ', 'ˋ', '˙', '_', '+']) {
+                if (syllable.endsWith(t)) {
+                    tone = t;
+                    base = syllable.slice(0, -1);
+                    break;
+                }
+            }
+            
+            let newTone;
+            if (isDouble) {
+                // ⭐ 連續變調二次（--）
+                newTone = doubleSandhi(tone);
+            } else {
+                // 單次變調（-）
+                newTone = (tone in TONE_SANDHI) ? TONE_SANDHI[tone] : tone;
+            }
+            return base + newTone;
+        }
+        
+        /**
+         * 分割輸入（保留標點符號）
+         */
+        function splitInputWithPunctuation(input) {
+            const punctuation = /([，。、；！？,.;!?()（）「」『』【】《》〈〉：:—<>\[\]…])/g;
+            let marked = input.replace(punctuation, '|||$1|||');
+            let parts = marked.split('|||').filter(p => p);
+            return parts;
+        }
+        
+        function isPunctuation(str) {
+            return /^[，。、；：！？,.;:!?()（）「」『』【】《》〈〉""''…～~．·‧—–\-／\\｜│<>\[\]　\s]+$/.test(str);
+        }
+        
+        // ========== UI 函數 ==========
+        
+        /**
+         * ⚠️ 移除 HTML 標籤，產生純文字版本
+         * 用於：純文字環境、複製功能
+         */
+        function stripHtml(htmlString) {
+            return htmlString.replace(/<sub>(.*?)<\/sub>/g, '$1');
+        }
+        
+        /**
+         * ⭐ 對外 API：臺羅轉135注音
+         * 
+         * ⚠️ 輸出包含 HTML <sub> 標籤，請正確使用：
+         *   - HTML 顯示：element.innerHTML = result.html;
+         *   - 純文字環境：使用 result.text
+         *   - 絕對禁止：element.innerText = result.html（會顯示標籤文字！）
+         * 
+         * @param {string} input - 臺羅輸入
+         * @param {object} options - 選項 { keepHyphen: boolean, keepPunctuation: boolean }
+         * @returns {object} { html: 含<sub>標籤, text: 純文字 }
+         */
+        function tailoTo135(input, options = {}) {
+            const keepHyphen = options.keepHyphen !== false;
+            const keepPunctuation = options.keepPunctuation !== false;
+            
+            // 清理連字號周圍的空格
+            input = input.replace(/\s*-\s*/g, '-');
+            
+            let parts = splitInputWithPunctuation(input);
+            let resultParts = [];
+            
+            for (let part of parts) {
+                if (isPunctuation(part)) {
+                    resultParts.push(keepPunctuation ? part : ' ');
+                    continue;
+                }
+                
+                let words = part.trim().split(/\s+/);
+                let resultWords = [];
+                
+                for (let word of words) {
+                    if (!word) continue;
+                    let markedWord = word.replace(/--/g, '⟦SPECIAL⟧-');
+                    let syllables = markedWord.split('-');
+                    let resultSyllables = [];
+                    
+                    for (let i = 0; i < syllables.length; i++) {
+                        let syl = syllables[i];
+                        if (!syl) continue;
+                        let isSpecialSandhi = syl.includes('⟦SPECIAL⟧');
+                        syl = syl.replace('⟦SPECIAL⟧', '');
+                        if (!syl) continue;
+                        
+                        // ⭐ v5.6：雙聲調模式（有 ~ 或雙數字自動進入）
+                        let dualToneMode = syl.endsWith('~');
+                        let baseTone = null;   // 本調（臺羅用）
+                        let changedTone = null; // 變調（注音用）
+                        
+                        // 去掉 ~ 後檢查雙聲調
+                        let workSyl = dualToneMode ? syl.slice(0, -1) : syl;
+                        
+                        // 解析雙聲調：支援數字(1-9)和符號(ˊˇˋ˙_+)混合
+                        const toneChars = '123456789ˊˇˋ˙_+';
+                        let tones = [];
+                        let bodyEnd = workSyl.length;
+                        
+                        // 從後往前收集聲調字符
+                        for (let j = workSyl.length - 1; j >= 0 && toneChars.includes(workSyl[j]); j--) {
+                            tones.unshift(workSyl[j]);
+                            bodyEnd = j;
+                        }
+                        
+                        // ⭐ 關鍵：兩個以上聲調字符 → 自動進入雙聲調模式
+                        if (tones.length >= 2) {
+                            dualToneMode = true;
+                            changedTone = tones.pop();
+                            baseTone = tones.pop();
+                            syl = workSyl.slice(0, bodyEnd);  // 只保留音節本體
+                            
+                            // 符號聲調轉成數字
+                            const symbolToNum = {'':'1', 'ˋ':'2', '_':'3', '˙':'4', 'ˇ':'5', '+':'7', 'ˊ':'9'};
+                            if (!/^[1-9]$/.test(baseTone)) {
+                                baseTone = symbolToNum[baseTone] || '1';
+                            }
+                            
+                            // ⭐ v5.6：第7/8調根據韻尾自動判斷
+                            if (baseTone === '7' || baseTone === '8') {
+                                baseTone = /[hkpt]$/i.test(syl) ? '8' : '7';
+                            }
+                            
+                            // changedTone 轉成135符號
+                            const numToSymbol = {'1':'', '2':'ˋ', '3':'_', '4':'˙', '5':'ˇ', '6':'ˋ', '7':'+', '8':'+', '9':'ˊ'};
+                            if (/^[1-9]$/.test(changedTone)) {
+                                changedTone = numToSymbol[changedTone];
+                            }
+                        } else if (dualToneMode) {
+                            dualToneMode = false;
+                            syl = workSyl;
+                        }
+                        
+                        let zhuyin = convertSyllableToZhuyin(syl);
+                        let isLast = (i === syllables.length - 1);
+                        
+                        // ⭐ 雙聲調模式：注音用變調
+                        if (dualToneMode && changedTone !== null) {
+                            zhuyin = zhuyin.replace(/[ˊˇˋ˙_+]$/, '') + changedTone + '~';
+                        } else {
+                            zhuyin = applySandhi(zhuyin, isLast, isSpecialSandhi);
+                        }
+                        
+                        resultSyllables.push(zhuyin);
+                    }
+                    
+                    let joinChar = keepHyphen ? '-' : ' ';
+                    resultWords.push(resultSyllables.join(joinChar));
+                }
+                
+                resultParts.push(resultWords.join(' '));
+            }
+            
+            const htmlResult = resultParts.join('');
+            return {
+                html: htmlResult,           // 含 <sub> 標籤，給 innerHTML 用
+                text: stripHtml(htmlResult) // 純文字版本，下標內容保留但無標籤
+            };
+        }
+        
+        
+            return {
+                tailoTo135: tailoTo135,
+                convertSyllableToZhuyin: convertSyllableToZhuyin,
+                isPunctuation: isPunctuation,
+                splitInputWithPunctuation: splitInputWithPunctuation
+            };
+        })();
+const HanpinCore = (function() {
+        const ONSET = {
+            'bh': 'ㄅ<sub>ㄏ</sub>', 'gh': 'ㄍ<sub>ㄏ</sub>',
+            // ⭐ v19: 中文聲母（台語不用，供中文注音輸入：f/zh/ch/sh）
+            'zh': 'ㄓ', 'ch': 'ㄔ', 'sh': 'ㄕ', 'f': 'ㄈ',
+            'b': 'ㄅ', 'p': 'ㄆ', 'm': 'ㄇ',
+            'd': 'ㄉ', 't': 'ㄊ', 'n': 'ㄋ', 'l': 'ㄌ',
+            'g': 'ㄍ', 'k': 'ㄎ', 'h': 'ㄏ', 'ng': 'ㄥ',
+            'j': 'ㄐ', 'q': 'ㄑ', 'x': 'ㄒ',
+            'r': 'ㄖ', 'z': 'ㄗ', 'c': 'ㄘ', 's': 'ㄙ'
+        };
+        
+        // v16.2: 注音→漢拼 對照表（按長度排序）
+        const BPMF_MAP = {
+            // ⭐ 濁音聲母（先匹配長的）
+            'ㄅ<sub>ㄏㄥ</sub>': 'bhng', 'ㄍ<sub>ㄏㄥ</sub>': 'ghng',  // 濁音+鼻化
+            'ㄅ<sub>ㄏ</sub>': 'bh', 'ㄍ<sub>ㄏ</sub>': 'gh',  // 濁音（有下標）
+            'ㄅㄏ': 'bh', 'ㄍㄏ': 'gh',  // 濁音（簡易輸入，無下標）
+            // ⭐ 鼻化聲母（有下標）
+            'ㄅ<sub>ㄥ</sub>': 'bng', 'ㄆ<sub>ㄥ</sub>': 'png', 'ㄇ<sub>ㄥ</sub>': 'mng',
+            'ㄉ<sub>ㄥ</sub>': 'dng', 'ㄊ<sub>ㄥ</sub>': 'tng', 'ㄋ<sub>ㄥ</sub>': 'nng', 'ㄌ<sub>ㄥ</sub>': 'lng',
+            'ㄍ<sub>ㄥ</sub>': 'gng', 'ㄎ<sub>ㄥ</sub>': 'kng', 'ㄏ<sub>ㄥ</sub>': 'hng',
+            'ㄐ<sub>ㄥ</sub>': 'jng', 'ㄑ<sub>ㄥ</sub>': 'qng', 'ㄒ<sub>ㄥ</sub>': 'xng',
+            // ⭐ 鼻化聲母（無下標，簡易輸入）
+            'ㄅㄥ': 'bng', 'ㄆㄥ': 'png', 'ㄇㄥ': 'mng',
+            'ㄉㄥ': 'dng', 'ㄊㄥ': 'tng', 'ㄋㄥ': 'nng', 'ㄌㄥ': 'lng',
+            'ㄍㄥ': 'gng', 'ㄎㄥ': 'kng', 'ㄏㄥ': 'hng',
+            'ㄐㄥ': 'jng', 'ㄑㄥ': 'qng', 'ㄒㄥ': 'xng',
+            // 複合韻母
+            'ㄧㄚㄇ': 'iam', 'ㄧㄠ': 'iao', 'ㄧㄡ': 'iu', 'ㄧㄢ': 'ian', 'ㄧㄣ': 'in',
+            'ㄧㄤ': 'iang', 'ㄧㄥ': 'ing', 'ㄧㄚ': 'ia', 'ㄧㄜ': 'ie', 'ㄧㄛ': 'io', 'ㄧㄛㄥ': 'iong', 'ㄧㄛㄎ': 'iok', 'ㄧㄝ': 'ieh', 'ㄧㄨ': 'iw',
+            'ㄨㄚ': 'ua', 'ㄨㄛ': 'uo', 'ㄨㄝ': 'ueh', 'ㄨㄞ': 'uai', 'ㄨㄟ': 'ui', 'ㄨㄧ': 'wi',
+            'ㄨㄢ': 'uan', 'ㄨㄣ': 'un', 'ㄨㄤ': 'uang',
+            'ㄩㄥ': 'iong', 'ㄩㄎ': 'iok',
+            'ㄚㄇ': 'am', 'ㄧㄇ': 'im', 'ㄛㄇ': 'om',
+            'ㄛㄥ': 'ong', 'ㄛㄎ': 'ok',
+            // ⭐ ㄥ(ng)作為聲母：後面接韻母時
+            'ㄥㄧㄚ': 'ngia', 'ㄥㄧㄜ': 'ngie', 'ㄥㄧㄠ': 'ngiao', 'ㄥㄧㄨ': 'ngiw', 'ㄥㄧ': 'ngi',
+            'ㄥㄚ': 'nga', 'ㄥㄛ': 'ngo', 'ㄥㄜ': 'nge', 'ㄥㄨ': 'ngu', 'ㄥㄝ': 'ngê',
+            'ㄥㄞ': 'ngai', 'ㄥㄠ': 'ngao',  // ⭐ C-1(2026-08-06 定案): ng聲母+ㄞ/ㄠ（指/艾/蓮藕/𢰇；母檔破口補齊）
+            // ⭐ v19: 中文韻母反向對照（ㄩ 系列 + ㄧㄞ）
+            'ㄩㄝ': 'üeh', 'ㄩㄢ': 'üan', 'ㄩㄣ': 'ün', 'ㄧㄞ': 'iai',  // v19: ㄩㄝ 反向輸出用 üeh（eh 表 ㄝ，非入聲）
+            // 基本韻母
+            'ㄞ': 'ai', 'ㄠ': 'ao', 'ㄡ': 'ou', 'ㄢ': 'an', 'ㄣ': 'en', 'ㄤ': 'ang', 'ㄥ': 'eng',
+            // ⭐ v19: 中文專屬單韻 ㄟ/ㄦ
+            'ㄟ': 'ei', 'ㄦ': 'er',
+            'ㄚ': 'a', 'ㄛ': 'o', 'ㄜ': 'e', 'ㄝ': 'eh', 'ㄧ': 'i', 'ㄨ': 'u', 'ㄩ': 'ü',
+            // ⭐ v19: 中文聲母反向對照 ㄓ/ㄔ/ㄕ/ㄈ
+            'ㄓ': 'zh', 'ㄔ': 'ch', 'ㄕ': 'sh', 'ㄈ': 'f',
+            // 聲母
+            'ㄅ': 'b', 'ㄆ': 'p', 'ㄇ': 'm', 'ㄉ': 'd', 'ㄊ': 't', 'ㄋ': 'n', 'ㄌ': 'l',
+            'ㄍ': 'g', 'ㄎ': 'k', 'ㄏ': 'h', 'ㄐ': 'j', 'ㄑ': 'q', 'ㄒ': 'x',
+            'ㄖ': 'r', 'ㄗ': 'z', 'ㄘ': 'c', 'ㄙ': 's'
+        };
+        
+        // 按長度排序的鍵（長的優先匹配）
+        const BPMF_KEYS = Object.keys(BPMF_MAP).sort((a, b) => b.length - a.length);
+        
+        const RIME = {
+            'a': 'ㄚ', 'i': 'ㄧ', 'u': 'ㄨ', 'ê': 'ㄝ', 'eh': 'ㄝ', 'e': 'ㄜ', 'o': 'ㄛ',
+            // ⭐ v19: 中文單韻母 ei/er（台語無）
+            'ei': 'ㄟ', 'er': 'ㄦ',
+            'ai': 'ㄞ', 'ao': 'ㄠ', 'ou': 'ㄡ',
+            'ia': 'ㄧㄚ', 'ie': 'ㄧㄜ', 'io': 'ㄧㄛ', 'iê': 'ㄧㄝ', 'ieh': 'ㄧㄝ', 'iao': 'ㄧㄠ', 'iu': 'ㄧㄡ', 'iw': 'ㄧㄨ',
+            // ⭐ v19: iai（中文「崖」類），台語幾乎無
+            'iai': 'ㄧㄞ',
+            'ua': 'ㄨㄚ', 'uo': 'ㄨㄛ', 'uê': 'ㄨㄝ', 'ueh': 'ㄨㄝ', 'üeh': 'ㄩㄝ', 'uai': 'ㄨㄞ', 'ui': 'ㄨㄟ',
+            'an': 'ㄢ', 'en': 'ㄣ', 'ang': 'ㄤ', 'eng': 'ㄥ', 'ong': 'ㄛㄥ', 'weng': 'ㄛㄥ',
+            'ian': 'ㄧㄢ', 'in': 'ㄧㄣ', 'iang': 'ㄧㄤ', 'ing': 'ㄧㄥ', 'iong': 'ㄩㄥ',
+            'uan': 'ㄨㄢ', 'un': 'ㄨㄣ', 'uang': 'ㄨㄤ',
+            // ⭐ v19: 中文 ü 系列韻母
+            'ü': 'ㄩ', 'üe': 'ㄩㄝ', 'üê': 'ㄩㄝ', 'üan': 'ㄩㄢ', 'ün': 'ㄩㄣ',  // v19: üeh/üê 正寫（eh/ê 表 ㄝ），üe 為容錯
+            'am': 'ㄚㄇ', 'im': 'ㄧㄇ', 'om': 'ㄛㄇ', 'iam': 'ㄧㄚㄇ',
+            'iok': 'ㄩㄎ', 'ok': 'ㄛㄎ',
+            'nga': 'ㄥㄚ', 'ngo': 'ㄥㄛ', 'nge': 'ㄥㄜ',
+            'ngia': 'ㄥㄧㄚ', 'ngie': 'ㄥㄧㄜ', 'ngiau': 'ㄥㄧㄠ',
+            'm': 'ㄇ', 'n': 'ㄋ', 'ng': 'ㄥ',  // 可單獨成韻母（自成音節）；m/ng 與聲母值一致，n＝聲母 ㄋ（2026-11-17 作者裁定；單唸 ㄣ 寫 en，n 不再當 ㄣ）
+            // ⭐ 單獨聲母（測試/教學用）
+            'b': 'ㄅ', 'p': 'ㄆ', 'd': 'ㄉ', 't': 'ㄊ', 'l': 'ㄌ',
+            'g': 'ㄍ', 'k': 'ㄎ', 'h': 'ㄏ', 'j': 'ㄐ', 'q': 'ㄑ', 'x': 'ㄒ',
+            'z': 'ㄗ', 'c': 'ㄘ', 's': 'ㄙ', 'r': 'ㄖ',
+            // ⭐ v20: 補台語濁音單獨聲母（對應 ONSET['bh']/['gh']）
+            'bh': 'ㄅ<sub>ㄏ</sub>', 'gh': 'ㄍ<sub>ㄏ</sub>',
+            // ⭐ v20: 補中文聲母單獨輸入（對應 ONSET['zh']/['ch']/['sh']/['f']）
+            'zh': 'ㄓ', 'ch': 'ㄔ', 'sh': 'ㄕ', 'f': 'ㄈ',
+            'ya': 'ㄧㄚ', 'ye': 'ㄧㄜ', 'yo': 'ㄧㄛ', 'yao': 'ㄧㄠ', 'yau': 'ㄧㄠ',
+            // ⭐ 2026-11-16 作者裁定：零聲母 ㄧㄝ 寫 yê（yeh 並收，比照 wê／weh）；同 hanpin_core.RIME
+            'yê': 'ㄧㄝ', 'yeh': 'ㄧㄝ',
+            'yan': 'ㄧㄢ', 'yn': 'ㄧㄣ', 'yin': 'ㄧㄣ', 'yng': 'ㄧㄥ', 'yang': 'ㄧㄤ', 'ying': 'ㄧㄥ',
+            'yong': 'ㄩㄥ', 'ym': 'ㄧㄇ', 'yam': 'ㄧㄚㄇ', 'yok': 'ㄩㄎ',
+            // ⭐ v19: 中文零聲母字首 yi/wu（v18 缺）
+            'yi': 'ㄧ', 'wu': 'ㄨ',
+            // ⭐ v19: 中文零聲母 ü 系列字首 yu/yue/yuan/yun
+            //   yu: v18=ㄧㄨ（台語另造），v19 改為 ㄩ（中文「魚」）— v16.3 後台語字首實際用 yw，不受影響
+            'yu': 'ㄩ', 'yueh': 'ㄩㄝ', 'yuê': 'ㄩㄝ', 'yue': 'ㄩㄝ', 'yuan': 'ㄩㄢ', 'yun': 'ㄩㄣ',  // v19: yueh/yuê 正寫，yue 為容錯
+            'wa': 'ㄨㄚ', 'wo': 'ㄨㄛ', 'wê': 'ㄨㄝ', 'weh': 'ㄨㄝ', 'wai': 'ㄨㄞ',
+            'wan': 'ㄨㄢ', 'wun': 'ㄨㄣ', 'wang': 'ㄨㄤ',
+            'wi': 'ㄨㄧ', 'wen': 'ㄨㄣ', 'wei': 'ㄨㄟ', 'yw': 'ㄧㄨ', 'you': 'ㄧㄡ'
+        };
+        
+        const TONE_MARKS = { 'ˊ': 'ˊ', 'ˇ': 'ˇ', 'ˋ': 'ˋ', '˙': '˙', '_': '_', '+': '+', "'": '_', '"': '+' };
+        
+        const SANDHI_SYMBOL = { '': '+', 'ˇ': '+', 'ˋ': '', '˙': 'ˋ', '_': 'ˋ', '+': '_', 'ˊ': 'ˊ' };
+        const SANDHI_DOUBLE = { '': '_', 'ˇ': '_', 'ˋ': '+', '˙': '', '_': '', '+': 'ˋ', 'ˊ': 'ˊ' };
+        
+        const NUMBER_TONE = { '1': '', '2': 'ˊ', '3': 'ˇ', '4': 'ˋ', '5': '˙', '7': '+', '8': '+', '9': '_', '0': '+' };
+        
+        const TONE_DIACRITICS = {
+            '1': { 'a': 'ā', 'o': 'ō', 'e': 'ē', 'i': 'ī', 'u': 'ū', 'ü': 'ǖ', 'ê': 'ê\u0304', 'm': 'm\u0304', 'n': 'n\u0304', 'y': '\u0233', 'w': 'w\u0304' },
+            '2': { 'a': 'á', 'o': 'ó', 'e': 'é', 'i': 'í', 'u': 'ú', 'ü': 'ǘ', 'ê': 'ế', 'm': 'ḿ', 'n': 'ń', 'y': 'ý', 'w': 'ẃ' },
+            '3': { 'a': 'ǎ', 'o': 'ǒ', 'e': 'ě', 'i': 'ǐ', 'u': 'ǔ', 'ü': 'ǚ', 'ê': 'ê\u030C', 'm': 'm\u030C', 'n': 'ň', 'y': 'y\u030C', 'w': 'w\u030C' },
+            '4': { 'a': 'à', 'o': 'ò', 'e': 'è', 'i': 'ì', 'u': 'ù', 'ü': 'ǜ', 'ê': 'ề', 'm': 'm\u0300', 'n': 'ǹ', 'y': 'ỳ', 'w': 'ẁ' }
+        };
+
+        // ========== v16.2 核心: 注音→漢拼 前處理 ==========
+        
+        function bopomofoToHanpin(input) {
+            // 注音規則：無調號 = 一聲，輕聲一定要有 ˙
+            // ⭐ 2026-11-16 作者裁定：注音外顯寫法 ㄧㄝㄣ／ㄨㄝㄊ 當成標準 ㄧㄢ／ㄩㄝㄊ（輸入容錯；同 sandhi_dual.normalize_zhuyin_input）
+            if (typeof input === 'string') input = input.replace(/ㄧㄝㄣ/g, 'ㄧㄢ').replace(/ㄨㄝㄊ(?![\u3105-\u3129])/g, 'ㄩㄝㄊ');
+            // 策略：逐字符翻譯，在「音節結束點」補聲調
+            let result = '';
+            let i = 0;
+            const toneChars = new Set('ˊˇˋ˙1234567890_+\'"');
+            const separatorChars = new Set('-~,，.。!！?？ \t\n');
+            let hasContent = false;
+            
+            while (i < input.length) {
+                const char = input[i];
+                
+                // 聲調符號：直接加入，標記音節結束
+                if (toneChars.has(char)) {
+                    result += char;
+                    hasContent = false;
+                    i++;
+                    continue;
+                }
+                
+                // 分隔符號：若前面有內容且無聲調，先補1
+                if (separatorChars.has(char)) {
+                    if (hasContent) {
+                        result += '1';
+                        hasContent = false;
+                    }
+                    result += char;
+                    i++;
+                    continue;
+                }
+                
+                // 嘗試匹配注音（長的優先）
+                let matched = false;
+                for (const bpmf of BPMF_KEYS) {
+                    if (input.substring(i, i + bpmf.length) === bpmf) {
+                        result += BPMF_MAP[bpmf];
+                        i += bpmf.length;
+                        matched = true;
+                        hasContent = true;
+                        break;
+                    }
+                }
+                
+                if (!matched) {
+                    // 非注音字符
+                    if (hasContent) {
+                        result += '1';
+                        hasContent = false;
+                    }
+                    result += char;
+                    i++;
+                }
+            }
+            
+            // 結尾若有未標調的內容，補1
+            if (hasContent) {
+                result += '1';
+            }
+            
+            return result;
+        }
+        
+
+        // ---- below: parseSyllable family (v20) ----
+
+        function parseSyllable(syl) {
+            let warnings = [];
+            syl = syl.normalize('NFC');
+            // ⭐ 2026-10-20：照抄 hanpin_core.parse_syllable——容錯吃下特殊變調記號（ji+_／ji+*／ji+1），
+            //   第二個調碼／旗標在此剝掉不用（＝sandhi_dual.split_dual，調符集 '123456789ˊˇˋ˙_+'）。
+            //   舊版把 ji+1 的 1 當數字調吃掉 → jī（應 ji+）。變調由整句轉換處理。
+            {
+                let _t = syl.trim(), _b = null;
+                if (_t) {
+                    _t = _t.split('>').join('');
+                    const _tc = '123456789ˊˇˋ˙_+';
+                    if (_t.length >= 2 && _t[_t.length - 1] === '*') _b = _t.slice(0, -1);
+                    else if (_t.length >= 3 && _tc.includes(_t[_t.length - 1]) && _tc.includes(_t[_t.length - 2])) _b = _t.slice(0, -1);
+                }
+                if (_b !== null) syl = _b;
+            }
+            // ⭐ 2026-06-02: v 當 ü 的別名（中文輸入法慣例 lv=lü, nv=nü）
+            // 台羅/135 漢拼皆不用 v，安全別名
+            syl = syl.replace(/v/g, 'ü').replace(/V/g, 'ü');
+            
+            // 處理標準漢拼變音符號
+            let extractedTone = null;
+            const diacriticMap = {
+                'ā': {vowel: 'a', tone: '1'}, 'á': {vowel: 'a', tone: '2'}, 'ǎ': {vowel: 'a', tone: '3'}, 'à': {vowel: 'a', tone: '4'},
+                'ō': {vowel: 'o', tone: '1'}, 'ó': {vowel: 'o', tone: '2'}, 'ǒ': {vowel: 'o', tone: '3'}, 'ò': {vowel: 'o', tone: '4'},
+                'ē': {vowel: 'e', tone: '1'}, 'é': {vowel: 'e', tone: '2'}, 'ě': {vowel: 'e', tone: '3'}, 'è': {vowel: 'e', tone: '4'},
+                'ī': {vowel: 'i', tone: '1'}, 'í': {vowel: 'i', tone: '2'}, 'ǐ': {vowel: 'i', tone: '3'}, 'ì': {vowel: 'i', tone: '4'},
+                'ū': {vowel: 'u', tone: '1'}, 'ú': {vowel: 'u', tone: '2'}, 'ǔ': {vowel: 'u', tone: '3'}, 'ù': {vowel: 'u', tone: '4'},
+                'ế': {vowel: 'ê', tone: '2'}, 'ề': {vowel: 'ê', tone: '4'}, 'ể': {vowel: 'ê', tone: '3'},
+                '\u0233': {vowel: 'y', tone: '1'}, 'ý': {vowel: 'y', tone: '2'}, 'y\u030C': {vowel: 'y', tone: '3'}, 'ỳ': {vowel: 'y', tone: '4'},
+                'w\u0304': {vowel: 'w', tone: '1'}, 'ẃ': {vowel: 'w', tone: '2'}, 'w\u030C': {vowel: 'w', tone: '3'}, 'ẁ': {vowel: 'w', tone: '4'}
+            };
+            
+            // ⭐ v6.2（2026-12-11）：照抄 hanpin_core.parse_syllable（2026-10-05 那段）——本核心產得出的帶調字母都要讀得回來
+            //   （TONE_DIACRITICS 反查）。原表缺 ê̄／ê̌（無預組字，ê＋組合調號）、ǖǘǚǜ、m／n 帶調 → 整個音節讀不進來。
+            for (const [_t, _vm] of Object.entries(TONE_DIACRITICS))
+                for (const [_v, _d] of Object.entries(_vm)) {
+                    const _k = _d.normalize('NFC');
+                    if (!(_k in diacriticMap)) diacriticMap[_k] = {vowel: _v, tone: _t};
+                }
+            
+            for (let [diacritic, info] of Object.entries(diacriticMap)) {
+                if (syl.includes(diacritic)) {
+                    syl = syl.replace(new RegExp(diacritic, 'g'), info.vowel);
+                    if (!extractedTone) extractedTone = info.tone;
+                }
+            }
+            
+            if (extractedTone) syl = syl + extractedTone;
+            
+            // 提取聲調
+            let tone = syl.match(/[ˊˇˋ˙_+'"]/);
+            let toneNum = null, toneMark = '';
+            
+            if (tone) {
+                toneMark = TONE_MARKS[tone[0]] || tone[0];
+                const symbolToNumber = { 'ˊ': '2', 'ˇ': '3', 'ˋ': '4', '˙': '5', '_': '9', '+': '0', "'": '9', '"': '0' };
+                toneNum = symbolToNumber[tone[0]];
+                syl = syl.replace(/[ˊˇˋ˙_+'"]/g, '');
+            }
+            
+            let numTone = syl.match(/[0-9]$/);
+            if (numTone) {
+                toneNum = numTone[0];
+                toneMark = NUMBER_TONE[toneNum];
+                syl = syl.replace(/[0-9]$/g, '');
+            }
+            
+            // 容錯處理
+            if (syl === 'ng') { syl = 'eng'; }
+            else if (/^[bpmghkljtdnrszcqx]+ng$/.test(syl)) { syl = syl.replace(/ng$/, 'eng'); }
+            
+            if (syl.includes('au') && !syl.includes('iau') && !syl.includes('ngiau')) { syl = syl.replace('au', 'ao'); }
+            if (syl.includes('iau')) { syl = syl.replace('iau', 'iao'); }
+            
+            // 入聲韻尾
+            let rusheng = '', rushengLetter = null;
+            const rushengMap = {'p': 'ㄆ', 't': 'ㄊ', 'k': 'ㄎ', 'm': 'ㄇ'};
+            const hasSpecialOkRime = syl.endsWith('iok') || syl.endsWith('ok');
+            
+            if (!hasSpecialOkRime && syl.length > 1 && /[ptkm]$/.test(syl)) {
+                rushengLetter = syl.slice(-1);
+                rusheng = rushengMap[rushengLetter] || '';
+                syl = syl.slice(0, -1);
+            }
+
+            // ⭐ v17: ueh + 入聲韻尾 p/t/k → ㄩㄝ（u 為 ü 訓音，同 ju/qu/xu 省兩點）
+            if (syl.endsWith('ueh') && rushengLetter && rushengLetter !== 'm') {
+                syl = syl.slice(0, -3) + 'üeh';
+            }
+
+            let bodyForHanpin = syl;
+            
+            // 鼻化音處理
+            let onset = '', rime = syl;
+            
+            for (let consonant of ['bh', 'gh', 'zh', 'ch', 'sh', 'ng', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's']) {  // ⭐ v19: 加 zh/ch/sh（2字母，需在 z/c/s 前）、f
+                if (syl.startsWith(consonant + 'ng') && consonant !== 'ng') {
+                    let actualConsonant = consonant;
+                    let restAfterNg = syl.substring(consonant.length + 2);
+                    // z/c/s 容錯：只有韻母以 i 開頭才轉換
+                    if (restAfterNg.startsWith('i')) {
+                        if (consonant === 'z') actualConsonant = 'j';
+                        else if (consonant === 'c') actualConsonant = 'q';
+                        else if (consonant === 's') actualConsonant = 'x';
+                    }
+                    onset = ONSET[actualConsonant].includes('<sub>ㄏ</sub>') ? ONSET[actualConsonant].replace('<sub>ㄏ</sub>', '<sub>ㄏㄥ</sub>') : ONSET[actualConsonant] + '<sub>ㄥ</sub>';  // C-1(2026-08-25): 濁鼻合併形 ㄅ<sub>ㄏㄥ</sub>，與 Python 核心一致
+                    rime = restAfterNg;
+                    bodyForHanpin = actualConsonant + 'ng' + rime;
+                    break;
+                }
+            }
+            
+            // 提取聲母
+            if (!onset) {
+                for (let consonant of ['bh', 'gh', 'zh', 'ch', 'sh', 'ng', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's']) {  // ⭐ v19: 加 zh/ch/sh（2字母，需在 z/c/s 前）、f
+                    if (syl.startsWith(consonant)) {
+                        let potentialRime = syl.substring(consonant.length);
+                        if (potentialRime === '') { onset = ''; rime = syl; break; }
+                        // ⭐ z/c/s 容錯：韻母以 i 開頭才轉換
+                        let actualConsonant = consonant;
+                        if (potentialRime.startsWith('i')) {
+                            if (consonant === 'z') actualConsonant = 'j';
+                            else if (consonant === 'c') actualConsonant = 'q';
+                            else if (consonant === 's') actualConsonant = 'x';
+                        }
+                        onset = ONSET[actualConsonant];
+                        rime = potentialRime;
+                        if (actualConsonant !== consonant) {
+                            bodyForHanpin = actualConsonant + potentialRime;
+                        }
+                        break;
+                    }
+                }
+            }
+            
+            let hasOnset = onset !== '';
+            
+            // 字首轉換
+            if (!hasOnset) {
+                // ⭐ v20+ bugfix: 補單字母字首 i→yi、u→wu（移除 rime !== 'i'/'u' 條件）
+                // 設計目的：使用者打 i+ 系統按標準漢拼輸出 yi+，提醒「字首零聲母加 y」
+                // 入聲音節（it/ik/im/iam/up/ut/...）也轉換（yit/yik/yim/iam/wut）— 規則一致延伸，輸入端可容錯
+                if (/^i/.test(rime)) {
+                    let oldRime = rime;
+                    if (rime === 'i') { rime = 'yi'; bodyForHanpin = bodyForHanpin.replace(oldRime, rime); }
+                    else if (rime === 'iw') { rime = 'yw'; bodyForHanpin = bodyForHanpin.replace('iw', 'yw'); }
+                    else if (rime === 'iu') { rime = 'you'; bodyForHanpin = bodyForHanpin.replace('iu', 'you'); }
+                    else if (rime === 'ing') { rime = 'ying'; bodyForHanpin = bodyForHanpin.replace('ing', 'ying'); }
+                    else if (rime === 'in') { rime = 'yin'; bodyForHanpin = bodyForHanpin.replace('in', 'yin'); }
+                    else { rime = 'y' + rime.substring(1); bodyForHanpin = bodyForHanpin.replace(oldRime, rime); }
+                }
+                if (/^u/.test(rime)) {
+                    let oldRime = rime;
+                    if (rime === 'u') { rime = 'wu'; bodyForHanpin = bodyForHanpin.replace(oldRime, rime); }
+                    else if (rime === 'ui') { rime = 'wei'; bodyForHanpin = bodyForHanpin.replace('ui', 'wei'); }
+                    else if (rime === 'un') { rime = 'wen'; bodyForHanpin = bodyForHanpin.replace('un', 'wen'); }
+                    else { rime = 'w' + rime.substring(1); bodyForHanpin = bodyForHanpin.replace(oldRime, rime); }
+                }
+                // v16.3: ong 字首轉換
+                if (rime === 'ong') { rime = 'weng'; bodyForHanpin = bodyForHanpin.replace('ong', 'weng'); }
+            }
+
+            // v19 規則②：ㄐㄑㄒ 後的 u 為 ü 的省寫（舌面音 + u 必為 ü，hidden [i]）
+            if ((onset === 'ㄐ' || onset === 'ㄑ' || onset === 'ㄒ') && rime && rime[0] === 'u') {
+                const uToUMap = { 'u': 'ü', 'ue': 'üe', 'ueh': 'üeh', 'uê': 'üê', 'uan': 'üan', 'un': 'ün' };
+                if (uToUMap[rime]) {
+                    // ⭐ 2026-06-02: 注音 rime 改 ü 系，但 bodyForHanpin 不動（保留 u）
+                    // → 漢拼依教部慣例輸出 jūn（u 加 macron），而非 jǖn
+                    rime = uToUMap[rime];
+                }
+            }
+
+            // ⭐ 2026-06-02: 零聲母 ü 系字首轉換（教部慣例 ü→yu）
+            // ü→yu, üe→yue, üan→yuan, ün→yun（與零聲母 u→wu/wen 同理）
+            if (!hasOnset && bodyForHanpin && bodyForHanpin[0] === 'ü') {
+                bodyForHanpin = 'yu' + bodyForHanpin.slice(1);
+            }
+
+            let rimeResult = RIME[rime];
+            if (!rimeResult) return null;
+            
+            return {
+                onset, rime: rimeResult, rusheng, rushengLetter, tone: toneMark, toneNum,
+                originalBody: bodyForHanpin + (rushengLetter || ''), originalRime: rime, hasOnset, warnings
+            };
+        }
+
+        // ========== 生成注音輸出 ==========
+        function generateBopomofo(parsed, options) {
+            let tone = parsed.tone;
+            if (!parsed.toneNum && !tone) {
+                tone = options.noToneMode === 'tone1' ? '' : '˙';
+            }
+            if (options.symbolType === 'original') {
+                tone = tone.replace('+', '"').replace('_', "'");
+            }
+            return parsed.onset + parsed.rime + parsed.rusheng + tone;
+        }
+
+        // ========== 生成漢拼輸出 ==========
+        function generateHanpinOutput(parsed, options) {
+            let body = parsed.originalBody;
+            let toneNum = parsed.toneNum;
+            let tone = parsed.tone;
+            
+            if (body.includes('au') && !body.includes('iau')) body = body.replace('au', 'ao');
+            if (body.includes('iau')) body = body.replace('iau', 'iao');
+            
+            if (body.includes('eh') && options.eFormat === 'ê') body = body.replace(/eh/g, 'ê');
+            else if (body.includes('ê') && options.eFormat === 'eh') body = body.replace(/ê/g, 'eh');
+            
+            if (!toneNum && !tone) {
+                toneNum = options.noToneMode === 'tone1' ? '1' : '5';
+            }
+            
+            if (options.noToneMode === 'tone1') {
+                if (toneNum === '1') return body;
+                else if (toneNum === '5') return body + '˙';  // 相容模式：輕聲加˙
+                else if (toneNum === '9') return body + (options.symbolType === 'original' ? "'" : '_');
+                else if (toneNum === '0' || toneNum === '7' || toneNum === '8') return body + (options.symbolType === 'original' ? '"' : '+');
+                else if (['2', '3', '4'].includes(toneNum)) return addToneToVowel(body, toneNum);
+            } else {
+                if (toneNum === '5') return body;
+                else if (['1', '2', '3', '4'].includes(toneNum)) return addToneToVowel(body, toneNum);
+                else if (toneNum === '9') return body + (options.symbolType === 'original' ? "'" : '_');
+                else if (toneNum === '0' || toneNum === '7' || toneNum === '8') return body + (options.symbolType === 'original' ? '"' : '+');
+            }
+            return body;
+        }
+
+        // ========== 將聲調標在母音上 ==========
+        function addToneToVowel(body, toneNum) {
+            if (body === 'm' && TONE_DIACRITICS[toneNum]?.['m']) return TONE_DIACRITICS[toneNum]['m'];
+            if (body === 'n' && TONE_DIACRITICS[toneNum]?.['n']) return TONE_DIACRITICS[toneNum]['n'];
+            if (body === 'ng' && TONE_DIACRITICS[toneNum]?.['n']) return TONE_DIACRITICS[toneNum]['n'] + 'g';
+
+            // ⭐ v18: 加入 y, w — 字首轉換後 yw 的聲調放在 y 上
+            // ⭐ v20.1 修正: ê 排在 u 之後，與 Python v20 對齊；之前的「ê 早返回」會讓 buê → buê̄，正確應為 būê
+            for (let vowel of ['a', 'o', 'e', 'i', 'u', 'ü', 'ê', 'y', 'w']) {
+                if (body.includes(vowel) && TONE_DIACRITICS[toneNum]?.[vowel]) {
+                    return body.replace(vowel, TONE_DIACRITICS[toneNum][vowel]);
+                }
+            }
+            // ⭐ v20 修正: 單獨聲母（無母音，如 sh/bh/gh/zh/ch/f）之 tone 2/3/4 用 135 原創符號附加，避免調號遺失
+            const noVowelToneMap = { '2': 'ˊ', '3': 'ˇ', '4': 'ˋ' };
+            if (noVowelToneMap[toneNum]) return body + noVowelToneMap[toneNum];
+            return body;
+        }
+            return {
+                parseSyllable: parseSyllable,
+                generateBopomofo: generateBopomofo,
+                generateHanpinOutput: generateHanpinOutput,
+                bopomofoToHanpin: bopomofoToHanpin
+            };
+        })();
+const MeipinCore = (function () {
+    const INITIALS_2 = {"ㄅㄏ": "b", "ㄍㄏ": "g"};
+    const INITIALS_1 = {"ㄅ": "pp", "ㄆ": "p", "ㄇ": "m", "ㄉ": "tt", "ㄊ": "t", "ㄋ": "n", "ㄌ": "l", "ㄍ": "kk", "ㄎ": "k", "ㄏ": "h", "ㄐ": "ts", "ㄑ": "ch", "ㄒ": "s", "ㄗ": "ts", "ㄘ": "ch", "ㄙ": "s", "ㄖ": "z"};
+    const RIME_MAP = {"ㄚ": "ah", "ㄛ": "aw", "ㄜ": "uh", "ㄝ": "eh", "ㄧ": "ee", "ㄨ": "u", "ㄞ": "ai", "ㄠ": "ao", "ㄢ": "ahn", "ㄤ": "ahng", "ㄚㄇ": "ahm", "ㄧㄇ": "im", "ㄛㄇ": "awm", "ㄧㄚㄇ": "iam", "ㄚㄆ": "ahp", "ㄧㄆ": "ip", "ㄧㄚㄆ": "iap", "ㄛㄆ": "awp", "ㄚㄊ": "aht", "ㄧㄊ": "it", "ㄝㄊ": "eht", "ㄨㄝㄊ": "ueht", "ㄩㄝㄊ": "ueht", "ㄨㄊ": "ut", "ㄛㄊ": "awt", "ㄨㄚㄊ": "uat", "ㄚㄎ": "ahk", "ㄛㄎ": "awk", "ㄧㄎ": "ik", "ㄧㄛㄎ": "iok", "ㄩㄎ": "iok", "ㄧㄚㄎ": "iak", "ㄨㄎ": "uk", "ㄧㄚ": "ia", "ㄧㄠ": "iao", "ㄧㄣ": "in", "ㄧㄤ": "iang", "ㄧㄥ": "ing", "ㄧㄜ": "yuh", "ㄧㄨ": "iu", "ㄧㄢ": "yen", "ㄧㄛ": "yaw", "ㄧㄝ": "yeh", "ㄨㄚ": "ua", "ㄨㄞ": "uai", "ㄨㄧ": "ui", "ㄨㄢ": "uan", "ㄨㄤ": "uang", "ㄨㄛ": "uaw", "ㄣ": "uhn", "ㄨㄣ": "oon", "ㄨㄝ": "ueh", "ㄛㄥ": "ong", "ㄧㄛㄥ": "iong", "ㄩㄥ": "iong"};
+    const ZERO_RIME_SWAP = {"ia": "ya", "iao": "yao", "iang": "yahng", "iam": "yahm", "iu": "yu", "iong": "yong", "iok": "yok", "iap": "yap"};
+    const TONE_MAP = {"": "¯", "ˊ": "/", "ˇ": "~", "ˋ": "\\", "+": "+", "_": "_", "˙": "·"};
+    const NUM_TO_TONE = {"1": "", "2": "ˊ", "3": "ˇ", "4": "ˋ", "5": "˙", "0": "+", "9": "_"};
+
+    const TONE_CHARS = new Set(Object.keys(TONE_MAP).filter(k => k !== ''));
+    const NUM_CHARS = new Set(Object.keys(NUM_TO_TONE));
+    const ZH_LO = 'ㄅ', ZH_HI = 'ㄩ';
+    const SANDHI_FLAG = '*', DUAL_SEP = '>';
+
+    // 帶值／旗標：剝掉第二個調碼（同 sandhi_dual.split_dual 的注音側）
+    function splitDual(tok) {
+        let t = String(tok || '').trim();
+        if (!t) return [tok, ''];
+        if (t.indexOf(DUAL_SEP) >= 0) t = t.split(DUAL_SEP).join('');
+        if (t.length >= 2 && t[t.length - 1] === SANDHI_FLAG) return [t.slice(0, -1), SANDHI_FLAG];
+        const a = t[t.length - 1], b = t[t.length - 2];
+        if (t.length >= 3 && TONE_CHARS.has(a) && TONE_CHARS.has(b)) return [t.slice(0, -1), a];
+        if (t.length >= 3 && NUM_CHARS.has(a) && (TONE_CHARS.has(b) || NUM_CHARS.has(b))) {
+            return [t.slice(0, -1), (NUM_TO_TONE[a] || a)];
+        }
+        // 本調一聲寫數字 1、第二碼是調符（ㄐㄥㄧㄚ1_，母檔 9548；同 sandhi_dual 2026-10-05）
+        if (t.length >= 3 && TONE_CHARS.has(a) && NUM_CHARS.has(b)) return [t.slice(0, -1), a];
+        return [t, ''];
+    }
+
+    // 注音單音節 → 美拼。⛔ 逐步對應 meipin_rules.parse_syllable，不夾帶自己的判斷。
+    // 算不出回 null（呼叫端要自己決定留空或用母檔值）。
+    function fromZhuyin(syll) {
+        if (!syll) return null;
+        let s = String(syll).replace(/<[^>]+>/g, '').trim();
+        if (!s) return null;
+        // 注音外顯寫法 ㄧㄝㄣ／ㄨㄝㄊ 當成標準 ㄧㄢ／ㄩㄝㄊ（輸入容錯，作者 2026-11-16；同 meipin_rules.parse_syllable／sandhi_dual.normalize_zhuyin_input）
+        s = s.replace(/ㄧㄝㄣ/g, 'ㄧㄢ').replace(/ㄨㄝㄊ(?![\u3105-\u3129])/g, 'ㄩㄝㄊ');
+
+        // 0) 特殊變調：帶值／旗標先剝，本調算完再接回去（輸出鏡射注音欄寫法）
+        const sd = splitDual(s);
+        if (sd[1]) {
+            const base = fromZhuyin(sd[0]);
+            if (base === null) return null;
+            let tail;
+            if (sd[1] === SANDHI_FLAG) tail = SANDHI_FLAG;
+            else if (NUM_CHARS.has(sd[1])) tail = TONE_MAP[NUM_TO_TONE[sd[1]]] || '';
+            else tail = TONE_MAP[sd[1]] || '';
+            return base + tail;
+        }
+
+        // 1) 切聲調（符號或數字）
+        let tone = '';
+        const last = s[s.length - 1];
+        if (TONE_CHARS.has(last)) { tone = last; s = s.slice(0, -1); }
+        else if (NUM_CHARS.has(last)) { tone = NUM_TO_TONE[last]; s = s.slice(0, -1); }
+        if (!s) return null;
+
+        // 2) 切聲母（純成音節 ㄥ／ㄇ 不 peel）
+        let initial = '';
+        if (s === 'ㄥ' || s === 'ㄇ') { /* ㄥ / ㄇ：交給下面判定 */ }
+        else if (s.length >= 2 && INITIALS_2[s.slice(0, 2)] !== undefined) { initial = s.slice(0, 2); s = s.slice(2); }
+        else if (INITIALS_1[s.slice(0, 1)] !== undefined) { initial = s.slice(0, 1); s = s.slice(1); }
+
+        // 3) 鼻化／字首 ng／成音節判定
+        let nasal = false, syllabic = false, rime = s, role = 'normal';
+        if (initial === '' && s === 'ㄥ') { syllabic = true; rime = ''; role = 'syllabic_ng'; }
+        else if (initial === '' && s === 'ㄇ') { syllabic = true; rime = ''; role = 'syllabic_m'; }
+        else if (initial === '' && s.charAt(0) === 'ㄥ' && s.length > 1) { initial = '__NG__'; rime = s.slice(1); role = 'nasal_initial'; }
+        else if (initial !== '' && s === 'ㄥ') { rime = 'ㄥ'; role = 'consonant_ng_rime'; }
+        else if (initial !== '' && s.charAt(0) === 'ㄥ') { nasal = true; rime = s.slice(1); role = 'nasal_initial'; }
+        else if (initial !== '' && s === 'ㄇ') { rime = 'ㄇ'; role = 'consonant_m_rime'; }
+
+        // 4) 韻母 → 美系
+        let meipinRime = '';
+        if (role === 'consonant_ng_rime') meipinRime = 'ng';
+        else if (role === 'consonant_m_rime' || role === 'syllabic_m') meipinRime = 'm';
+        else if (syllabic) meipinRime = 'ng';
+        else if (rime === '') meipinRime = '';
+        else if (RIME_MAP[rime] !== undefined) meipinRime = RIME_MAP[rime];
+        else return null;                       // 未知韻母 → 算不出（⛔ 不亂猜）
+
+        // 5) 聲母 → 美系
+        let meipinInitial;
+        if (initial === '__NG__') meipinInitial = 'ng';
+        else if (initial === '') meipinInitial = '';
+        else {
+            meipinInitial = (INITIALS_2[initial] !== undefined) ? INITIALS_2[initial]
+                          : (INITIALS_1[initial] !== undefined) ? INITIALS_1[initial] : null;
+            if (meipinInitial === null) return null;
+        }
+        if (nasal && role === 'nasal_initial' && rime !== '' && rime !== 'ng' && rime !== 'm') {
+            meipinInitial = meipinInitial ? (meipinInitial + '-ng') : 'ng';
+        }
+
+        // 6) 組完整拼寫
+        const t = TONE_MAP[tone] !== undefined ? TONE_MAP[tone] : '';
+        if (role === 'syllabic_m') return 'm' + t;
+        if (role === 'consonant_m_rime') return meipinInitial + 'm' + t;
+        if (role === 'consonant_ng_rime') return meipinInitial + 'ng' + t;
+        if (syllabic && (meipinInitial === '' || meipinInitial === 'ng')) return 'ng' + t;
+
+        let head;
+        if (meipinInitial === 'ng') head = 'ng';
+        else if (meipinInitial.slice(-3) === '-ng') head = meipinInitial.slice(0, -3) + 'ng';
+        else head = meipinInitial;
+        let body = meipinRime;
+        if (head === '' && ZERO_RIME_SWAP[body] !== undefined) body = ZERO_RIME_SWAP[body];   // v5 通則二
+        if (head === 'g' && body === 'yuh') body = 'iuh';                                     // g 例外：gy 撞 gym
+        return head + body + t;
+    }
+
+    // 整串（含 / 多讀音、- 連接號、空白）→ 逐音節轉，分隔原樣保留
+    function textFromZhuyin(text) {
+        const parts = String(text || '').split(/(--|[-—／\/]|\s+)/);
+        let out = '';
+        for (const p of parts) {
+            if (!p) continue;
+            if (p === '--' || p === '-' || p === '—') { out += p; continue; }
+            if (p === '/' || p === '／') { out += '/'; continue; }
+            if (/^\s+$/.test(p)) { out += ' '; continue; }
+            const one = fromZhuyin(p);
+            if (one === null) return null;
+            out += one;
+        }
+        return out;
+    }
+
+    return { fromZhuyin, textFromZhuyin, splitDual };
+})();
+const SANDHI = {
+            '': '+', 'ˇ': '+', 'ˋ': '', '˙': 'ˋ', '_': 'ˋ', '+': '_', 'ˊ': 'ˊ'
+        };
+const SANDHI_DOUBLE = {
+            '': '_', 'ˇ': '_', 'ˋ': '+', '˙': '', '_': '', '+': 'ˋ', 'ˊ': 'ˊ'
+        };
+const _DUAL_NUM = {'1':'','2':'ˊ','3':'ˇ','4':'ˋ','5':'˙','7':'+','8':'+','0':'+','9':'_'};
+const _MEI_PUNCT_RE = /([，。、；：！？,.;:!?「」『』（）()【】《》〈〉—─…\s]+)/;
+const ZHUYIN_TO_TAILO_INITIAL = {
+            'ㄅㄏ': 'b', 'ㄍㄏ': 'g', 'ㄍㄏㄥ': 'ng',
+            'ㄅ': 'p', 'ㄆ': 'ph', 'ㄇ': 'm',
+            'ㄉ': 't', 'ㄊ': 'th', 'ㄋ': 'n', 'ㄌ': 'l',
+            'ㄍ': 'k', 'ㄎ': 'kh', 'ㄏ': 'h',
+            'ㄐ': 'ts', 'ㄑ': 'tsh', 'ㄒ': 's',
+            'ㄗ': 'ts', 'ㄘ': 'tsh', 'ㄙ': 's',
+            'ㄖ': 'j'
+        };
+const ZHUYIN_TO_TAILO_FINAL = {
+            // 單韻母
+            'ㄚ': 'a', 'ㄛ': 'oo', 'ㄜ': 'o', 'ㄝ': 'e',
+            'ㄧ': 'i', 'ㄨ': 'u', 'ㄩ': 'io',
+            // 複韻母
+            'ㄞ': 'ai', 'ㄠ': 'au',
+            'ㄨㄛ': 'uoo',  // ⭐ 2026-11-16 作者裁定：單唸 ㄣ＝ㄜㄣ＝on、ㄨㄛ＝uoo（同 tailo_core）
+            'ㄢ': 'an', 'ㄣ': 'on', 'ㄤ': 'ang', 'ㄥ': 'ng', 'ㄇ': 'm',  // ㄇ 成音節鼻音當韻母（ㄏㄇ→hm）
+            // 組合韻母
+            'ㄧㄚ': 'ia', 'ㄧㄛ': 'io', 'ㄧㄜ': 'io', 'ㄧㄝ': 'ie',
+            'ㄧㄞ': 'iai', 'ㄧㄠ': 'iau',
+            'ㄧㄢ': 'ian', 'ㄧㄣ': 'in', 'ㄧㄤ': 'iang', 'ㄧㄥ': 'ing',
+            'ㄧㄇ': 'im', 'ㄧㄆ': 'ip', 'ㄧㄊ': 'it', 'ㄧㄎ': 'ik',
+            'ㄨㄚ': 'ua', 'ㄨㄝ': 'ue',
+            'ㄨㄞ': 'uai', 'ㄨㄟ': 'ui',
+            'ㄨㄢ': 'uan', 'ㄨㄣ': 'un', 'ㄨㄤ': 'uang', 'ㄨㄥ': 'ong',
+            'ㄨㄊ': 'ut', 'ㄨㄎ': 'ok',
+            // 入聲韻尾
+            'ㄚㄆ': 'ap', 'ㄚㄊ': 'at', 'ㄚㄎ': 'ak',
+            'ㄛㄆ': 'op', 'ㄛㄊ': 'ot', 'ㄛㄎ': 'ok',
+            'ㄜㄆ': 'op', 'ㄜㄊ': 'ot', 'ㄜㄎ': 'ok',
+            'ㄝㄆ': 'ep', 'ㄝㄊ': 'et', 'ㄝㄎ': 'ek',
+            'ㄧㄆ': 'ip', 'ㄧㄊ': 'it', 'ㄧㄎ': 'ik',
+            'ㄨㄆ': 'up', 'ㄨㄊ': 'ut', 'ㄨㄎ': 'uk',
+            'ㄨㄚㄊ': 'uat', 'ㄩㄝㄊ': 'uet',  // 略 ㄌㄩㄝㄊ（美拼 lueht、臺羅 luet）
+            // ⭐ v3.10: ia- 系列（原缺失，會導致輸出 iaㄇ 等亂碼）
+            'ㄧㄚㄇ': 'iam',
+            'ㄧㄚㄆ': 'iap', 'ㄧㄚㄊ': 'iat', 'ㄧㄚㄎ': 'iak',
+            // 鼻韻母
+            'ㄚㄇ': 'am', 'ㄛㄇ': 'om', 'ㄧㄇ': 'im',
+            'ㄚㄥ': 'ang', 'ㄛㄥ': 'ong', 'ㄝㄥ': 'eng',
+            'ㄧㄥ': 'ing', 'ㄨㄥ': 'ong',
+            'ㄩㄎ': 'iok', 'ㄩㄥ': 'iong'
+        };
+const ZHUYIN_TO_TAILO_TONE = {
+            '': '1', 'ˋ': '2', '_': '3', '˙': '4', 'ˇ': '5', '+': '7', 'ˊ': '9'
+            // ⭐ v5.1 補 ˊ→9：135 二聲＝臺羅第9調(a̋)，比照核心 tailo_135converter；原漏→紅紅紅等第9調掉調號
+        };
+const TAILO_TONE_DIACRITICS = {
+            '2': '\u0301',  // ́ 銳音符
+            '3': '\u0300',  // ̀ 重音符
+            '5': '\u0302',  // ̂ 揚抑符
+            '7': '\u0304',  // ̄ 長音符
+            '8': '\u030D',  // ̍ 豎線
+            '9': '\u030B'   // ̋ 雙銳音符
+        };
+function applySubscript(text) {
+            if (!text) return { html: text, plain: text };
+            let html = text;
+            html = html.replace(/ㄅㄏ/g, 'ㄅ<sub>ㄏ</sub>');
+            html = html.replace(/ㄍㄏ/g, 'ㄍ<sub>ㄏ</sub>');
+            html = html.replace(/(ㄅ|ㄆ|ㄇ|ㄉ|ㄊ|ㄋ|ㄌ|ㄍ|ㄎ|ㄏ|ㄐ|ㄑ|ㄒ|ㄗ|ㄘ|ㄙ|ㄖ)ㄥ(ㄧ|ㄨ|ㄚ|ㄛ|ㄜ|ㄝ|ㄞ|ㄠ)/g, '$1<sub>ㄥ</sub>$2');
+            html = html.replace(/<sub>ㄏ<\/sub>ㄥ(ㄧ|ㄨ|ㄚ|ㄛ|ㄜ|ㄝ|ㄞ|ㄠ)/g, '<sub>ㄏㄥ</sub>$1');
+            return { html, plain: text };
+        }
+function _dualParts(z) {
+            const s = String(z || '').replace(/<[^>]+>/g, '').replace(/[>*]/g, '').trim();
+            if (!/[ㄅ-ㄩ]/.test(s)) return null;
+            const m = s.match(/([ˊˇˋ˙_+]|[0-9])([ˊˇˋ˙_+]|[0-9])$/);
+            if (!m) return null;
+            const t = c => (/[0-9]/.test(c) ? (_DUAL_NUM[c] !== undefined ? _DUAL_NUM[c] : null) : c);
+            const a = t(m[1]), b = t(m[2]);
+            if (a === null || b === null) return null;
+            return { body: s.slice(0, -2), base: a, actual: b };
+        }
+function _isDual(z) { return !!_dualParts(z); }
+function _dualBase(z) { const p = _dualParts(z); return p ? p.body + p.base : String(z || ''); }
+function applyToneSandhi(bendiao, isDouble = false) {
+            if (!bendiao || bendiao === '?') return bendiao;
+            const toneMatch = bendiao.match(/[ˊˇˋ˙_+]$/);
+            const tone = toneMatch ? toneMatch[0] : '';
+            const body = toneMatch ? bendiao.slice(0, -1) : bendiao;
+            const table = isDouble ? SANDHI_DOUBLE : SANDHI;
+            const newTone = table[tone];
+            return newTone !== undefined ? body + newTone : bendiao;
+        }
+function bopomofoToHanpin(input) {
+            return HanpinCore.bopomofoToHanpin(input);
+        }
+function _hanpinOfZhuyin(z) {
+            const p = _dualParts(z);
+            const base = p ? p.body + p.base : String(z || '');
+            const psd = HanpinCore.parseSyllable(bopomofoToHanpin(base));
+            if (!psd || psd.error) return '?';
+            const hp = (HanpinCore.generateHanpinOutput(psd, {symbolType: 'standard', noToneMode: 'none', eFormat: 'ê'}) || '').replace(/<[^>]+>/g, '');
+            return p ? hp + (p.actual === '' ? '1' : p.actual) : hp;
+        }
+function zhuyinToTailo(zhuyin) {
+            if (!zhuyin || zhuyin === '?') return '?';
+            // ⭐ 2026-11-16 作者裁定：注音外顯寫法 ㄧㄝㄣ／ㄨㄝㄊ 當成標準 ㄧㄢ／ㄩㄝㄊ（輸入容錯；同 sandhi_dual.normalize_zhuyin_input）
+            zhuyin = String(zhuyin).replace(/ㄧㄝㄣ/g, 'ㄧㄢ').replace(/ㄨㄝㄊ(?![\u3105-\u3129])/g, 'ㄩㄝㄊ');
+            // ⭐ 2026-09-23 特殊變調：帶值（兩調碼連寫）與旗標 `*` **地位等同連接號**（要領 §三），
+            //   自帶音節邊界；母檔寫法本來就沒有空格（ㄍㄏㄧㄣˇˊㄍㄏㄧㄣˇ）。
+            //   不先插邊界 → 整串當一個音節 → 調符被當成字母（舊破口 ㄔㄨㄊ˙_ → tshùㄊ˙）。
+            //   ⛔ 與 Python 唯一核心 tailo_core 同一套（test_tailo_js_parity 逐音節守門）。
+            //   ⭐ 2026-10-20：逐字比照 sandhi_dual.mark_dual_boundaries_zhuyin 的三條正則——
+            //   _DUAL_ZY 第一碼可為數字（ㄍㄢ1ˊ＝本調一聲寫 1，作者 10-05）、_DUAL_ZY_ONE（ㄐㄧ+1ㄅㄧㄚ˙）、
+            //   _DUAL_ZY_NUM（ㄚ49ㄎㄚ˙）；帶值後再寫 `*`（ㄐㄧ+_*）＝同一音節，`*` 前不留邊界。
+            zhuyin = String(zhuyin).replace(/>/g, '')
+                .replace(/([\u3105-\u3129][_+ˊˇˋ˙0-9])([_+ˊˇˋ˙])/g, '$1$2\u0000')
+                .replace(/([\u3105-\u3129][_+ˊˇˋ˙])(1)(?=[\u3105-\u3129])/g, '$1$2\u0000')
+                .replace(/([\u3105-\u3129][0-9])([0-9])(?=[\u3105-\u3129])/g, '$1$2\u0000')
+                .replace(/\*/g, '*\u0000').replace(/\u0000\*/g, '*')
+                .replace(/\u0000(?=[\u3105-\u3129])/g, '-')
+                .replace(/\u0000/g, '');
+
+            // ⭐ v3.5: 處理 / 分隔的多讀音（ADD_ALT 模式）
+            if (zhuyin.includes('/')) {
+                return zhuyin.split('/').map(part => zhuyinToTailo(part.trim())).join('/');
+            }
+
+            // ⭐ v3.5: 處理 - 分隔的複合詞（詞句音）
+            if (zhuyin.includes('-')) {
+                return zhuyin.split('-').map(part => zhuyinToTailo(part.trim())).join('-');
+            }
+
+            // ⭐ 處理數字注音：ㄖㄧㄣ3 → ㄖㄧㄣˇ（直覺對應，僅1-5）
+            // ⭐ 2026-09-23：剝掉特殊變調的第二個調碼／旗標，**只轉本調**。
+            //   臺羅刻意不帶雙聲調（開發總則 v6.1〈臺羅核心指定〉、要領 §四「臺羅｜旗標：不帶」）。
+            //   ⭐ 2026-10-20：逐字比照 sandhi_dual.split_dual／split_dual_zhuyin（一次只剝最後一碼）——
+            //   舊版只收「調符＋調符／調符＋數字」，漏了「數字＋調符」（ㄍㄢ1ˊ 吐 ka̋n1）與「數字＋數字」（ㄚ49）。
+            const _sdTone = '_+ˊˇˋ˙', _sdNum = '1234509';   // _sdNum＝ZHUYIN_NUM_TO_TONE 的鍵
+            const _sdSplit = (t) => {
+                const a = t.slice(-2, -1), b = t.slice(-1);
+                if (t.length >= 2 && b === '*') return [t.slice(0, -1), '*'];
+                if (t.length >= 3 && _sdTone.includes(b) && _sdTone.includes(a)) return [t.slice(0, -1), b];
+                if (t.length >= 3 && _sdNum.includes(b) && (_sdTone.includes(a) || _sdNum.includes(a))) return [t.slice(0, -1), b];
+                if (t.length >= 3 && _sdTone.includes(b) && _sdNum.includes(a)) return [t.slice(0, -1), b];
+                return [t, ''];
+            };
+            let [_sdBase, _sdDual] = _sdSplit(zhuyin);
+            if (_sdDual === '*') {   // 帶值＋旗標並寫（ㄐㄧ+_*）：值已自足、旗標冗餘 → 回傳值
+                const [_b2, _d2] = _sdSplit(_sdBase);
+                if (_d2 && _d2 !== '*') { _sdBase = _b2; _sdDual = _d2; }
+            }
+            if (_sdDual) zhuyin = _sdBase;
+            const numMatch = zhuyin.match(/^(.+?)([1-5])$/);
+            if (numMatch && /[ㄅ-ㄩ]/.test(numMatch[1])) {
+                zhuyin = numMatch[1] + (NUM_TO_TONE[numMatch[2]] || '');
+            }
+            
+            // 提取聲調
+            const toneMatch = zhuyin.match(/[ˊˇˋ˙_+]$/);
+            const tone = toneMatch ? toneMatch[0] : '';
+            let body = toneMatch ? zhuyin.slice(0, -1) : zhuyin;
+            
+            // 處理下標格式
+            body = body.replace(/<sub>/g, '').replace(/<\/sub>/g, '');
+            
+            // ⭐ 檢查鼻化音：聲母後緊跟 ㄥ = 鼻化音標記
+            let nasalized = false;
+            
+            // 提取聲母
+            let initial = '';
+            let final = body;
+            
+            // 按長度排序聲母（先長後短）
+            const initials = Object.keys(ZHUYIN_TO_TAILO_INITIAL).sort((a, b) => b.length - a.length);
+            for (const ini of initials) {
+                if (body.startsWith(ini)) {
+                    initial = ZHUYIN_TO_TAILO_INITIAL[ini];
+                    final = body.slice(ini.length);
+                    break;
+                }
+            }
+            
+            // ⭐ 鼻化音處理：聲母後的 ㄥ 是鼻化標記，不是韻母
+            if (initial && final.startsWith('ㄥ') && final.length > 1) {
+                nasalized = true;
+                final = final.slice(1);  // 移除鼻化標記 ㄥ
+            }
+            // ⭐ 2026-11-17 作者：零聲母的鼻化（ㄥ＋元音，院 ㄥㄧ+）一樣寫 -nn（īnn）；臺羅 ng- 開頭只屬於 ㄍㄏㄥ 聲母
+            else if (!initial && final.length > 1 && final[0] === 'ㄥ' && 'ㄚㄛㄜㄝㄧㄨㄩㄞㄠㄢㄤ'.includes(final[1])) {
+                nasalized = true;
+                final = final.slice(1);
+            }
+            
+            // 特殊處理：ㄐㄑㄒ + ㄧ → tsi/tshi/si
+            if (['ts', 'tsh', 's'].includes(initial) && final.startsWith('ㄧ')) {
+                // 保持 ts/tsh/s，不變
+            }
+            
+            // v5.1: 展開注音 ㄧㄛㄥ/ㄧㄛㄎ → 臺羅核心簡寫 ㄩㄥ/ㄩㄎ（臺羅表比照 tailo_135converter 只列簡寫；
+            //       展開式逐字轉會出 ioong/ioㄎ）。只影響臺羅查表，不動顯示注音。
+            if (final === 'ㄧㄛㄥ') final = 'ㄩㄥ';
+            else if (final === 'ㄧㄛㄎ') final = 'ㄩㄎ';
+
+            // 轉換韻母
+            let finalTailo = '';
+            // 先嘗試整體匹配
+            if (ZHUYIN_TO_TAILO_FINAL[final]) {
+                finalTailo = ZHUYIN_TO_TAILO_FINAL[final];
+            } else {
+                // 逐字轉換
+                for (const char of final) {
+                    finalTailo += ZHUYIN_TO_TAILO_FINAL[char] || char;
+                }
+            }
+            
+            // ⭐ 加上鼻化音 nn
+            if (nasalized) {
+                finalTailo += 'nn';
+            }
+            
+            // 轉換聲調
+            let toneNum = ZHUYIN_TO_TAILO_TONE[tone] || '';
+            // 入聲 + 號 → 8
+            if (tone === '+' && isRusheng(zhuyin)) {
+                toneNum = '8';
+            }
+            // 第1調不標
+            if (toneNum === '1') toneNum = '';
+            
+            // ⭐ ˙ 輕聲 + 非入聲韻尾 → 臺羅加 -h（如 mi˙ → mih，bik˙ 已有 -k 不加）
+            if (toneNum === '4' && !isRusheng(zhuyin)) {
+                finalTailo += 'h';
+            }
+
+            // ⭐ 轉成標準臺羅格式（聲調符號在母音上）
+            return addTailoToneMark(initial + finalTailo, toneNum);
+        }
+function isRusheng(zhuyin) {
+            return /[ㄆㄊㄎ]$/.test(zhuyin.replace(/[ˊˇˋ˙_+]/g, ''));
+        }
+function addTailoToneMark(syllable, toneNum) {
+            if (!toneNum || toneNum === '1' || toneNum === '') return syllable;
+            
+            const diacritic = TAILO_TONE_DIACRITICS[toneNum];
+            if (!diacritic) return syllable;  // 4調（入聲˙）等無對應符號 → 不加數字
+            
+            // 找到要加符號的母音位置（v5.1【逐字比照】指定核心 tailo_135converter / tailo_core）
+            // 優先序：oo → a → e → i → u → o（⭐單 o 最後 → io 系標 i：hiong→hîong；
+            //         iu/ui 皆落 i → siu＝síu、kui＝kuí，核心無 iu→u 特判，此處不自加）。
+            const low = syllable.toLowerCase();
+            let targetIdx = -1;
+            const ooIdx = low.indexOf('oo');
+            if (ooIdx !== -1) {
+                targetIdx = ooIdx;             // oo → 標第一個 o
+            } else {
+                for (const v of ['a', 'e', 'i', 'u', 'o']) {
+                    const idx = low.indexOf(v);
+                    if (idx !== -1) { targetIdx = idx; break; }
+                }
+            }
+
+            if (targetIdx === -1) {
+                // 成音節鼻音（ng/m/n 無母音）：調號標在鼻音韻核上（v5.1 修 JS 舊洞 ng2→ńg，對齊 tailo_core）
+                const ngIdx = low.lastIndexOf('ng');
+                const nasIdx = ngIdx !== -1 ? ngIdx : Math.max(low.lastIndexOf('m'), low.lastIndexOf('n'));
+                if (nasIdx !== -1) return syllable.slice(0, nasIdx + 1) + diacritic + syllable.slice(nasIdx + 1);
+                return syllable + toneNum;     // 真的找不到（極端情況）
+            }
+            
+            // 在目標位置後插入調號
+            return syllable.slice(0, targetIdx + 1) + diacritic + syllable.slice(targetIdx + 1);
+        }
+function _meipinCalc(zhuyin) {
+            try {
+                // 帶值／旗標後面若緊接下一音節，插零寬邊界 \u0000（輸出不留空白：gin~/gin~-gin~）
+                const z = String(zhuyin || '').replace(/<[^>]+>/g, '').replace(/>/g, '')
+                    .replace(/([\u3105-\u3129][_+ˊˇˋ˙])([_+ˊˇˋ˙])(?=[\u3105-\u3129])/g, '$1$2\u0000')
+                    .replace(/\*(?=[\u3105-\u3129])/g, '*\u0000');
+                let out = '';
+                for (const part of z.split(_MEI_PUNCT_RE)) {
+                    if (!part) continue;
+                    if (!/[\u3105-\u3129]/.test(part)) { out += part; continue; }   // 標點／空白原樣
+                    for (const piece of part.split('\u0000')) {
+                        if (!piece) continue;
+                        const m = MeipinCore.textFromZhuyin(piece);
+                        if (m === null || m === undefined) return '';     // 算不出 → 空，⛔ 不亂猜
+                        out += m;
+                    }
+                }
+                return out;
+            } catch (e) { return ''; }
+        }
+</script>
+<script>
+var DATA = {"title":"將進酒","sub":"李白　標音初稿，待校","replyTo":"","id":"jiang-jin-jiu-1221-fe8c8a","units":[{"c":"君","b":"ㄍㄨㄣ","s":"-"},{"c":"不","b":"ㄅㄨㄊ˙","s":"-"},{"c":"見","b":"ㄍㄧㄢ_","s":"末","q":1},{"c":"黃","b":"ㄏㄛㄥˇ","s":"-","q":1},{"c":"河","b":"ㄏㄜˇ","s":"-"},{"c":"之","b":"ㄐㄧ","s":"-"},{"c":"水","b":"ㄙㄨㄧˋ","s":"末","q":1},{"c":"天","b":"ㄊㄧㄢ","s":"-"},{"c":"上","b":"ㄒㄩㄥ+","s":"-"},{"c":"來","b":"ㄌㄞˇ","s":"末","p":"，"},{"c":"奔","b":"ㄆㄨㄣ","s":"-"},{"c":"流","b":"ㄌㄧㄨˇ","s":"末"},{"c":"到","b":"ㄉㄠ_","s":"-","q":1},{"c":"海","b":"ㄏㄞˋ","s":"末"},{"c":"不","b":"ㄅㄨㄊ˙","s":"-"},{"c":"復","b":"ㄏㄛㄎ+","s":"-"},{"c":"回","b":"ㄏㄨㄝˇ","s":"末","p":"。"},{"t":"lb"},{"c":"君","b":"ㄍㄨㄣ","s":"-"},{"c":"不","b":"ㄅㄨㄊ˙","s":"-"},{"c":"見","b":"ㄍㄧㄢ_","s":"末","q":1},{"c":"高","b":"ㄍㄜ","s":"-"},{"c":"堂","b":"ㄉㄛㄥˇ","s":"末"},{"c":"明","b":"ㄅㄏㄧㄥˇ","s":"-"},{"c":"鏡","b":"ㄍㄧㄥ_","s":"末"},{"c":"悲","b":"ㄅㄧ","s":"-"},{"c":"白","b":"ㄅㄧㄎ+","s":"-"},{"c":"髮","b":"ㄏㄨㄚㄊ˙","s":"末","p":"，"},{"c":"朝","b":"ㄐㄧㄠ","s":"-","q":1},{"c":"如","b":"ㄖㄨˇ","s":"末"},{"c":"青","b":"ㄑㄧㄥ","s":"-","q":1},{"c":"絲","b":"ㄒㄧ","s":"末"},{"c":"暮","b":"ㄅㄏㄛ+","s":"-"},{"c":"成","b":"ㄒㄧㄥˇ","s":"-"},{"c":"雪","b":"ㄙㄨㄚㄊ˙","s":"末","p":"。"},{"t":"lb"},{"c":"人","b":"ㄖㄧㄣˇ","s":"-","q":1},{"c":"生","b":"ㄒㄧㄥ","s":"末"},{"c":"得","b":"ㄉㄧㄎ˙","s":"-"},{"c":"意","b":"ㄧ_","s":"末"},{"c":"須","b":"ㄙㄨ","s":"-"},{"c":"盡","b":"ㄐㄧㄣ+","s":"-"},{"c":"歡","b":"ㄏㄨㄢ","s":"末","p":"，"},{"c":"莫","b":"ㄅㄏㄛㄎ+","s":"-"},{"c":"使","b":"ㄙㄨˋ","s":"末"},{"c":"金","b":"ㄍㄧㄇ","s":"-"},{"c":"樽","b":"ㄗㄨㄣ","s":"末","q":1},{"c":"空","b":"ㄎㄛㄥ","s":"-","q":1},{"c":"對","b":"ㄉㄨㄧ_","s":"-"},{"c":"月","b":"ㄍㄏㄨㄚㄊ+","s":"末","p":"。"},{"t":"lb"},{"c":"天","b":"ㄊㄧㄢ","s":"-"},{"c":"生","b":"ㄒㄧㄥ","s":"末"},{"c":"我","b":"ㄍㄏㄥㄛˋ","s":"-","q":1},{"c":"材","b":"ㄗㄞˇ","s":"末"},{"c":"必","b":"ㄅㄧㄊ˙","s":"-"},{"c":"有","b":"ㄧㄨˋ","s":"-"},{"c":"用","b":"ㄧㄥ+","s":"末","p":"，"},{"c":"千","b":"ㄑㄧㄢ","s":"-"},{"c":"金","b":"ㄍㄧㄇ","s":"末"},{"c":"散","b":"ㄙㄢ_","s":"-"},{"c":"盡","b":"ㄐㄧㄣ+","s":"末"},{"c":"還","b":"ㄏㄨㄢˇ","s":"-"},{"c":"復","b":"ㄏㄛㄎ+","s":"-"},{"c":"來","b":"ㄌㄞˇ","s":"末","p":"。"},{"t":"lb"},{"c":"烹","b":"ㄆㄧㄥ","s":"-"},{"c":"羊","b":"ㄩㄥˇ","s":"末"},{"c":"宰","b":"ㄗㄞˋ","s":"-"},{"c":"牛","b":"ㄍㄏㄧㄨˇ","s":"末"},{"c":"且","b":"ㄑㄧㄚ+","s":"-"},{"c":"為","b":"ㄨㄧˇ","s":"-","q":1},{"c":"樂","b":"ㄌㄛㄎ+","s":"末","p":"，"},{"c":"會","b":"ㄏㄨㄝ+","s":"-"},{"c":"須","b":"ㄙㄨ","s":"末"},{"c":"一","b":"ㄧㄊ˙","s":"-"},{"c":"飲","b":"ㄧㄇˋ","s":"末"},{"c":"三","b":"ㄙㄚㄇ","s":"-"},{"c":"百","b":"ㄅㄧㄎ˙","s":"-"},{"c":"杯","b":"ㄅㄨㄝ","s":"末","p":"。"},{"t":"lb"},{"c":"岑","b":"ㄍㄧㄇˇ","s":"-","q":1},{"c":"夫","b":"ㄏㄨ","s":"-"},{"c":"子","b":"ㄗㄨˋ","s":"末","p":"，","q":1},{"c":"丹","b":"ㄉㄢ","s":"-"},{"c":"丘","b":"ㄎㄧㄨ","s":"-"},{"c":"生","b":"ㄒㄧㄥ","s":"末","p":"，"},{"c":"將","b":"ㄐㄩㄥ","s":"-","q":1},{"c":"進","b":"ㄐㄧㄣ_","s":"-"},{"c":"酒","b":"ㄐㄧㄨˋ","s":"末","p":"，"},{"c":"杯","b":"ㄅㄨㄝ","s":"-"},{"c":"莫","b":"ㄅㄏㄛㄎ+","s":"-"},{"c":"停","b":"ㄊㄧㄥˇ","s":"末","p":"。"},{"t":"lb"},{"c":"與","b":"ㄧˋ","s":"-"},{"c":"君","b":"ㄍㄨㄣ","s":"末"},{"c":"歌","b":"ㄍㄜ","s":"-"},{"c":"一","b":"ㄧㄊ˙","s":"-"},{"c":"曲","b":"ㄎㄩㄎ˙","s":"末","p":"，"},{"c":"請","b":"ㄑㄧㄥˋ","s":"-"},{"c":"君","b":"ㄍㄨㄣ","s":"末"},{"c":"為","b":"ㄨㄧ+","s":"-","q":1},{"c":"我","b":"ㄍㄏㄥㄛˋ","s":"末","q":1},{"c":"傾","b":"ㄎㄧㄥ","s":"-"},{"c":"耳","b":"ㄋㄧˋ","s":"-"},{"c":"聽","b":"ㄊㄧㄥ","s":"末","p":"。"},{"t":"lb"},{"c":"鐘","b":"ㄐㄧㄥ","s":"-"},{"c":"鼓","b":"ㄍㄛˋ","s":"末"},{"c":"饌","b":"ㄗㄨㄢ+","s":"-","q":1},{"c":"玉","b":"ㄍㄏㄩㄎ+","s":"末"},{"c":"不","b":"ㄅㄨㄊ˙","s":"-"},{"c":"足","b":"ㄐㄩㄎ˙","s":"-"},{"c":"貴","b":"ㄍㄨㄧ_","s":"末","p":"，"},{"c":"但","b":"ㄉㄢ+","s":"-"},{"c":"願","b":"ㄍㄏㄨㄢ+","s":"末"},{"c":"長","b":"ㄉㄩㄥˇ","s":"-"},{"c":"醉","b":"ㄗㄨㄧ_","s":"末"},{"c":"不","b":"ㄅㄨㄊ˙","s":"-"},{"c":"復","b":"ㄏㄛㄎ+","s":"-"},{"c":"醒","b":"ㄒㄧㄥˋ","s":"末","p":"。"},{"t":"lb"},{"c":"古","b":"ㄍㄛˋ","s":"-"},{"c":"來","b":"ㄌㄞˇ","s":"末"},{"c":"聖","b":"ㄒㄧㄥ_","s":"-"},{"c":"賢","b":"ㄏㄧㄢˇ","s":"末"},{"c":"皆","b":"ㄍㄞ","s":"-"},{"c":"寂","b":"ㄒㄧㄛㄎ˙","s":"-"},{"c":"寞","b":"ㄅㄏㄛㄎ+","s":"末","p":"，"},{"c":"惟","b":"ㄧˇ","s":"-"},{"c":"有","b":"ㄧㄨˋ","s":"末"},{"c":"飲","b":"ㄧㄇˋ","s":"-"},{"c":"者","b":"ㄐㄧㄚˋ","s":"末"},{"c":"留","b":"ㄌㄧㄨˇ","s":"-"},{"c":"其","b":"ㄍㄧˇ","s":"-"},{"c":"名","b":"ㄅㄏㄧㄥˇ","s":"末","p":"。"},{"t":"lb"},{"c":"陳","b":"ㄉㄢˇ","s":"-"},{"c":"王","b":"ㄛㄥˇ","s":"末"},{"c":"昔","b":"ㄒㄧㄎ˙","s":"-"},{"c":"時","b":"ㄒㄧˇ","s":"末"},{"c":"宴","b":"ㄧㄢ_","s":"-"},{"c":"平","b":"ㄅㄧㄥˇ","s":"-"},{"c":"樂","b":"ㄌㄛㄎ+","s":"末","p":"，"},{"c":"斗","b":"ㄉㄠˋ","s":"-"},{"c":"酒","b":"ㄐㄧㄨˋ","s":"末"},{"c":"十","b":"ㄒㄧㄆ+","s":"-"},{"c":"千","b":"ㄑㄧㄢ","s":"末"},{"c":"恣","b":"ㄗㄨ_","s":"-"},{"c":"歡","b":"ㄏㄨㄢ","s":"-"},{"c":"謔","b":"ㄍㄏㄩㄎ˙","s":"末","p":"。"},{"t":"lb"},{"c":"主","b":"ㄗㄨˋ","s":"-"},{"c":"人","b":"ㄖㄧㄣˇ","s":"末","q":1},{"c":"何","b":"ㄏㄜˇ","s":"-"},{"c":"為","b":"ㄨㄧ+","s":"末","q":1},{"c":"言","b":"ㄍㄏㄧㄢˇ","s":"-"},{"c":"少","b":"ㄒㄧㄠˋ","s":"-"},{"c":"錢","b":"ㄐㄧㄢˇ","s":"末","p":"，"},{"c":"徑","b":"ㄍㄧㄥ_","s":"-"},{"c":"須","b":"ㄙㄨ","s":"末"},{"c":"沽","b":"ㄍㄛ","s":"-","q":1},{"c":"取","b":"ㄘㄨˋ","s":"末"},{"c":"對","b":"ㄉㄨㄧ_","s":"-"},{"c":"君","b":"ㄍㄨㄣ","s":"-"},{"c":"酌","b":"ㄐㄩㄎ˙","s":"末","p":"。"},{"t":"lb"},{"c":"五","b":"ㄍㄏㄥㄛˋ","s":"-"},{"c":"花","b":"ㄏㄨㄝ","s":"-"},{"c":"馬","b":"ㄇㄚˋ","s":"末","p":"，"},{"c":"千","b":"ㄑㄧㄢ","s":"-"},{"c":"金","b":"ㄍㄧㄇ","s":"-"},{"c":"裘","b":"ㄏㄧㄨˇ","s":"末","p":"，"},{"c":"呼","b":"ㄏㄛ","s":"-"},{"c":"兒","b":"ㄍㄏㄧˇ","s":"末","q":1},{"c":"將","b":"ㄐㄩㄥ","s":"-","q":1},{"c":"出","b":"ㄘㄨㄊ˙","s":"末"},{"c":"換","b":"ㄥㄨㄚ+","s":"-"},{"c":"美","b":"ㄅㄏㄧˋ","s":"-"},{"c":"酒","b":"ㄐㄧㄨˋ","s":"末","p":"，"},{"c":"與","b":"ㄧˋ","s":"-"},{"c":"爾","b":"ㄌㄧˋ","s":"末"},{"c":"同","b":"ㄉㄛㄥˇ","s":"-"},{"c":"銷","b":"ㄒㄧㄠ","s":"末"},{"c":"萬","b":"ㄅㄏㄢ+","s":"-"},{"c":"古","b":"ㄍㄛˋ","s":"-"},{"c":"愁","b":"ㄑㄧㄨˇ","s":"末","p":"。"}],"cands":{"昔":[{"z":"ㄒㄧㄎ˙","w":"","g":"往日、過去。本義：在竹檯上晞"}],"呼":[{"z":"ㄏㄛ","w":"","g":"發出、吐出。"},{"z":"ㄎㄛ","w":"","g":"吆喝。出聲叫喚使人向自己靠攏"},{"z":"ㄥㄛ","w":"「「呼」，荒烏切，音ㄏㄛ 或 ㄥㄛ 。 注：荒=掩，音 ㄏㄥ 或 ㄥ。","g":"哄小孩入睡。"},{"z":"ㄏㄥㄛ","w":"","g":"（單字不成詞者，無義項）"},{"z":"ㄎㄛ+","w":"","g":"詞：呼蛋"},{"z":"ㄏㄥㄜ","w":"","g":"詞：毛呼"}],"材":[{"z":"ㄗㄞˇ","w":"","g":"木料。樹木中可以運用的部分。"}],"耳":[{"z":"ㄏㄥㄧ+","w":"","g":"耳朵。對整個耳朵(包含內耳、"},{"z":"ㄋㄧˋ","w":"","g":"耳朵。"},{"z":"ㄏㄧ+","w":"","g":"詞：貫耳"}],"少":[{"z":"ㄐㄧㄜˋ","w":"白/文","g":"多的相反。大多用於可計數之實"},{"z":"ㄒㄧㄠˋ","w":"白/文","g":"多的相反。大多用於可計數之實"},{"z":"ㄒㄧㄠ_","w":"","g":"年幼的、年輕的。"}],"岑":[{"z":"ㄑㄧㄇˇ","w":"","g":""}],"名":[{"z":"ㄅㄏㄧㄥˇ","w":"","g":"人或事物的稱號。"},{"z":"ㄇㄧㄚˇ","w":"","g":"人或事物的專用稱號。"}],"千":[{"z":"ㄑㄧㄢ","w":"","g":"十個百為千。"},{"z":"ㄑㄧㄥ","w":"","g":"十的百倍，十個百為千。"}],"見":[{"z":"ㄍㄧㄢ_","w":"","g":"看。"},{"z":"ㄍㄥㄧ_","w":"","g":"會面。"},{"z":"ㄎㄧㄢ_","w":"","g":"（單字不成詞者，無義項）"}],"歌":[{"z":"ㄍㄜ","w":"","g":"配合曲調演唱詞句的曲樂。"},{"z":"ㄍㄨㄚ","w":"","g":"配合曲調演唱詞句的曲樂。"}],"銷":[{"z":"ㄒㄧㄠ","w":"","g":"將東西賣出去。"}],"與":[{"z":"ㄍㄚ˙","w":"白/文/文","g":"和、及、與、跟。"},{"z":"ㄨˋ","w":"白/文/文","g":"和、及、與、跟。"},{"z":"ㄧˋ","w":"白/文/文","g":"和、及、與、跟。"}],"生":[{"z":"ㄘㄥㄝ","w":"","g":"東西還沒成熟。"},{"z":"ㄙㄥㄝ","w":"","g":"生育、生產。"},{"z":"ㄒㄧㄥ","w":"","g":"活著。"},{"z":"ㄒㄥㄧ","w":"文/白","g":"稱呼具有某種身份或職位的人。"},{"z":"ㄑㄥㄧ","w":"","g":"詞：佯生"},{"z":"ㄒㄥㄧˇ","w":"","g":"詞：偷生的"}],"須":[{"z":"ㄙㄨ","w":"","g":"生在下巴的鬍子。後泛指鬍鬚。"},{"z":"ㄙㄨ+","w":"","g":"詞：須臾"}],"饌":[{"z":"ㄘㄨㄢˇ","w":"白/文","g":"教部未收。準備食物；飲食、菜"},{"z":"ㄗㄨㄢ+","w":"白/文","g":"教部未收。準備食物；飲食、菜"}],"宴":[{"z":"ㄢ_","w":"","g":"估計、預估。"},{"z":"ㄧㄢ_","w":"","g":"（單字不成詞者，無義項）"}],"奔":[{"z":"ㄆㄨㄣ","w":"","g":"急走。"},{"z":"ㄅㄨㄣ+","w":"","g":"急走。"},{"z":"ㄆㄨㄣˋ","w":"","g":"【華】走也，牛驚（《說文》）"}],"來":[{"z":"ㄌㄞˇ","w":"","g":"「來」，音ㄌㄚㄧˇ或ㄌㄧˇ。"},{"z":"ㄌㄞ+","w":"","g":"表示互相交流。通常與往、去並"},{"z":"ㄌㄞ_","w":"","g":"當補語，用在動詞後，表示動作"},{"z":"ㄌㄞ","w":"","g":"詞：烏來區"}],"樽":[{"z":"ㄗㄨㄣ","w":"","g":""}],"愁":[{"z":"ㄑㄧㄨˇ","w":"","g":"憂慮、悲傷。"},{"z":"ㄒㄧㄨˇ","w":"","g":"憂慮、悲傷。"}],"飲":[{"z":"ㄌㄧㄇ","w":"白/文","g":"喝、飲。"},{"z":"ㄧㄇˋ","w":"白/文","g":"喝、飲。"}],"河":[{"z":"ㄏㄜˇ","w":"","g":"流水、水道的通稱。"}],"三":[{"z":"ㄙㄚㄇ","w":"","g":"數字。"},{"z":"ㄙㄥㄚ","w":"","g":"數字。"},{"z":"ㄙㄚㄇ_","w":"文","g":"（單字不成詞者，無義項）"},{"z":"ㄙㄚㄇˇ","w":"","g":"詞：三文魚"}],"一":[{"z":"ㄐㄧㄊ+","w":"","g":"數目。"},{"z":"ㄧㄊ˙","w":"","g":"數字。"},{"z":"ㄐㄧㄊ_","w":"","g":"詞：夂一個"},{"z":"ㄐㄧㄊ+_","w":"","g":"詞：眠一下"}],"杯":[{"z":"ㄅㄨㄝ","w":"","g":"盛置水、酒、飲料的容器。"}],"人":[{"z":"ㄖㄧㄣˇ","w":"","g":"具有高度智慧和靈性，能使用語"},{"z":"ㄍㄏㄧㄣˇ","w":"","g":"具有高度智慧和靈性，能使用語"},{"z":"ㄌㄤˇ","w":"","g":"具有高度智慧和靈性，能使用語"},{"z":"ㄌㄧㄣˇ","w":"","g":"詞：人望"},{"z":"ㄌㄤˇ_","w":"","g":"詞：借人"},{"z":"ㄌㄤ_","w":"","g":"詞：做人"}],"還":[{"z":"ㄏㄧㄥˇ","w":"","g":"歸回原主。白讀ㄏㄧㄥˇ，文讀"},{"z":"ㄧㄠ","w":"","g":"歸回原主。白讀ㄏㄧㄥˇ，文讀"},{"z":"ㄏㄨㄢˇ","w":"","g":"歸回原主。"},{"z":"ㄏㄨㄢ+","w":"","g":"表示劃清界線，各自歸屬。"},{"z":"ㄧㄚ+","w":"","g":"詞：還是"}],"散":[{"z":"ㄙㄢˋ","w":"","g":"藥粉。"},{"z":"ㄙㄢ_","w":"","g":"貧窮。"},{"z":"ㄙㄥㄨㄚˋ","w":"","g":"零散地。"},{"z":"ㄙㄥㄨㄚ_","w":"","g":"分離。"}],"用":[{"z":"ㄧㄥ+","w":"","g":"使用、施行。"},{"z":"ㄩㄥ+","w":"","g":"釋義參見【用】īng條。"}],"請":[{"z":"ㄑㄥㄧㄚ_","w":"","g":"央求也，借助也，雇人也。古字"},{"z":"ㄑㄥㄧㄚˋ","w":"","g":"邀約。"},{"z":"ㄑㄧㄥˋ","w":"","g":"一種表示客套的習慣性用法，但"}],"寞":[{"z":"ㄅㄏㄛㄎ+","w":"","g":"清靜、冷清。"}],"樂":[{"z":"ㄍㄏㄚㄎ+","w":"","g":"和諧動人且有規律、有節奏的聲"},{"z":"ㄌㄛㄎ+","w":"","g":"歡喜、愉悅。"},{"z":"ㄍㄏㄥㄠ+","w":"","g":"（單字不成詞者，無義項）"}],"我":[{"z":"ㄍㄏㄨㄚˋ","w":"","g":"第一人稱單數。"},{"z":"ㄍㄏㄥㄛˋ","w":"","g":"第一人稱單數。"}],"進":[{"z":"ㄐㄧㄣ_","w":"","g":"向前移動。"}],"得":[{"z":"ㄉㄧㄎ˙","w":"文/白","g":"獲得。"},{"z":"ㄉㄧㄎ+","w":"文/白","g":"獲得。"},{"z":"ㄉㄧㄊ˙","w":"","g":"得到、獲得。"},{"z":"ㄐㄧㄊ+","w":"","g":"表示可能或不可能。如：會食侄"},{"z":"ㄐㄧ+","w":"","g":"表示可能或不可能。如：會食侄"},{"z":"ㄉㄧㄜ+","w":"","g":"得、要、必須。"},{"z":"ㄉㄧㄎ","w":"","g":"詞：不得了"},{"z":"ㄐㄧ+_","w":"","g":"詞：好得"}],"酒":[{"z":"ㄐㄧㄨˋ","w":"","g":"用米、麥之類的穀物或水果等原"}],"盡":[{"z":"ㄐㄧㄣ+","w":"","g":"全部用出。"}],"羊":[{"z":"ㄥㄧㄨˇ","w":"","g":"哺乳動物。白讀ㄥㄧㄨˇ，文讀"},{"z":"ㄩㄥˇ","w":"","g":"哺乳動物。白讀ㄥㄧㄨˇ，文讀"}],"海":[{"z":"ㄏㄞˋ","w":"","g":"地球上鄰接大陸的水域。"}],"長":[{"z":"ㄉㄩㄥˋ","w":"","g":"多出來的，比所需要的還多。"},{"z":"ㄉㄥㄧㄨˋ","w":"","g":"單位團體的主管或是領導人。"},{"z":"ㄉㄥˇ","w":"","g":"形容時間的久遠。"},{"z":"ㄉㄩㄥˇ","w":"","g":"形容時間的久遠。"},{"z":"ㄐㄩㄥˋ","w":"文","g":"（單字不成詞者，無義項）"},{"z":"ㄑㄧㄤˇ","w":"文","g":"（單字不成詞者，無義項）"},{"z":"ㄐㄧㄤˋ","w":"","g":"詞：長志"}],"子":[{"z":"ㄐㄧˋ","w":"","g":"體積小的東西。"},{"z":"ㄗㄨˋ","w":"白/文","g":"兒女。"},{"z":"ㄍㄏㄧˋ","w":"","g":"指小而圓形或橢圓形的東西。"},{"z":"ㄖㄧˋ","w":"","g":"計算香蕉的單位，等同於「根」"},{"z":"ㄌㄧˋ","w":"","g":"詞：五子直"},{"z":"ㄚˋ","w":"","g":"詞：凹子底"}],"同":[{"z":"ㄉㄛㄥˇ","w":"文/白","g":"一樣。白讀ㄍㄤˇ，文讀ㄉㄛㄥ"},{"z":"ㄍㄤˇ","w":"文/白","g":"一樣。白讀ㄍㄤˇ，文讀ㄉㄛㄥ"},{"z":"ㄉㄤˇ","w":"白","g":"（單字不成詞者，無義項）"},{"z":"ㄉㄤ_","w":"","g":"詞：可同"},{"z":"ㄍㄤ+","w":"","g":"詞：同沇"}],"高":[{"z":"ㄍㄜ","w":"","g":"上下的差距大。與「低」(ke"},{"z":"ㄍㄠ","w":"","g":"（單字不成詞者，無義項）"}],"流":[{"z":"ㄌㄠˇ","w":"","g":"水或液體移動的狀態。"},{"z":"ㄌㄧㄨˇ","w":"","g":"等級、品類、等別。"}],"鏡":[{"z":"ㄍㄥㄧㄚ_","w":"白/文","g":"照出物影的玻璃。白讀ㄍㄥㄧㄚ"},{"z":"ㄍㄧㄥ_","w":"白/文","g":"照出物影的玻璃。白讀ㄍㄥㄧㄚ"},{"z":"ㄍㄧㄥ+","w":"白/文","g":"照出物影的玻璃。白讀ㄍㄥㄧㄚ"}],"水":[{"z":"ㄗㄨㄧˋ","w":"","g":"由氫氣和氧氣化合而成、無色無"},{"z":"ㄙㄨㄧˋ","w":"","g":"由氫氣和氧氣化合而成、無色無"}],"陳":[{"z":"ㄉㄢˇ","w":"","g":"排列。"},{"z":"ㄉㄧㄣˇ","w":"","g":"排列。"}],"如":[{"z":"ㄖㄨˇ","w":"","g":"似、像、若。"},{"z":"ㄌㄨˇ","w":"","g":"詞：不如"}],"停":[{"z":"ㄊㄧㄥˇ","w":"","g":"運動中的東西不再運動。"}],"皆":[{"z":"ㄍㄞ","w":"","g":"全、都。"}],"月":[{"z":"ㄍㄏㄨㄚㄊ+","w":"","g":"星名。環繞地球運行的星球，即"},{"z":"ㄍㄏㄨㄝ+","w":"","g":"月亮、月球。星名。地球的衛星"},{"z":"ㄍㄏㄝ+","w":"","g":"詞：月桃"},{"z":"ㄍㄤ","w":"","g":"詞：冗月"}],"兒":[{"z":"ㄍㄏㄧˇ","w":"文/白","g":"短、小、少也。白讀ㄚ用於時、"},{"z":"ㄚˋ","w":"文/白","g":"短、小、少也。白讀ㄚ用於時、"},{"z":"ㄚˋ˙","w":"","g":"詞：一目𥍉兒"},{"z":"ㄖㄧˇ","w":"","g":"詞：女兒"},{"z":"ㄚˋ_","w":"","g":"詞：罕罕兒"},{"z":"ㄌㄧˇ","w":"","g":"詞：小兒"}],"美":[{"z":"ㄙㄨㄧˋ","w":"","g":"漂亮的、美麗的。"},{"z":"ㄅㄏㄧˋ","w":"","g":"漂亮、好看。"},{"z":"ㄅㄏㄨㄝˋ","w":"","g":"詞：景美"},{"z":"ㄅㄏㄝˋ","w":"","g":"詞：景美"},{"z":"ㄅㄏㄧ","w":"","g":"詞：美濃區"}],"者":[{"z":"ㄐㄧㄚˋ","w":"","g":"指特定的對象。"},{"z":"ㄗㄝ","w":"","g":"指代稱較近距離的單數物品。"}],"歡":[{"z":"ㄏㄨㄢ","w":"","g":"喜樂。"},{"z":"ㄏㄥㄨㄚ","w":"","g":"喜樂。"}],"且":[{"z":"ㄑㄥㄧㄚˋ","w":"","g":"暫且、而且"},{"z":"ㄑㄧㄚ+","w":"","g":"暫且、而且"}],"青":[{"z":"ㄘㄥㄝ","w":"","g":"顏色名。指綠色。"},{"z":"ㄑㄧㄥ","w":"","g":"顏色名。指藍色。"},{"z":"ㄑㄥㄧ","w":"","g":"詞：青光眼"}],"鼓":[{"z":"ㄍㄛˋ","w":"","g":"樂器。一種用皮革蒙在中空的木"}],"古":[{"z":"ㄍㄛˋ","w":"","g":"過去久遠的時代。"}],"聖":[{"z":"ㄒㄥㄧㄚ_","w":"","g":"指神明很靈驗。"},{"z":"ㄒㄧㄥ_","w":"文","g":"國語ㄕㄥˋ：品德智慧最高境界"},{"z":"ㄒㄥㄧㄨ+","w":"","g":"詞：司功仔聖杯"},{"z":"ㄒㄧㄇ+","w":"","g":"詞：司功仔聖杯"}],"主":[{"z":"ㄗㄨˋ","w":"","g":"領導的人。"}],"時":[{"z":"ㄒㄧˇ","w":"","g":"時候。"}],"百":[{"z":"ㄅㄚ˙","w":"","g":"計數用詞，十的十倍。"},{"z":"ㄅㄧㄎ˙","w":"","g":"計數用詞，十的十倍。"},{"z":"ㄅㄝ˙","w":"白","g":"（單字不成詞者，無義項）"}],"馬":[{"z":"ㄅㄏㄝˋ","w":"","g":"常見家畜的一種。可載人，擅長"},{"z":"ㄇㄚˋ","w":"","g":"常見家畜的一種。可載人，擅長"},{"z":"ㄅㄏㄛˋ","w":"叶","g":"某的借音字"},{"z":"ㄇㄚ","w":"","g":"（單字不成詞者，無義項）"},{"z":"ㄚˋ","w":"","g":"詞：這馬"}],"天":[{"z":"ㄊㄧㄢ","w":"","g":"地球周圍，日月星辰羅列的空間"},{"z":"ㄊㄥㄧ","w":"","g":"地球周圍，日月星辰羅列的空間"}],"曲":[{"z":"ㄎㄧㄠ","w":"","g":"手腳的關節處。"},{"z":"ㄎㄧㄎ˙","w":"","g":"歌的旋律。"},{"z":"ㄎㄩㄎ˙","w":"文","g":"（單字不成詞者，無義項）"}],"十":[{"z":"ㄗㄚㄆ+","w":"","g":"數目。"},{"z":"ㄒㄧㄆ+","w":"","g":"數字。"}],"白":[{"z":"ㄅㄝ+","w":"","g":"顏色名。像雪或乳汁般素淨的顏"},{"z":"ㄅㄧㄎ+","w":"","g":"像雪或乳汁般素淨的顏色。"}],"之":[{"z":"ㄐㄧ","w":"","g":"的，表示所屬或關連性，比較文"}],"朝":[{"z":"ㄉㄧㄠˇ","w":"文/白","g":"某一世系帝王的統治時期，或某"},{"z":"ㄗㄞ_","w":"白/文","g":"早上"},{"z":"ㄐㄧㄠ","w":"白/文","g":"早上"},{"z":"ㄗㄞ","w":"白/文","g":"早上"},{"z":"ㄘㄠˇ","w":"文","g":"面對、朝向；亦指朝拜、朝廷。"},{"z":"ㄉㄧㄠ","w":"","g":"（單字不成詞者，無義項）"}],"留":[{"z":"ㄌㄠˇ","w":"","g":"保存。"},{"z":"ㄌㄧㄨˇ","w":"","g":"在原地。"}],"會":[{"z":"ㄝ+","w":"","g":"會，能也——問的是能不能、會"},{"z":"ㄏㄨㄝ+","w":"","g":"為特定目的成立的團體。"},{"z":"ㄍㄨㄝ_","w":"","g":"（單字不成詞者，無義項）"},{"z":"ㄏㄨㄝˋ_","w":"","g":"詞：會失禮"},{"z":"ㄏㄝ+","w":"","g":"詞：掰會"}],"雪":[{"z":"ㄙㄝ˙","w":"","g":"水汽在零度以下所凝結成的六角"},{"z":"ㄙㄨㄚㄊ˙","w":"","g":"水汽在零度以下所凝結成的六角"},{"z":"ㄙㄚㄆ˙","w":"","g":"（單字不成詞者，無義項）"},{"z":"ㄙㄚㄊ˙","w":"","g":"詞：雪文"}],"不":[{"z":"ㄅㄨㄊ˙","w":"","g":"置於動詞或形容詞前表示否定。"},{"z":"ㄇ+","w":"","g":"置於動詞或形容詞前表示否定。"},{"z":"ㄅㄨ˙","w":"","g":"（單字不成詞者，無義項）"},{"z":"ㄅㄨㄊ_","w":"","g":"詞：不仁"}],"黃":[{"z":"ㄥˇ","w":"白/文","g":"白讀ㄥˇ：黃色。如：黃牛、黃"},{"z":"ㄏㄛㄥˇ","w":"白/文","g":"白讀ㄥˇ：黃色。如：黃牛、黃"},{"z":"ㄥ+","w":"白","g":"昏暗、遮掩。如：目睭黃黃ㄅㄏ"}],"平":[{"z":"ㄅㄥㄝˇ","w":"","g":"平坦的。表面無高低、不傾斜。"},{"z":"ㄅㄥㄧㄚˇ","w":"","g":"漢語聲調之一。"},{"z":"ㄅㄧㄥˇ","w":"文/白","g":"公平。"},{"z":"ㄅㄥㄧˇ","w":"文/白","g":"公平。"}],"裘":[{"z":"ㄏㄧㄨˇ","w":"","g":"有夾層的厚衣外套。"}],"牛":[{"z":"ㄍㄏㄨˇ","w":"","g":"哺乳動物。體形碩大，性情溫馴"},{"z":"ㄍㄏㄧㄨˇ","w":"文","g":"（單字不成詞者，無義項）"}],"王":[{"z":"ㄛㄥˇ","w":"","g":"一個國家最高統治的人。"}],"徑":[{"z":"ㄍㄧㄥ_","w":"","g":"小路，或泛指道路。"}],"到":[{"z":"ㄍㄠ_","w":"","g":"「到」達、得「到」意思不一樣"},{"z":"ㄍㄚ˙","w":"","g":"「到」達、得「到」意思不一樣"},{"z":"ㄉㄜ+","w":"","g":"「到」達、得「到」意思不一樣"},{"z":"ㄉㄠ_","w":"","g":"「到」達、得「到」意思不一樣"},{"z":"ㄉㄜ_","w":"","g":"「到」達、得「到」意思不一樣"},{"z":"ㄉㄧㄜ+","w":"","g":"輪到。"},{"z":"ㄍㄚ","w":"","g":"詞：阿勞到會咋舌"},{"z":"ㄉㄧㄜ+_","w":"","g":"詞：遇到"}],"意":[{"z":"ㄧ_","w":"","g":"意思、心意。"}],"莫":[{"z":"ㄅㄏㄛㄎ+","w":"","g":"表示否定的意思。"},{"z":"ㄇㄞ_","w":"","g":"不要。表示禁止或勸阻之意。"}],"為":[{"z":"ㄨㄧˇ","w":"","g":"成為、變成。"},{"z":"ㄨㄧ+","w":"","g":"因為、為了，表示原因。"}],"醒":[{"z":"ㄘㄥㄝˋ","w":"白/白/文","g":"結束睡眠狀態。"},{"z":"ㄑㄥㄧˋ","w":"白/白/文","g":"結束睡眠狀態。"},{"z":"ㄒㄧㄥˋ","w":"白/白/文","g":"結束睡眠狀態。"},{"z":"ㄒㄧㄣˇ","w":"白 ㄒㄧㄣˇ","g":"酒醉後真正清醒。白音ㄒㄧㄣˇ"}],"沽":[{"z":"ㄍㄛ","w":"","g":""}],"夫":[{"z":"ㄏㄨ","w":"","g":"男子的稱呼。"}],"換":[{"z":"ㄥㄨㄚ+","w":"","g":"變更、對調。"}],"萬":[{"z":"ㄅㄏㄢ+","w":"","g":"十個千為萬。"}],"君":[{"z":"ㄍㄨㄣ","w":"","g":"皇帝、君王。一國之主。"}],"使":[{"z":"ㄙㄞˋ","w":"","g":"運用、使用。"},{"z":"ㄙㄞ˙","w":"","g":"而「以」在周朝寫成「㠯」，音"},{"z":"ㄙㄨˋ","w":"","g":"讓、令。"},{"z":"ㄙㄞ_","w":"白","g":"（單字不成詞者，無義項）"},{"z":"ㄙㄨ_","w":"文","g":"（單字不成詞者，無義項）"}],"必":[{"z":"ㄅㄧㄊ˙","w":"","g":"皮膚因為缺乏滋潤而皸裂。"}],"何":[{"z":"ㄏㄜˇ","w":"","g":"什麼。"},{"z":"ㄨㄚˇ","w":"白","g":"（單字不成詞者，無義項）"}],"將":[{"z":"ㄐㄩㄥ","w":"","g":"把。"},{"z":"ㄐㄩㄥ_","w":"","g":"高級軍官。"},{"z":"ㄐㄧㄤ_","w":"","g":"詞：運將"}],"空":[{"z":"ㄎㄤ","w":"","g":"縫隙、孔洞。"},{"z":"ㄎㄛㄥ_","w":"","g":"數字零。"},{"z":"ㄎㄛㄥ","w":"文","g":"（單字不成詞者，無義項）"},{"z":"ㄎㄤ_","w":"白","g":"（單字不成詞者，無義項）"}],"花":[{"z":"ㄏㄨㄚ","w":"","g":"顯花植物的生殖器官，多具有鮮"},{"z":"ㄏㄨㄝ","w":"","g":"顯花植物的生殖器官，多具有鮮"}],"謔":[{"z":"ㄍㄏㄧㄜ+","w":"","g":"戲弄。"},{"z":"ㄍㄏㄩㄎ˙","w":"","g":"（單字不成詞者，無義項）"}],"足":[{"z":"ㄐㄩㄎ˙","w":"","g":"完滿，滿意。"},{"z":"ㄍㄏㄧㄚ˙","w":"","g":"同「迹」,可看出有步行的意思"},{"z":"ㄐㄧㄚ˙","w":"","g":"同「迹」,可看出有步行的意思"},{"z":"ㄍㄏㄧㄚ+","w":"","g":"詞：富足"}],"回":[{"z":"ㄏㄨㄝˇ","w":"","g":"掉轉。"},{"z":"ㄏㄝˇ","w":"","g":"計算事情、行為、動作、時間、"},{"z":"ㄍㄞˋ","w":"","g":"計算次數的單位。"}],"宰":[{"z":"ㄗㄥㄞˋ","w":"白/文","g":"具有支配權力的人、物。"},{"z":"ㄗㄞˋ","w":"白/文","g":"具有支配權力的人、物。"}],"寂":[{"z":"ㄐㄧㄎ˙","w":"文/文/白","g":"無人聲也。靜也，安也。⚠️區"},{"z":"ㄒㄩㄎ+","w":"文/文/白","g":"無人聲也。靜也，安也。⚠️區"},{"z":"ㄐㄧㄨ˙","w":"文/文/白","g":"無人聲也。靜也，安也。⚠️區"},{"z":"ㄐㄧㄎ+","w":"","g":"（單字不成詞者，無義項）"},{"z":"ㄒㄩㄎ˙","w":"","g":"（單字不成詞者，無義項）"}],"暮":[{"z":"ㄅㄏㄛ+","w":"","g":"傍晚、太陽將落的時候。"}],"聽":[{"z":"ㄊㄥㄧㄚ","w":"","g":"聽覺。"},{"z":"ㄊㄧㄥ_","w":"","g":"聽覺、聽從"},{"z":"ㄊㄧㄥ","w":"文","g":"（單字不成詞者，無義項）"}],"願":[{"z":"ㄍㄏㄨㄢ+","w":"","g":"希望。"}],"丹":[{"z":"ㄉㄢ","w":"","g":"精煉的藥劑。"}],"酌":[{"z":"ㄐㄩㄎ˙","w":"","g":"斟酒、飲酒。商量、考慮。"}],"明":[{"z":"ㄅㄏㄧㄣˇ","w":"","g":"通曉。"},{"z":"ㄅㄏㄧㄥˇ","w":"","g":"通曉。"},{"z":"ㄇㄝˇ","w":"","g":"通曉。"},{"z":"ㄇㄧㄚˇ","w":"","g":"通曉。"}],"賢":[{"z":"ㄏㄧㄢˇ","w":"","g":"善良而有才能、德行的。"}],"取":[{"z":"ㄘㄨˋ","w":"","g":"接受，收受。"}],"復":[{"z":"ㄏㄛㄎ+","w":"","g":"返、還。"},{"z":"ㄍㄏㄧㄚˇ","w":"","g":"返、還。"}],"上":[{"z":"ㄐㄥㄧㄨ+","w":"","g":"就位"},{"z":"ㄑㄥㄧㄨ+","w":"","g":"向上提吊。"},{"z":"ㄊㄚㄇˇ","w":"","g":"向上提吊。"},{"z":"ㄒㄩㄥ+","w":"白/文","g":"指空間位置「下」的相反。"},{"z":"ㄒㄧㄤ+","w":"白/文","g":"指空間位置「下」的相反。"},{"z":"ㄒㄩㄥˋ","w":"文","g":"（單字不成詞者，無義項）"},{"z":"ㄒㄩㄥˇ","w":"","g":"詞：上緊"},{"z":"ㄒㄧㄛㄥ+","w":"","g":"詞：身上"}],"出":[{"z":"ㄘㄨㄊ˙","w":"","g":"蘊育、發生。"},{"z":"ㄘㄨㄊ","w":"","g":"詞：出入"}],"堂":[{"z":"ㄉㄥˇ","w":"","g":"有特殊用途的室內集會空間。"},{"z":"ㄉㄛㄥˇ","w":"","g":"廳、殿等正式場所。"},{"z":"ㄉㄤˇ","w":"","g":"詞：堂姒仔"}],"有":[{"z":"ㄧㄨˋ","w":"","g":"表事實或狀況的正面存在，與「"},{"z":"ㄨ+","w":"","g":"具備、取得、擁有。"}],"烹":[{"z":"ㄎㄧㄢ_","w":"","g":"爆香。"},{"z":"ㄆㄧㄥ","w":"","g":"一種烹飪法，入沸油半煎炸後加"}],"傾":[{"z":"ㄎㄧㄥ","w":"","g":"偏向一邊、歪向、斜向。"}],"髮":[{"z":"ㄏㄨㄚㄊ˙","w":"","g":"人類頭上的毛。"}],"丘":[{"z":"ㄎㄧㄨ","w":"","g":"小土山、小土堆。"},{"z":"ㄎㄨ","w":"","g":"小土山、小土堆。"}],"斗":[{"z":"ㄉㄠˋ","w":"","g":"計算容量的單位。十升為一斗。"},{"z":"ㄉㄛˋ","w":"文","g":"（單字不成詞者，無義項）"}],"恣":[{"z":"ㄗㄨ_","w":"","g":"恣意忘為、恣在你"}],"成":[{"z":"ㄐㄥㄧㄚˇ","w":"","g":"約。"},{"z":"ㄒㄥㄧㄚˇ","w":"","g":"十分之一或百分之十。"},{"z":"ㄒㄧㄥˇ","w":"","g":"完成。"},{"z":"ㄑㄥㄧㄚˇ","w":"白","g":"（單字不成詞者，無義項）"}],"其":[{"z":"ㄍㄧˇ","w":"","g":"他、他們，第三人稱代名詞。"},{"z":"ㄍㄧ","w":"","g":"詞：明其知"}],"對":[{"z":"ㄉㄨㄧ_","w":"","g":"對待。"},{"z":"ㄉㄧㄜ+","w":"","g":"檢查是否有誤。"},{"z":"ㄨㄧ+","w":"","g":"从一對人"},{"z":"ㄨㄧ_","w":"","g":"朝向某物。"}],"貴":[{"z":"ㄍㄨㄧ_","w":"","g":"東西價錢很高。"}],"鐘":[{"z":"ㄐㄧㄥ","w":"","g":"一種中空，用銅或鐵製成的打擊"}],"但":[{"z":"ㄉㄢ+","w":"","g":"僅、只。"},{"z":"ㄋㄚ+","w":"","g":"僅、只。"}],"言":[{"z":"ㄍㄏㄧㄢˇ","w":"文/白","g":"話語，所說的話。"},{"z":"ㄍㄏㄢˇ","w":"文/白","g":"話語，所說的話。"}],"悲":[{"z":"ㄅㄧ","w":"","g":"哀傷。"}],"惟":[{"z":"ㄨㄧˇ","w":"","g":"思考、思量。"},{"z":"ㄧˇ","w":"","g":"思考、思量。"}],"錢":[{"z":"ㄐㄥㄧˇ","w":"白/文","g":"貨幣。"},{"z":"ㄐㄧㄢˇ","w":"白/文","g":"貨幣。"},{"z":"ㄑㄧㄢˇ","w":"","g":"（單字不成詞者，無義項）"}],"五":[{"z":"ㄍㄏㄛ+","w":"白","g":"數字。"},{"z":"ㄍㄏㄥㄛˋ","w":"文","g":"數字"},{"z":"ㄍㄏㄥㄛ+","w":"","g":"詞：五仁"}],"醉":[{"z":"ㄗㄨㄧ_","w":"","g":"飲酒過量而導致神志不清。"}],"金":[{"z":"ㄍㄧㄇ","w":"","g":"礦物名。金屬元素之一，質地柔"}],"玉":[{"z":"ㄍㄏㄧㄎ+","w":"","g":"質地溫潤堅硬而有光澤的美石，"},{"z":"ㄍㄏㄩㄎ+","w":"","g":"質地溫潤堅硬而有光澤的美石，"}],"絲":[{"z":"ㄒㄧ","w":"","g":"蠶吐出的細線。"}],"爾":[{"z":"ㄋㄧ+","w":"","g":"這樣、那樣。如：焉爾做=這樣"},{"z":"ㄋㄝ+","w":"","g":"這樣、那樣。如：焉爾做=這樣"},{"z":"ㄌㄧˋ","w":"","g":"妳。第二人稱代詞。"},{"z":"ㄋㄧ","w":"","g":"這樣、那樣。如：焉爾做=這樣"},{"z":"ㄋㄝ","w":"","g":"這樣、那樣。如：焉爾做=這樣"},{"z":"ㄋㄧㄚ+","w":"","g":"（單字不成詞者，無義項）"}]}};
+(function () {
+  'use strict';
+  var U = DATA.units, CANDS = DATA.cands || {};
+  var KEY = 'taigi_m_' + DATA.id, PREF = 'taigi_m_pref';
+  var edits = {}, pref = { fs: 32, mode: 'ciju' }, cur = -1, typed = '';
+  try { edits = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { edits = {}; }
+  try { var p = JSON.parse(localStorage.getItem(PREF) || 'null'); if (p) pref = p; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(edits)); } catch (e) {} }
+  function savePref() { try { localStorage.setItem(PREF, JSON.stringify(pref)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function zh(z) { return z ? applySubscript(esc(z)).html : ''; }
+  function isChar(u) { return u && !u.t; }
+
+  function bd(i) { var e = edits[i]; return (e && e.b !== undefined) ? e.b : U[i].b; }
+  function ss(i) { var e = edits[i]; return (e && e.s !== undefined) ? e.s : U[i].s; }
+  function linked(i) { var s = ss(i); return s === '-' || s === '--'; }
+  // 詞句音：照標音器 _syncSentenceCijuyin 的順序（帶值 → -- → - → 本調；手機版沒有自動變調）
+  function ciju(i) {
+    var b = bd(i); if (!b) return '';
+    var dp = _dualParts(b);
+    if (dp) return dp.body + dp.actual + '*';
+    var s = ss(i);
+    if (s === '--') return applyToneSandhi(b, true);
+    if (s === '-') return applyToneSandhi(b, false);
+    return b;
+  }
+  function changed(i) {
+    var e = edits[i]; if (!e) return false;
+    return (e.b !== undefined && e.b !== U[i].b) || (e.s !== undefined && e.s !== U[i].s) || !!e.note;
+  }
+  function tidy(i) {
+    var e = edits[i]; if (!e) return;
+    if (e.b !== undefined && e.b === U[i].b) delete e.b;
+    if (e.s !== undefined && e.s === U[i].s) delete e.s;
+    if (!e.note) delete e.note;
+    if (e.b === undefined && e.s === undefined && e.note === undefined) delete edits[i];
+  }
+  function nChanged() { var n = 0; for (var k in edits) if (changed(+k)) n++; return n; }
+
+  // ---------- 畫面 ----------
+  function cardHTML(i) {
+    var u = U[i], cls = 'u';
+    if (linked(i)) cls += ' link'; else cls += ' end';
+    if (u.q) cls += ' ask';
+    if (changed(i)) cls += ' chg';
+    if (u.hua) cls += ' hua';
+    if (i === cur) cls += ' sel';
+    var z = pref.mode === 'ben' ? bd(i) : ciju(i);
+    var e = edits[i];
+    return '<button type="button" class="' + cls + '" data-i="' + i + '">' +
+      '<span class="z">' + zh(z) + '</span><span class="c">' + esc(u.c) + '</span>' +
+      (e && e.note ? '<span class="n">✎</span>' : '') + '</button>' +
+      (u.p && u.p.trim() ? '<span class="pt">' + esc(u.p.trim()) + '</span>' : '');
+  }
+  function render() {
+    var h = '', open = false;
+    for (var i = 0; i < U.length; i++) {
+      var u = U[i];
+      if (u.t === 'lb' || u.t === 'pb') {
+        if (open) { h += '</div>'; open = false; }
+        if (u.t === 'pb') h += '<div class="page"></div>';
+        continue;
+      }
+      if (!open) { h += '<div class="line">'; open = true; }
+      h += cardHTML(i);
+    }
+    if (open) h += '</div>';
+    $('text').innerHTML = h;
+    document.documentElement.style.setProperty('--fs', pref.fs + 'px');
+    $('bMode').textContent = pref.mode === 'ben' ? '本調' : '唸音';
+    var n = nChanged();
+    $('cnt').textContent = n ? '已改 ' + n + ' 處' : '還沒有改';
+    $('bSend').textContent = n ? '回傳' : '下載／貼回';
+  }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(function () { el.style.display = 'none'; }, 1800); }
+
+  // ---------- 單字面板 ----------
+  var TONES = [['', '一聲'], ['ˇ', '三聲 ˇ'], ['ˋ', '四聲 ˋ'], ['_', '低聲 _'], ['+', '中聲 +'], ['˙', '輕聲 ˙']];
+  function toneOf(b) { var m = String(b || '').match(/[ˊˇˋ˙_+]$/); return m ? m[0] : ''; }
+  function bodyOf(b) { return String(b || '').replace(/[ˊˇˋ˙_+]$/, ''); }
+  function setB(i, v) { (edits[i] = edits[i] || {}).b = v; tidy(i); save(); render(); fill(); }
+  function setS(i, v) { (edits[i] = edits[i] || {}).s = v; tidy(i); save(); render(); fill(); }
+  function nextChar(i, d) { for (var j = i + d; j >= 0 && j < U.length; j += d) if (isChar(U[j])) return j; return -1; }
+
+  function fill() {
+    var i = cur, u = U[i], b = bd(i), dual = _dualParts(b);
+    $('sChar').textContent = u.c;
+    var now = '唸 <b>' + zh(ciju(i)) + '</b>';
+    if (ciju(i) !== b) now += '<br>本調 ' + zh(b);
+    if (changed(i) && (bd(i) !== u.b || ss(i) !== u.s)) now += '<br><span style="color:#b23b1e">原來：' + zh(u.b) + (u.s === '-' || u.s === '--' ? '（連）' : '（斷）') + '</span>';
+    $('sNow').innerHTML = now;
+
+    var list = (CANDS[u.c] || []).slice(), seen = {}, h = '', k;
+    for (k = 0; k < list.length; k++) seen[list[k].z] = 1;
+    if (!seen[u.b]) list.unshift({ z: u.b, w: '', g: '原來標的' });
+    for (k = 0; k < list.length; k++) {
+      var c = list[k];
+      h += '<button type="button" data-z="' + esc(c.z) + '"' + (c.z === b ? ' class="on"' : '') + '>' + zh(c.z) +
+        '<small>' + esc((c.w ? c.w + '　' : '') + (c.g || '')) + '</small></button>';
+    }
+    if (b && !seen[b] && b !== u.b) h += '<button type="button" class="on" data-z="' + esc(b) + '">' + zh(b) + '<small>自己改的</small></button>';
+    $('cands').innerHTML = h;
+
+    var s = ss(i), nx = nextChar(i, 1), last = nx < 0;
+    var ex1 = dual ? ciju(i) : applyToneSandhi(b, false), ex2 = applyToneSandhi(dual ? '' : b, true);
+    h = '<button type="button" data-s="-"' + (s === '-' ? ' class="on"' : '') + '>連著唸<small>變調 ' + zh(ex1) + '</small></button>' +
+        '<button type="button" data-s="末"' + (!linked(i) ? ' class="on"' : '') + '>斷開<small>本調 ' + zh(dual ? ciju(i) : b) + '</small></button>';
+    if (!dual) h += '<button type="button" data-s="--"' + (s === '--' ? ' class="on"' : '') + '>連・再變一次<small>' + zh(ex2) + '</small></button>';
+    $('links').innerHTML = last ? '<span class="tip">這是最後一個字。</span>' : h;
+
+    h = '';
+    if (dual) h = '<span class="tip">這個字標的是特殊變調（本調 ' + zh(dual.body + dual.base) + '，實際唸 ' + zh(dual.body + dual.actual) + '）。要改請在下面留話。</span>';
+    else for (k = 0; k < TONES.length; k++) {
+      h += '<button type="button" data-t="' + TONES[k][0] + '"' + (toneOf(b) === TONES[k][0] ? ' class="on"' : '') + '>' + TONES[k][1] + '</button>';
+    }
+    $('tones').innerHTML = h;
+    $('note').value = (edits[i] && edits[i].note) || '';
+    $('typed').innerHTML = zh(typed);
+  }
+  function openSheet(i) {
+    cur = i; typed = ''; $('tin').value = ''; $('dType').open = false;
+    render(); fill();
+    $('mask').className = 'mask open'; $('sheet').className = 'sheet open'; $('sheet').scrollTop = 0;
+    var el = document.querySelector('.u.sel');
+    if (el) { var r = el.getBoundingClientRect(), lim = window.innerHeight * 0.2; if (r.top > lim || r.top < 60) window.scrollBy(0, r.top - 70); }
+  }
+  function closeAll() { cur = -1; $('mask').className = 'mask'; $('sheet').className = 'sheet'; $('send').className = 'sheet'; render(); }
+  function saveNote() {
+    if (cur < 0) return;
+    var v = $('note').value.replace(/\s+/g, ' ').trim();
+    if (v || (edits[cur] && edits[cur].note)) { (edits[cur] = edits[cur] || {}).note = v; tidy(cur); save(); }
+  }
+
+  function closest(el, sel) { while (el && el.nodeType === 1) { if ((el.matches || el.msMatchesSelector || el.webkitMatchesSelector).call(el, sel)) return el; el = el.parentNode; } return null; }
+  $('text').addEventListener('click', function (ev) { var b = closest(ev.target, '.u'); if (b) openSheet(+b.getAttribute('data-i')); });
+  $('cands').addEventListener('click', function (ev) { var b = closest(ev.target, 'button'); if (b) setB(cur, b.getAttribute('data-z')); });
+  $('links').addEventListener('click', function (ev) { var b = closest(ev.target, 'button'); if (b) setS(cur, b.getAttribute('data-s')); });
+  $('tones').addEventListener('click', function (ev) { var b = closest(ev.target, 'button'); if (b) setB(cur, bodyOf(bd(cur)) + b.getAttribute('data-t')); });
+  $('note').addEventListener('change', saveNote);
+  $('note').addEventListener('blur', function () { saveNote(); render(); });
+  $('mask').addEventListener('click', function () { saveNote(); closeAll(); });
+  $('sDone').addEventListener('click', function () { saveNote(); closeAll(); });
+  $('sUndo').addEventListener('click', function () { delete edits[cur]; save(); render(); fill(); toast('已還原'); });
+  $('sPrev').addEventListener('click', function () { saveNote(); var j = nextChar(cur, -1); if (j >= 0) openSheet(j); });
+  $('sNext').addEventListener('click', function () { saveNote(); var j = nextChar(cur, 1); if (j >= 0) openSheet(j); });
+
+  // ---------- 注音鍵盤（只排符號，不做轉換） ----------
+  (function () {
+    var keys = 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ', h = '', i;
+    for (i = 0; i < keys.length; i++) h += '<button type="button" data-k="' + keys.charAt(i) + '">' + keys.charAt(i) + '</button>';
+    var ts = [['ˇ', 'ˇ'], ['ˋ', 'ˋ'], ['_', "' 低"], ['+', '" 中'], ['˙', '˙ 輕']];
+    for (i = 0; i < ts.length; i++) h += '<button type="button" class="t" data-k="' + ts[i][0] + '">' + ts[i][1] + '</button>';
+    h += '<button type="button" class="w" data-k="del">← 退一格</button>';
+    $('kb').innerHTML = h;
+  })();
+  $('kb').addEventListener('click', function (ev) {
+    var b = closest(ev.target, 'button'); if (!b) return;
+    var k = b.getAttribute('data-k');
+    if (k === 'del') typed = typed.slice(0, -1);
+    else if (/[ˊˇˋ˙_+]/.test(k)) typed = bodyOf(typed) + k;
+    else typed = bodyOf(typed) + k + toneOf(typed);
+    $('typed').innerHTML = zh(typed); $('tin').value = '';
+  });
+  // 自己打：注音或漢拼都收。⛔ ㄩ／ㄩㄛ 照他寫的留著（海口腔的圓音），不改成 ㄧㄛ。
+  function readTyped(raw) {
+    var s = String(raw || '').replace(/\s+/g, '').replace(/[’‘′＇`]/g, "'").replace(/[”“″＂]/g, '"').replace(/＋/g, '+').replace(/＿/g, '_');
+    if (!s) return '';
+    if (/[\u3105-\u3129]/.test(s)) {
+      s = s.replace(/'/g, '_').replace(/"/g, '+');
+      var m = s.match(/^([\u3105-\u3129]+)([ˊˇˋ˙_+]|[0-9])?$/);
+      if (!m) return null;
+      var t = m[2] || '';
+      if (/[0-9]/.test(t)) { if (_DUAL_NUM[t] === undefined) return null; t = _DUAL_NUM[t]; }
+      return m[1] + t;
+    }
+    s = s.toLowerCase().replace(/ieh?/g, 'eh');
+    try {
+      var p = HanpinCore.parseSyllable(s);
+      if (!p || p.error) return null;
+      var z = (HanpinCore.generateBopomofo(p, { symbolType: 'standard', noToneMode: 'none' }) || '').replace(/<[^>]+>/g, '');
+      return /^[\u3105-\u3129]+[ˊˇˋ˙_+]?$/.test(z) ? z : null;
+    } catch (e) { return null; }
+  }
+  $('tin').addEventListener('input', function () {
+    var z = readTyped($('tin').value);
+    typed = z || '';
+    $('typed').innerHTML = z === null ? '<span style="color:#b23b1e;font-size:18px">看不懂，請再看一下</span>' : zh(typed);
+  });
+  $('kClr').addEventListener('click', function () { typed = ''; $('typed').innerHTML = ''; $('tin').value = ''; });
+  $('kOk').addEventListener('click', function () {
+    if (!/[ㄅ-ㄩ]/.test(typed)) { toast('還沒有打注音'); return; }
+    var v = typed; typed = ''; $('tin').value = ''; $('dType').open = false; setB(cur, v);
+  });
+
+  // ---------- 上方按鈕 ----------
+  $('bMode').addEventListener('click', function () { pref.mode = pref.mode === 'ben' ? 'ciju' : 'ben'; savePref(); render(); toast(pref.mode === 'ben' ? '現在顯示：本調' : '現在顯示：實際唸的音'); });
+  $('bSm').addEventListener('click', function () { pref.fs = Math.max(22, pref.fs - 4); savePref(); render(); });
+  $('bLg').addEventListener('click', function () { pref.fs = Math.min(56, pref.fs + 4); savePref(); render(); });
+
+  // ---------- 回傳 ----------
+  function around(i) {
+    var a = i, b = i, n;
+    while ((n = nextChar(a, -1)) >= 0 && !(U[n].p && U[n].p.trim()) && i - n <= 4) { var gap = false; for (var k = n; k < a; k++) if (U[k].t) gap = true; if (gap) break; a = n; }
+    while (!(U[b].p && U[b].p.trim()) && (n = nextChar(b, 1)) >= 0 && n - i <= 4) { var gap2 = false; for (var k2 = b; k2 < n; k2++) if (U[k2].t) gap2 = true; if (gap2) break; b = n; }
+    var s = ''; for (var j = a; j <= b; j++) if (isChar(U[j])) s += (j === i ? '【' + U[j].c + '】' : U[j].c);
+    return s;
+  }
+  function lk(s) { return s === '--' ? '連(再變)' : (s === '-' ? '連' : '斷'); }
+  function report() {
+    var ks = [], k, out = [];
+    for (k in edits) if (changed(+k)) ks.push(+k);
+    ks.sort(function (a, b) { return a - b; });
+    out.push('〈' + DATA.title + '〉校音回傳（稿 ' + DATA.id + '）');
+    for (var x = 0; x < ks.length; x++) {
+      var i = ks[x], u = U[i], e = edits[i], parts = [];
+      if (e.b !== undefined && e.b !== u.b) parts.push('本調 ' + u.b + ' → ' + e.b);
+      if (e.s !== undefined && lk(e.s) !== lk(u.s)) parts.push(lk(u.s) + ' → ' + lk(e.s));
+      if (parts.length) parts.push('唸 ' + ciju(i));
+      if (e.note) parts.push('留話：' + e.note);
+      out.push('#' + i + ' ' + around(i) + '　' + parts.join('；'));
+    }
+    out.push('共 ' + ks.length + ' 處');
+    var pack = {}; for (x = 0; x < ks.length; x++) pack[ks[x]] = edits[ks[x]];
+    out.push('資料：' + DATA.id + ' ' + JSON.stringify(pack));
+    return out.join('\n');
+  }
+  // 下載成標音器的「句子暫存」：注音是骨；改過的字，漢拼／臺羅／美拼由注音現產，沒改的字原樣帶回
+  function sentenceJSON() {
+    var sent = [];
+    function yi(f, z) { try { var v = f(z); return (!v || v === '?') ? '' : String(v).replace(/<[^>]+>/g, ''); } catch (e) { return ''; } }
+    for (var i = 0; i < U.length; i++) {
+      var u = U[i];
+      if (u.t === 'lb') { sent.push({ type: 'linebreak', char: '\n', bendiao: '', hanpin: '', tailo: '', cijuyin: '', specialSandhi: '', punctuation: '\n' }); continue; }
+      if (u.t === 'pb') { sent.push({ type: 'pagebreak', char: '===', bendiao: '', hanpin: '', tailo: '', cijuyin: '', specialSandhi: '', punctuation: '' }); continue; }
+      var b = bd(i), same = (b === u.b), e = edits[i];
+      var o = { char: u.c,
+        tailo: (same && u.r) ? u.r : yi(function (z) { return zhuyinToTailo(_dualBase(z)); }, b),
+        hanpin: (same && u.h) ? u.h : yi(_hanpinOfZhuyin, b),
+        meipin: (same && u.m) ? u.m : yi(_meipinCalc, b),
+        bendiao: b, cijuyin: ciju(i), specialSandhi: ss(i), punctuation: u.p || '', xieyun: u.x || '' };
+      if (u.hua) o.hua = true;
+      if (e && e.note) o.note = e.note;
+      sent.push(o);
+    }
+    return { sentence: sent, sentencePattern: '' };
+  }
+  $('bSend').addEventListener('click', function () {
+    $('out').value = report();
+    $('oTip').textContent = !nChanged() ? '還沒有改任何地方。' : '下面是您改過的地方。按「傳出去」或「複製文字」，回給' + (DATA.replyTo || '標音的人') + '。';
+    $('mask').className = 'mask open'; $('send').className = 'sheet open';
+  });
+  $('oClose').addEventListener('click', closeAll);
+  function copyOut() {
+    var t = $('out'); t.removeAttribute('readonly'); t.focus(); t.select();
+    try { t.setSelectionRange(0, t.value.length); } catch (e) {}
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    t.setAttribute('readonly', 'readonly');
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t.value).then(function () { toast('已複製'); }, function () { toast('請長按文字自己複製'); }); return; }
+    toast(ok ? '已複製，可以去貼上了' : '請長按文字自己複製');
+  }
+  $('oCopy').addEventListener('click', copyOut);
+  $('oShare').addEventListener('click', function () {
+    if (navigator.share) { navigator.share({ text: $('out').value }).catch(function () {}); }
+    else copyOut();
+  });
+  $('oDown').addEventListener('click', function () {
+    try {
+      var blob = new Blob([JSON.stringify(sentenceJSON(), null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob), a = document.createElement('a'), d = new Date();
+      a.href = url; a.download = '句子暫存_' + DATA.title + '_' + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+      toast('已下載');
+    } catch (e) { toast('這支手機不能下載，請用「複製文字」'); }
+  });
+  $('oApply').addEventListener('click', function () {
+    var m = $('oPaste').value.match(/資料：(\S+)\s+(\{.*\})/);
+    if (!m) { toast('找不到「資料：」那一行'); return; }
+    var got; try { got = JSON.parse(m[2]); } catch (e) { toast('資料那一行不完整'); return; }
+    if (m[1] !== DATA.id && !window.confirm('這段回傳是另一版稿子（' + m[1] + '）的，這一頁是 ' + DATA.id + '。字的位置可能對不上，還要套用嗎？')) return;
+    var n = 0, ne = {};
+    for (var k in got) { var i = +k, g = got[k]; if (!(i >= 0 && i < U.length) || !isChar(U[i]) || !g) continue;
+      var e = {}; if (typeof g.b === 'string') e.b = g.b; if (g.s === '-' || g.s === '--' || g.s === '末') e.s = g.s; if (typeof g.note === 'string') e.note = g.note;
+      ne[i] = e; n++; }
+    edits = ne; for (k in edits) tidy(+k); save(); $('oPaste').value = ''; closeAll(); toast('已套用 ' + n + ' 處');
+  });
+  $('oReset').addEventListener('click', function () {
+    if (!window.confirm('改過的 ' + nChanged() + ' 處都會還原，確定嗎？')) return;
+    edits = {}; save(); closeAll(); toast('已全部還原');
+  });
+
+  // ---------- 開場 ----------
+  $('ttl').textContent = DATA.title;
+  var asks = 0; for (var i = 0; i < U.length; i++) if (U[i].q) asks++;
+  $('hint').innerHTML = (DATA.sub ? esc(DATA.sub) + '<br>' : '') +
+    '字上面是<b>實際唸的音</b>；底下有黃線連著的字要連著唸（變調）。<br>' +
+    '哪個字不對，<b>點那個字</b>就可以改。' + (asks ? '<br>黃底的 ' + asks + ' 個字是想請您看的。' : '') +
+    '<br>改完按右下角「回傳」。';
+  render();
+})();
+</script>
+</body>
+</html>
